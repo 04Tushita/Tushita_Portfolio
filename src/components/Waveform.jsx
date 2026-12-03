@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { LocalTime } from './ui';
 
 // C major pentatonic across two octaves: gentle, never sounds "wrong".
 const NOTES = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
@@ -111,6 +112,10 @@ export default function Waveform() {
 
   return (
     <div className="wave-block">
+      <div className="wave-top">
+        <span className="wave-rec"><i aria-hidden="true" /> <strong>Studio</strong> · designer by day, singer always</span>
+        <span>Raleigh, NC · <LocalTime timeZone="America/New_York" /></span>
+      </div>
       <div
         ref={wrap}
         className="wave"
@@ -147,8 +152,8 @@ export default function Waveform() {
           <span key={i} ref={(el) => (bars.current[i] = el)} className="wave-bar" />
         ))}
       </div>
-      <div className="wave-caption mono">
-        <span>{played ? '♪ You found my other hobby. I sing too.' : '♪ Click or drag across the wave. It sings back.'}</span>
+      <div className="wave-caption" aria-live="polite">
+        <span>{played ? 'You found my other hobby. I sing too.' : 'Click or drag across the wave. It sings back.'}</span>
       </div>
     </div>
   );

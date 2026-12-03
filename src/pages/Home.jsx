@@ -15,7 +15,7 @@ function Hero() {
       <h1 id="hero-title" className="hero-title">
         <Reveal as="span" className="hero-line hello" delay={60}>Hi, I’m Tushita.</Reveal>
         <Reveal as="span" className="hero-line" delay={140}>I design AI products</Reveal>
-        <Reveal as="span" className="hero-line" delay={220}>people can <em>actually trust.</em></Reveal>
+        <Reveal as="span" className="hero-line" delay={220}>people can actually trust.</Reveal>
       </h1>
 
       <div className="hero-grid">
@@ -24,24 +24,25 @@ function Hero() {
           design the tools on the other side of it, so complex, high-stakes work feels clear to the
           humans doing it.
         </Reveal>
-        <Reveal className="hero-creds" delay={400}>
-          <div>
-            <span className="mono label">Currently</span>
-            <p>MGXD at <strong>NC State University</strong>, and a Teaching Assistant for Advanced Graphic Design Studio</p>
+        <Reveal className="hero-side" delay={400}>
+          <div className="hero-creds">
+            <div>
+              <span className="label">Currently</span>
+              <p>Master’s in Graphic &amp; Experience Design at <strong>NC State</strong>, and a Teaching Assistant</p>
+            </div>
+            <div>
+              <span className="label">Previously</span>
+              <p>Associate Software Engineer at <strong>Tech Mahindra</strong></p>
+            </div>
           </div>
-          <div>
-            <span className="mono label">Previously</span>
-            <p>Associate Software Engineer at <strong>Tech Mahindra</strong></p>
+          <div className="hero-ctas">
+            <a href="#work" className="btn btn-dark">See my work <Arrow dir="down" /></a>
+            <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-ghost">
+              Resume <Arrow />
+            </a>
           </div>
         </Reveal>
       </div>
-
-      <Reveal className="hero-ctas" delay={480}>
-        <a href="#work" className="btn btn-dark">See my work <Arrow dir="down" /></a>
-        <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-ghost">
-          Resume <Arrow />
-        </a>
-      </Reveal>
 
       <Reveal delay={560}>
         <Waveform />
@@ -50,19 +51,28 @@ function Hero() {
   );
 }
 
+const icon = (d) => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
+);
+const icons = [
+  icon(<><path d="M8 7l-5 5 5 5" /><path d="M16 7l5 5-5 5" /><path d="M13.5 4l-3 16" /></>),
+  icon(<><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></>),
+  icon(<><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z" /><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" /></>),
+];
+
 function Strengths() {
   return (
     <section className="section container" aria-labelledby="how-title">
       <div className="section-head">
-        <Reveal className="eyebrow">How I work</Reveal>
+        <Reveal className="kicker">How I work</Reveal>
         <Reveal as="h2" id="how-title" className="h2" delay={80}>
-          A designer who has been on the <em>other side</em> of the handoff.
+          A designer who has been on the other side of the handoff.
         </Reveal>
       </div>
       <div className="strengths">
         {strengths.map((s, i) => (
           <Reveal key={s.label} className="strength" delay={i * 110}>
-            <span className="mono strength-n">0{i + 1}</span>
+            <span className="strength-icon" aria-hidden="true">{icons[i]}</span>
             <h3>{s.label}</h3>
             <p>{s.text}</p>
           </Reveal>
@@ -83,9 +93,9 @@ function Work() {
     <section id="work" className="section container" aria-labelledby="work-title">
       <div className="section-head row">
         <div>
-          <Reveal className="eyebrow">Side A</Reveal>
+          <Reveal className="kicker">Side A</Reveal>
           <Reveal as="h2" id="work-title" className="h2" delay={80}>
-            Selected work <sup className="mono count">({String(projects.length).padStart(2, '0')})</sup>
+            Selected work <sup className="count">({String(projects.length).padStart(2, '0')})</sup>
           </Reveal>
         </div>
         <Reveal className="filters" role="tablist" aria-label="Filter projects" delay={160}>
@@ -118,9 +128,9 @@ function About() {
   return (
     <section id="about" className="section container about" aria-labelledby="about-title">
       <div className="section-head">
-        <Reveal className="eyebrow">Side B</Reveal>
+        <Reveal className="kicker">Side B</Reveal>
         <Reveal as="h2" id="about-title" className="h2" delay={80}>
-          The person behind <em>the pixels.</em>
+          The person behind the pixels.
         </Reveal>
       </div>
 
@@ -130,7 +140,7 @@ function About() {
           <dl className="facts">
             {facts.map((f) => (
               <div key={f.k}>
-                <dt className="mono">{f.k}</dt>
+                <dt>{f.k}</dt>
                 <dd>{f.v}</dd>
               </div>
             ))}
@@ -158,11 +168,11 @@ function About() {
           </Reveal>
 
           <Reveal className="block" delay={120}>
-            <h3 className="mono label">Experience &amp; education</h3>
+            <h3 className="block-title">Experience &amp; education</h3>
             <ul className="timeline">
               {experience.map((e) => (
                 <li key={e.title}>
-                  <span className="mono t-period">{e.period}</span>
+                  <span className="t-period">{e.period}</span>
                   <span className="t-title">{e.title}</span>
                   <span className="t-org">{e.org}</span>
                 </li>
@@ -171,7 +181,7 @@ function About() {
           </Reveal>
 
           <Reveal className="block" delay={160}>
-            <h3 className="mono label">Toolkit</h3>
+            <h3 className="block-title">Toolkit</h3>
             <div className="toolkit">
               {Object.entries(toolkit).map(([group, items]) => (
                 <div key={group}>

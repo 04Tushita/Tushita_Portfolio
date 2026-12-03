@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Arrow, Placeholder } from './ui';
 
 export default function ProjectCard({ project, index }) {
-  const num = String(index + 1).padStart(2, '0');
+  const kind = { ai: 'AI & Product', research: 'Research', immersive: 'Immersive' }[project.categories[0]];
   return (
     <Link to={`/work/${project.id}`} className={`card ${project.comingSoon ? 'card-soon' : ''}`}>
       <div className="card-media">
@@ -16,8 +16,8 @@ export default function ProjectCard({ project, index }) {
         <span className="card-pill">{project.comingSoon ? 'Coming soon' : 'Read case study'} <Arrow /></span>
       </div>
       <div className="card-body">
-        <div className="card-top mono">
-          <span>{num}</span>
+        <div className="card-top">
+          <span>{kind}</span>
           <span>{project.year}</span>
         </div>
         <h3 className="card-title">{project.title}</h3>

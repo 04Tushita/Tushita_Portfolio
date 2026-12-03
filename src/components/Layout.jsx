@@ -55,9 +55,9 @@ export function Footer() {
   return (
     <footer className="footer" id="contact">
       <div className="container">
-        <Reveal className="eyebrow">Encore</Reveal>
+        <Reveal className="kicker">Encore</Reveal>
         <Reveal as="h2" className="footer-title" delay={80}>
-          Let’s design something people <em>trust.</em>
+          Let’s design something people trust.
         </Reveal>
         <Reveal className="footer-actions" delay={160}>
           <a href={`mailto:${profile.email}`} className="btn btn-dark">
@@ -79,7 +79,7 @@ export function Footer() {
               Resume <Arrow size={12} />
             </a>
           </div>
-          <p className="mono footer-meta">
+          <p className="footer-meta">
             © {new Date().getFullYear()} {profile.name} · Raleigh, NC · <LocalTime timeZone={profile.timezone} />
           </p>
         </div>

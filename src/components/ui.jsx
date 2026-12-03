@@ -70,9 +70,12 @@ export function Placeholder({ label, ratio = '16/9', src, alt, variant = 'screen
           <i /><i /><i />
         </div>
         <div className="ph-body">
-          <span className="ph-line w60" />
-          <span className="ph-line w40" />
-          <span className="ph-block" />
+          <div className="ph-side"><span /><span /><span /><span /></div>
+          <div className="ph-main">
+            <span className="ph-line w60" />
+            <span className="ph-line w40" />
+            <span className="ph-block" />
+          </div>
         </div>
       </div>
       {label && <span className="ph-label">{label}</span>}

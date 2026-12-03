@@ -20,7 +20,7 @@ function Features({ items }) {
               className={i === active ? 'active' : ''}
               onClick={() => setActive(i)}
             >
-              <span className="mono">0{i + 1}</span> {it.title}
+              {it.title}
             </button>
           </li>
         ))}
@@ -44,7 +44,7 @@ function Block({ b }) {
     case 'quote':
       return (
         <figure className="cs-quote">
-          {b.label && <figcaption className="mono">{b.label}</figcaption>}
+          {b.label && <figcaption>{b.label}</figcaption>}
           <blockquote>{b.text}</blockquote>
         </figure>
       );
@@ -72,7 +72,7 @@ function Block({ b }) {
     case 'table':
       return (
         <div className="cs-table" role="table">
-          <div className="cs-tr head mono" role="row">
+          <div className="cs-tr head" role="row">
             {b.head.map((h) => (
               <span key={h} role="columnheader">{h}</span>
             ))}
@@ -111,7 +111,6 @@ function Block({ b }) {
           {b.items.map((it, i) => (
             <React.Fragment key={it}>
               <div className="flow-step">
-                <span className="mono">0{i + 1}</span>
                 {it}
               </div>
               {i < b.items.length - 1 && <span className="flow-arrow" aria-hidden="true"><Arrow dir="right" /></span>}
@@ -123,13 +122,13 @@ function Block({ b }) {
       return (
         <article className="cs-method">
           <header>
-            <span className="mono method-n">Method {b.n}</span>
+            <span className="method-n">Method {Number(b.n)}</span>
             <h3>{b.title}</h3>
           </header>
           <dl>
-            <div><dt className="mono">Approach</dt><dd>{b.approach}</dd></div>
-            <div><dt className="mono">What we did</dt><dd>{b.method}</dd></div>
-            <div><dt className="mono">Outcome</dt><dd>{b.outcome}</dd></div>
+            <div><dt>Approach</dt><dd>{b.approach}</dd></div>
+            <div><dt>What we did</dt><dd>{b.method}</dd></div>
+            <div><dt>Outcome</dt><dd>{b.outcome}</dd></div>
           </dl>
           {b.img && <Placeholder label={b.img} src={b.src} ratio="16/9" />}
         </article>
@@ -139,7 +138,7 @@ function Block({ b }) {
         <div className="cs-priority">
           {b.items.map((g) => (
             <div key={g.level} className={`prio prio-${g.level.toLowerCase()}`}>
-              <span className="mono">{g.level} priority</span>
+              <span>{g.level} priority</span>
               <ul>
                 {g.items.map((it) => (
                   <li key={it}>{it}</li>
@@ -194,7 +193,7 @@ function Header({ project }) {
   return (
     <header className="cs-header container">
       <Reveal>
-        <Link to="/#work" className="back u-link mono"><Arrow dir="left" /> All work</Link>
+        <Link to="/#work" className="back u-link"><Arrow dir="left" /> All work</Link>
       </Reveal>
       <Reveal as="ul" className="tags" delay={60}>
         {project.tags.map((t) => <li key={t}>{t}</li>)}
@@ -213,7 +212,7 @@ function NextProject({ current }) {
   return (
     <section className="container next">
       <Link to={`/work/${next.id}`} className="next-link">
-        <span className="mono">Next project</span>
+        <span className="label">Next project</span>
         <span className="next-title">{next.title} <Arrow dir="right" size={28} /></span>
         <span className="next-tag">{next.tagline}</span>
       </Link>
@@ -227,10 +226,10 @@ function ComingSoon({ project }) {
       <Header project={project} />
       <section className="container">
         <Reveal>
-          <Placeholder label="SpecSight: cover image" ratio="16/8" />
+          <Placeholder className="cover" label="SpecSight: cover image" ratio="16/8" />
         </Reveal>
         <Reveal className="soon-note">
-          <span className="mono label">Case study in progress</span>
+          <span className="label">Case study in progress</span>
           <p>{project.summary}</p>
           <p className="muted">The full write-up is on its way. Want a walkthrough before then?</p>
           <a href={`mailto:${profile.email}?subject=SpecSight walkthrough`} className="btn btn-dark">
@@ -266,16 +265,16 @@ export default function CaseStudy() {
         <Reveal className="cs-meta">
           {Object.entries(project.meta).map(([k, v]) => (
             <div key={k}>
-              <span className="mono label">{k}</span>
+              <span className="label">{k}</span>
               <span>{v}</span>
             </div>
           ))}
         </Reveal>
         <Reveal delay={100}>
-          <Placeholder label={`${project.title}: cover / hero screen`} src={project.cover} ratio="16/8" />
+          <Placeholder className="cover" label={`${project.title}: cover / hero screen`} src={project.cover} ratio="16/8" />
         </Reveal>
         <Reveal className="tldr" delay={80}>
-          <span className="mono tldr-label">TL;DR</span>
+          <span className="tldr-label">The short version</span>
           <div className="tldr-grid">
             {Object.entries(project.tldr).map(([k, v]) => (
               <div key={k}>
@@ -289,7 +288,7 @@ export default function CaseStudy() {
 
       <div className="container cs-layout">
         <aside className="toc" aria-label="On this page">
-          <span className="mono label">On this page</span>
+          <span className="label">On this page</span>
           <ul>
             {project.sections.map((s) => (
               <li key={s.id}>
@@ -311,10 +310,7 @@ export default function CaseStudy() {
         <div className="cs-body">
           {project.sections.map((s, si) => (
             <section key={s.id} id={s.id} className="cs-section">
-              <Reveal as="h2" className="cs-h2">
-                <span className="mono">{String(si + 1).padStart(2, '0')}</span>
-                {s.title}
-              </Reveal>
+              <Reveal as="h2" className="cs-h2">{s.title}</Reveal>
               {s.blocks.map((b, bi) => (
                 <Reveal key={bi} className={`cs-block cs-${b.t}`}>
                   <Block b={b} />
