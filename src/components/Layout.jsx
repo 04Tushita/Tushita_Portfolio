@@ -29,8 +29,8 @@ export function Nav() {
           <span className="logo-name">Tushita Kaul</span>
         </Link>
         <nav className="nav-links" aria-label="Primary">
-          <Link to="/#work" className={pathname.startsWith('/work') ? 'active' : ''}>Work</Link>
-          <Link to="/#about">About</Link>
+          <Link to="/#work" className={pathname === '/' || pathname.startsWith('/work') ? 'active' : ''}>Work</Link>
+          <Link to="/about" className={pathname === '/about' ? 'active' : ''}>About</Link>
           <a href={profile.resume} target="_blank" rel="noreferrer" className="nav-cta">
             Resume <Arrow />
           </a>
@@ -57,7 +57,7 @@ export function Footer() {
       <div className="container">
         <Reveal className="kicker">Encore</Reveal>
         <Reveal as="h2" className="footer-title" delay={80}>
-          Let’s design something people trust.
+          Let’s design something people <em>trust.</em>
         </Reveal>
         <Reveal className="footer-actions" delay={160}>
           <a href={`mailto:${profile.email}`} className="btn btn-dark">

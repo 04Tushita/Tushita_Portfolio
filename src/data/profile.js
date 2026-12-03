@@ -16,6 +16,7 @@ export const profile = {
   ],
 };
 
+// (Not shown on the site right now; kept for later use.)
 export const strengths = [
   {
     label: 'Fluent in engineer',
@@ -74,4 +75,24 @@ export const facts = [
   { k: 'Off-screen', v: 'Singing, always' },
   { k: 'Thesis', v: 'Skin literacy through a zone-based skin health interface' },
   { k: 'Speaks', v: 'Figma, React and developer' },
+];
+
+// About page photo carousel. Add `src: importedPhoto` to any item to replace its placeholder.
+export const photos = [
+  { caption: 'Studio days at NC State' },
+  { caption: 'Singing, my favourite place to be' },
+  { caption: 'Team Merlin' },
+  { caption: 'Teaching GD 400' },
+  { caption: 'Around Raleigh' },
+  { caption: 'Back home' },
+];
+
+// About page flip cards: question on the front, answer on the back.
+export const askMe = [
+  { q: 'What did I do before design?', a: 'I wrote code. A B.Tech in CS (AI & ML), then work as an Associate Software Engineer at Tech Mahindra.' },
+  { q: 'Why did I switch?', a: 'I kept noticing how often the people using software got forgotten while it was being built. I wanted to be the one who remembers them.' },
+  { q: 'What do I do off-screen?', a: 'Sing! Music is my greatest inspiration. It taught me discipline, perseverance and how to really listen.' },
+  { q: 'What am I researching?', a: 'My thesis: helping young adults understand their skin through a zone-based skin health interface.' },
+  { q: 'What else do I do at NC State?', a: 'I’m a Teaching Assistant for GD 400, and I led social media content for the MGXD department.' },
+  { q: 'What do I bring to a team?', a: 'Research that starts with real people, designs developers can actually build, and calm under critique.' },
 ];

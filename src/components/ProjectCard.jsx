@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Arrow, Placeholder } from './ui';
 
-export default function ProjectCard({ project, index }) {
+export default function ProjectCard({ project }) {
   const kind = { ai: 'AI & Product', research: 'Research', immersive: 'Immersive' }[project.categories[0]];
   return (
     <Link to={`/work/${project.id}`} className={`card ${project.comingSoon ? 'card-soon' : ''}`}>

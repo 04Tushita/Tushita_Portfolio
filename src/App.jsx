@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import Home from './pages/Home';
 import CaseStudy from './pages/CaseStudy';
+import About from './pages/About';
 import { Nav, Footer } from './components/Layout';
 
 // Old URLs (/project/...) keep working after the redesign.
@@ -33,6 +34,7 @@ function Page() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/work/:id" element={<CaseStudy />} />
+        <Route path="/about" element={<About />} />
         <Route path="/project/:id" element={<LegacyRedirect />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

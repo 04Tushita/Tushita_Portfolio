@@ -26,7 +26,9 @@ function Features({ items }) {
         ))}
       </ol>
       <div className="feature-panel" key={active}>
-        <Placeholder label={`Feature: ${f.title}`} src={f.src} ratio="16/10" />
+        {f.src && <Placeholder label={f.title} src={f.src} ratio="16/10" />}
+        <span className="feature-num">Feature {active + 1} of {items.length}</span>
+        <h4>{f.title}</h4>
         <p>{f.text}</p>
       </div>
     </div>
@@ -86,6 +88,7 @@ function Block({ b }) {
         </div>
       );
     case 'img':
+      if (!b.src) return null; // images are added later; nothing shows until then
       return (
         <figure className="cs-figure wide">
           <Placeholder label={b.label} src={b.src} ratio={b.ratio} />
@@ -93,9 +96,10 @@ function Block({ b }) {
         </figure>
       );
     case 'gallery':
+      if (!b.items.some((it) => it.src)) return null;
       return (
         <div className={`cs-gallery wide cols-${b.cols || 3}`}>
-          {b.items.map((it) => (
+          {b.items.filter((it) => it.src).map((it) => (
             <figure key={it.label}>
               <Placeholder label={it.label} src={it.src} ratio={b.ratio || '4/3'} />
               {it.caption && <figcaption>{it.caption}</figcaption>}
@@ -130,7 +134,7 @@ function Block({ b }) {
             <div><dt>What we did</dt><dd>{b.method}</dd></div>
             <div><dt>Outcome</dt><dd>{b.outcome}</dd></div>
           </dl>
-          {b.img && <Placeholder label={b.img} src={b.src} ratio="16/9" />}
+          {b.src && <Placeholder label={b.img} src={b.src} ratio="16/9" />}
         </article>
       );
     case 'priority':
@@ -152,6 +156,9 @@ function Block({ b }) {
       return null;
   }
 }
+
+const hasContent = (b) =>
+  b.t === 'img' ? !!b.src : b.t === 'gallery' ? b.items.some((it) => it.src) : true;
 
 /* ───────────── table of contents with scroll-spy ───────────── */
 
@@ -225,9 +232,6 @@ function ComingSoon({ project }) {
     <>
       <Header project={project} />
       <section className="container">
-        <Reveal>
-          <Placeholder className="cover" label="SpecSight: cover image" ratio="16/8" />
-        </Reveal>
         <Reveal className="soon-note">
           <span className="label">Case study in progress</span>
           <p>{project.summary}</p>
@@ -270,9 +274,11 @@ export default function CaseStudy() {
             </div>
           ))}
         </Reveal>
-        <Reveal delay={100}>
-          <Placeholder className="cover" label={`${project.title}: cover / hero screen`} src={project.cover} ratio="16/8" />
-        </Reveal>
+        {project.cover && (
+          <Reveal delay={100}>
+            <Placeholder className="cover" label={project.title} src={project.cover} ratio="16/8" />
+          </Reveal>
+        )}
         <Reveal className="tldr" delay={80}>
           <span className="tldr-label">The short version</span>
           <div className="tldr-grid">
@@ -311,7 +317,7 @@ export default function CaseStudy() {
           {project.sections.map((s, si) => (
             <section key={s.id} id={s.id} className="cs-section">
               <Reveal as="h2" className="cs-h2">{s.title}</Reveal>
-              {s.blocks.map((b, bi) => (
+              {s.blocks.filter(hasContent).map((b, bi) => (
                 <Reveal key={bi} className={`cs-block cs-${b.t}`}>
                   <Block b={b} />
                 </Reveal>
