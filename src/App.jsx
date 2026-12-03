@@ -1,30 +1,53 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import Home from './pages/Home';
-import ProjectDetail from './pages/ProjectDetail';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import ScrollToTop from './components/ScrollToTop';
-import ScrollToTopButton from './components/ScrollToTopButton';
+import CaseStudy from './pages/CaseStudy';
+import { Nav, Footer } from './components/Layout';
 
-function App() {
+// Old URLs (/project/...) keep working after the redesign.
+const legacy = { merlin: 'merlin', 'butterfly-project': 'silent-wings', 'library-project': 'design-library' };
+function LegacyRedirect() {
+  const { id } = useParams();
+  return <Navigate to={legacy[id] ? `/work/${legacy[id]}` : '/'} replace />;
+}
+
+// Scroll to top on page change, or to #section when the link has a hash.
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const t = setTimeout(() => {
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+      return () => clearTimeout(t);
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, hash]);
+  return null;
+}
+
+function Page() {
+  const { pathname } = useLocation();
   return (
-    <Router>
-      <ScrollToTop />
-      <div className="app-container">
-        <Navbar />
-        <main>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/project/:id" element={<ProjectDetail />} />
-          </Routes>
-        </main>
-        <Footer />
-        <ScrollToTopButton />
-      </div>
-    </Router>
+    <main key={pathname} className="page">
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/work/:id" element={<CaseStudy />} />
+        <Route path="/project/:id" element={<LegacyRedirect />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </main>
   );
 }
 
-
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <ScrollManager />
+      <a href="#work" className="skip">Skip to work</a>
+      <Nav />
+      <Page />
+      <Footer />
+    </BrowserRouter>
+  );
+}
