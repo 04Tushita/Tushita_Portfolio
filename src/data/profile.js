@@ -1,10 +1,9 @@
-// Everything personal on the site lives here, so it can be edited in one place.
+// Everything personal on the site lives in this file, so it can all be edited in one place.
 
 export const profile = {
   name: 'Tushita Kaul',
-  firstName: 'Tushita',
-  role: 'Product & Experience Designer',
-  location: 'Raleigh, North Carolina',
+  role: 'Product & UX Designer',
+  location: 'Raleigh, NC',
   timezone: 'America/New_York',
   email: 'tushitakaul04@gmail.com',
   resume: 'https://drive.google.com/file/d/1vhreGv1FomimCEWrwvKZPIEP8FFatQdM/view?usp=sharing',
@@ -16,83 +15,78 @@ export const profile = {
   ],
 };
 
-// (Not shown on the site right now; kept for later use.)
-export const strengths = [
-  {
-    label: 'Fluent in engineer',
-    text:
-      "A B.Tech in Computer Science (AI & ML) and hands-on time shipping code at Tech Mahindra. I design things developers can actually build, and I know which questions to ask them early.",
-  },
-  {
-    label: 'Research before pixels',
-    text:
-      'Interviews, workflow maps, open coding, journey maps. Every screen I design traces back to something a real person said, did or struggled with.',
-  },
-  {
-    label: 'Designing AI with care',
-    text:
-      'From intelligence analysts to software developers, my recent work asks one question: how can AI help people decide, without taking the decision away from them?',
-  },
+// The "30-second version" drawer, written for recruiters who are skimming.
+export const quickView = {
+  lookingFor: 'Full-time product or UX design roles, especially on AI, enterprise or developer tools.',
+  rows: [
+    ['Now', 'Master of Graphic & Experience Design, NC State University'],
+    ['Before', 'Associate Software Engineer, Tech Mahindra'],
+    ['Degree', 'B.Tech in Computer Science (AI & ML), VIT Bhopal'],
+    ['Also', 'Teaching Assistant, GD 400 · former Lead Social Media Content Creator, MGXD'],
+    ['Based in', 'Raleigh, North Carolina'],
+  ],
+  strengths: [
+    'Turning messy interviews into clear themes and decisions',
+    'Designing AI features people can check, question and trust',
+    'Handoffs developers can build, because I’ve been the developer',
+  ],
+};
+
+// Places I've designed with or for, shown as a quiet strip on the home page.
+export const partners = [
+  'Laboratory for Analytic Sciences',
+  'Museum of Life and Science',
+  'NC State Design Library',
+  'Tech Mahindra',
+];
+
+// About page: the path from code to design. Click a stop to open it.
+export const path = [
+  { when: '2020 – 2024', where: 'Bhopal, India', title: 'B.Tech, Computer Science (AI & ML)', note: 'Four years of algorithms, models and late-night debugging at VIT Bhopal. I loved building things. I just kept wondering who they were for.' },
+  { when: '2024 – 2025', where: 'Tech Mahindra', title: 'Associate Software Engineer', note: 'Real code, real deadlines. I learned how products actually get built, and how easily the people using them get forgotten along the way.' },
+  { when: '2025 – now', where: 'Raleigh, NC', title: 'MGXD, NC State University', note: 'I moved across the world to study design properly: research, systems, interaction. Along the way I became a TA and ran the program’s social media.' },
+  { when: 'Next', where: 'Your team?', title: 'Product & UX Designer', note: 'Somewhere I can design tools for complex, high-stakes work, and still talk shop with the engineers building them.' },
+];
+
+// About page: draggable sticky notes. Short, true, a bit playful.
+export const notes = [
+  { text: 'I sing. It’s my favourite way to switch off after a long studio day.', color: 'butter' },
+  { text: 'I can read the code behind a design, so my handoffs come with fewer surprises.', color: 'lilac' },
+  { text: 'Give me a pile of interview notes and a blank wall. I’ll come back with themes.', color: 'rose' },
+  { text: 'As a TA, I give a lot of critique. I try to make it kind and specific.', color: 'sage' },
+  { text: 'I ran MGXD’s social media, so yes, I care how things look on a phone.', color: 'sky' },
+  { text: 'My thesis is about skin: helping people understand it, not selling them products.', color: 'butter' },
+  { text: 'I sweat the small stuff. Spacing, wording, the empty state nobody designed.', color: 'rose' },
+];
+
+// About page: how I work, with a project that shows each step.
+export const process = [
+  { step: 'Listen', text: 'Interviews, observation and a lot of follow-up questions. I want to hear how the work really happens, not how it should.', tools: 'Interviews · Observation · Surveys', proof: { label: 'Seven interviews for SpecSight', to: '/work/specsight' } },
+  { step: 'Make sense', text: 'I code everything into themes, then map it: journeys, ecosystems, workflows. The map usually shows me where the real problem is.', tools: 'Open coding · Thematic analysis · Journey maps', proof: { label: 'Ten methods in the Library study', to: '/work/design-library' } },
+  { step: 'Make it', text: 'Sketches first, lots of them. Then wireframes, prototypes and, when it helps, a working build.', tools: 'Figma · FigJam · React', proof: { label: 'A coded prototype for SpecSight', to: '/work/specsight' } },
+  { step: 'Test & refine', text: 'Usability tests and critique, then I cut what didn’t work. Version two is always calmer than version one.', tools: 'Usability testing · Critique · Iteration', proof: { label: 'Merlin, reworked after expert review', to: '/work/merlin' } },
+];
+
+// About page: photo carousel. Add `src: 'about/photo-1.jpg'` (a file in /public) to replace a placeholder.
+export const photos = [
+  { caption: 'Studio days at NC State' },
+  { caption: 'Presenting SpecSight' },
+  { caption: 'Team Merlin' },
+  { caption: 'Around Raleigh' },
+  { caption: 'Back home' },
+  { caption: 'Me, mid-song' },
 ];
 
 export const experience = [
-  {
-    period: "Aug '26 — Now",
-    title: 'Teaching Assistant, GD 400 Advanced Graphic Design Studio',
-    org: 'NC State University',
-  },
-  {
-    period: "Aug '25 — Now",
-    title: "Master of Graphic & Experience Design",
-    org: 'NC State University',
-  },
-  {
-    period: "Sep '25 — Apr '26",
-    title: 'Lead Social Media Content Creator, MGXD',
-    org: 'NC State University',
-  },
-  {
-    period: "Dec '24 — May '25",
-    title: 'Associate Software Engineer',
-    org: 'Tech Mahindra',
-  },
-  {
-    period: "Jul '20 — May '24",
-    title: 'B.Tech, Computer Science (AI & ML)',
-    org: 'VIT Bhopal',
-  },
+  { period: '2026 – now', title: 'Teaching Assistant, GD 400 Advanced Graphic Design Studio', org: 'NC State University' },
+  { period: '2025 – now', title: 'Master of Graphic & Experience Design', org: 'NC State University' },
+  { period: '2025 – 2026', title: 'Lead Social Media Content Creator, MGXD', org: 'NC State University' },
+  { period: '2024 – 2025', title: 'Associate Software Engineer', org: 'Tech Mahindra' },
+  { period: '2020 – 2024', title: 'B.Tech, Computer Science (AI & ML)', org: 'VIT Bhopal' },
 ];
 
 export const toolkit = {
-  Design: ['Figma', 'FigJam', 'Adobe Illustrator', 'Adobe XD', 'After Effects', 'Spline'],
-  Research: ['Interviews', 'Journey mapping', 'Thematic analysis', 'Usability testing', 'Miro', 'Notion'],
-  Build: ['HTML / CSS', 'React', 'Java', 'Prototyping in code'],
+  Design: ['Figma', 'FigJam', 'Illustrator', 'After Effects', 'Spline'],
+  Research: ['Interviews', 'Thematic analysis', 'Journey mapping', 'Usability testing', 'Miro'],
+  Build: ['HTML & CSS', 'React', 'Java', 'Coded prototypes'],
 };
-
-// Small, human facts for the About section. Edit freely.
-export const facts = [
-  { k: 'Based in', v: 'Raleigh, NC' },
-  { k: 'Off-screen', v: 'Singing, always' },
-  { k: 'Thesis', v: 'Skin literacy through a zone-based skin health interface' },
-  { k: 'Speaks', v: 'Figma, React and developer' },
-];
-
-// About page photo carousel. Add `src: importedPhoto` to any item to replace its placeholder.
-export const photos = [
-  { caption: 'Studio days at NC State' },
-  { caption: 'Singing, my favourite place to be' },
-  { caption: 'Team Merlin' },
-  { caption: 'Teaching GD 400' },
-  { caption: 'Around Raleigh' },
-  { caption: 'Back home' },
-];
-
-// About page flip cards: question on the front, answer on the back.
-export const askMe = [
-  { q: 'What did I do before design?', a: 'I wrote code. A B.Tech in CS (AI & ML), then work as an Associate Software Engineer at Tech Mahindra.' },
-  { q: 'Why did I switch?', a: 'I kept noticing how often the people using software got forgotten while it was being built. I wanted to be the one who remembers them.' },
-  { q: 'What do I do off-screen?', a: 'Sing! Music is my greatest inspiration. It taught me discipline, perseverance and how to really listen.' },
-  { q: 'What am I researching?', a: 'My thesis: helping young adults understand their skin through a zone-based skin health interface.' },
-  { q: 'What else do I do at NC State?', a: 'I’m a Teaching Assistant for GD 400, and I led social media content for the MGXD department.' },
-  { q: 'What do I bring to a team?', a: 'Research that starts with real people, designs developers can actually build, and calm under critique.' },
-];

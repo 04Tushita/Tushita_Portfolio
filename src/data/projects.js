@@ -1,170 +1,126 @@
-// All project content. Every case study uses the same template (src/pages/CaseStudy.jsx),
-// so the whole site stays visually consistent.
+// All project content. Every case study uses one template (src/pages/CaseStudy.jsx).
+// Media paths point to files in /public/work/<project>/.
 //
-// Images: every visual is a placeholder for now ({ t: 'img', label, caption }).
-// When the real screens are ready, add `src: importedImage` to that block and it will render.
-//
-// Block types: p, lead, h3, quote, list, cards, table, img, gallery, features, flow, method, priority
+// Block types: p, lead, h3, quote, list, cards, table, stats, img, gallery, video, features, flow, method, priority
 
-export const filters = [
-  { id: 'all', label: 'All work' },
-  { id: 'ai', label: 'AI & Product' },
-  { id: 'research', label: 'Research' },
-  { id: 'immersive', label: 'Immersive' },
-];
+const m = (p) => `work/merlin/${p}`;
+const s = (p) => `work/specsight/${p}`;
+const b = (p) => `work/silent-wings/${p}`;
+const l = (p) => `work/design-library/${p}`;
 
 export const projects = [
   /* ───────────────────────────── MERLIN ───────────────────────────── */
   {
     id: 'merlin',
     title: 'Merlin',
-    tagline: 'An AI-assisted workspace for tiered intelligence reporting',
+    hook: 'One report. Many readers. No room for drift.',
     summary:
-      'Helping intelligence analysts release sensitive reports across security tiers, with AI that surfaces what changed and humans who make the call.',
-    categories: ['ai'],
-    tags: ['Enterprise UX', 'Human–AI collaboration', 'Studio project'],
+      'With the Laboratory for Analytic Sciences, our team of three designed an AI-assisted workspace that helps intelligence analysts release one report across security tiers, without losing what it means.',
+    thumb: m('cover.webp'),
+    cover: m('cover.webp'),
+    type: 'AI · Enterprise UX',
     year: '2026',
-    featured: true,
-    thumbLabel: 'Node-based traceability view',
+    color: 'plum',
     meta: {
-      Role: 'UX Research · UX Design · UI Design',
+      Role: 'UX research, UX & UI design',
       Team: '3 designers',
-      Timeline: 'Feb — Apr 2026',
-      Partner: 'Laboratory for Analytic Sciences (LAS)',
-      Course: 'MGXD Design Studio II',
-      Tools: 'Figma · FigJam · Illustrator · After Effects · NotebookLM',
+      Timeline: 'Feb – Apr 2026',
+      Partner: 'Laboratory for Analytic Sciences',
+      Tools: 'Figma, FigJam, Illustrator, After Effects',
     },
-    tldr: {
-      Problem:
-        'A single intelligence report is rewritten for many audiences and clearance levels. Releasers re-read whole documents to spot changes, and meaning can drift between tiers.',
-      Solution:
-        'Merlin pairs a familiar document editor with a node-based map of every report, tier and decision, plus AI that flags drift and policy issues for a human to resolve.',
-      Outcome:
-        'Validated with intelligence analysts: clearer report history, less manual comparison and more confidence in policy-aware release decisions.',
+    glance: {
+      Problem: 'Analysts rewrite the same intelligence report for readers with different clearances. They re-read whole documents to spot changes, and meaning quietly drifts between versions.',
+      'What we did': 'Interviewed analysts, mapped a senior releaser’s workflow, sketched and critiqued three rounds of concepts, then designed and prototyped Merlin.',
+      Outcome: 'A familiar editor paired with a node map of every report, tier and decision, with AI that flags drift for a human to resolve.',
     },
     sections: [
       {
-        id: 'overview',
-        title: 'Overview',
+        id: 'brief', title: 'The brief',
         blocks: [
-          { t: 'p', text: 'Intelligence analysts work in environments where every reporting decision has operational consequences. A single report may need to be rewritten multiple times for different audiences, each with its own security clearance, mission requirements and level of technical detail. This process, known as tiered reporting, requires analysts to preserve analytical intent while making sure sensitive information is appropriately sanitized before dissemination.' },
-          { t: 'p', text: 'Our studio partnered with the Laboratory for Analytic Sciences (LAS) to explore how AI could support this highly collaborative workflow without replacing human judgement. Working in a team of three, we focused on Aisha, a Senior Report Releaser responsible for final dissemination decisions.' },
+          { t: 'p', text: 'Intelligence reports don’t get written once. The same report is rewritten for different readers, each with their own clearance, mission and appetite for detail. Analysts call this tiered reporting. Every version has to keep the original meaning while removing what that reader shouldn’t see.' },
+          { t: 'p', text: 'Our studio partnered with the Laboratory for Analytic Sciences (LAS) to explore how AI could help with this work without taking the judgement away from the people doing it.' },
+          { t: 'quote', label: 'Our question', text: 'How might an interface help reporters team with AI to sanitize and deliver sensitive information across the right tiers, faster and with more confidence?' },
         ],
       },
       {
-        id: 'challenge',
-        title: 'The challenge',
+        id: 'aisha', title: 'Meet Aisha',
         blocks: [
-          { t: 'quote', label: 'Research question', text: 'How might the design of an interface automate the tiered reporting process, so that reporters might more efficiently and knowledgeably team with AI to sanitize and deliver sensitive information across appropriate tiers?' },
-          { t: 'p', text: 'Instead of redesigning the reporting workflow itself, our challenge was to design an interface that strengthened collaboration between analysts and AI.' },
+          { t: 'lead', text: 'Senior Report Releaser. Eight years in intelligence, three of them deciding what gets released, and to whom.' },
+          { t: 'p', text: 'Aisha makes the final call on every report: classification, distribution, timing. She is calm under pressure and constantly balancing two things that pull against each other: security, and the reader’s need to know. We designed Merlin around her day.' },
         ],
       },
       {
-        id: 'persona',
-        title: 'Meet Aisha',
+        id: 'research', title: 'What analysts told us',
         blocks: [
-          { t: 'lead', text: 'Senior Report Releaser. Eight years in intelligence, three as a releaser.' },
-          { t: 'p', text: 'Aisha makes final determinations on report dissemination, ensuring proper classification and setting appropriate distribution channels. She excels under pressure while balancing security concerns against customer information needs.' },
-          { t: 'img', label: 'Persona card: Aisha', ratio: '21/9' },
-        ],
-      },
-      {
-        id: 'research',
-        title: 'What we heard',
-        blocks: [
-          { t: 'p', text: 'We interviewed reporting analysts with three goals in mind:' },
-          { t: 'list', ordered: true, items: [
-            'Understand the responsibilities of a Senior Report Releaser.',
-            'Identify workflow bottlenecks and repetitive tasks.',
-            'Explore how AI could support, rather than replace, analyst decision-making.',
-          ] },
-          { t: 'table', head: ['Insight', 'What we observed'], rows: [
-            ['Accuracy takes priority over speed', 'Analysts would rather delay a report than release information they could not fully trust.'],
-            ['Revision tracking is highly manual', 'Comparing report versions often means re-reading entire documents to find what changed.'],
-            ['Policy knowledge is experience-based', 'Many release decisions depend on institutional memory rather than centralized guidance.'],
-            ['Coordination lives outside the tool', 'Approvals happen over email and phone calls, which makes progress hard to track.'],
-            ['Foresight beats notifications', 'Knowing what is heading to their queue helps analysts plan and prioritize.'],
+          { t: 'p', text: 'We interviewed reporting analysts to understand a releaser’s job, find the repetitive parts, and learn where AI would be welcome and where it wouldn’t.' },
+          { t: 'img', src: m('interviews.webp'), caption: 'Interview notes, clustered into themes.' },
+          { t: 'table', head: ['What we learned', 'What it looked like'], rows: [
+            ['Accuracy beats speed', 'Analysts would rather hold a report than release something they can’t fully trust.'],
+            ['Tracking changes is manual', 'Comparing versions often means re-reading the whole document to find what changed.'],
+            ['Policy lives in people’s heads', 'Many release decisions rely on experience, not on any shared guidance.'],
+            ['Coordination happens elsewhere', 'Approvals run over email and phone calls, so progress is hard to see.'],
+            ['Heads-up beats alerts', 'Knowing what’s coming to their queue helps analysts plan their day.'],
           ] },
         ],
       },
       {
-        id: 'mapping',
-        title: "Mapping Aisha's workflow",
+        id: 'mapping', title: 'Mapping Aisha’s day',
         blocks: [
-          { t: 'p', text: 'Before designing any interface concepts, we mapped her responsibilities across the reporting lifecycle: where she gathered information, where decisions were made and where uncertainty crept in.' },
-          { t: 'img', label: 'User journey map', caption: 'The journey map surfaced recurring pain points, emotional highs and lows, and the moments where AI support could genuinely help.', ratio: '16/8' },
+          { t: 'p', text: 'Before sketching anything, we mapped her work across the reporting lifecycle: where information comes from, where decisions get made, and where doubt creeps in.' },
+          { t: 'img', src: m('journey-map.webp'), caption: 'Aisha’s journey map: steps, tools, emotions and the moments AI could genuinely help.' },
           { t: 'cards', items: [
-            { title: 'No personal workspace', text: 'Releasers see team-wide workflows but cannot prioritize tasks or customize their own review queues.' },
-            { title: 'Analytical drift', text: 'As intelligence is sanitized across tiers, subtle shifts in meaning can change how it is interpreted downstream.' },
-            { title: 'Revision visibility gap', text: 'Revised reports lack edit tracking, so releasers re-read entire reports just to find what changed.' },
+            { title: 'No space of her own', text: 'She sees the team’s workflow but can’t set her own priorities or review queue.' },
+            { title: 'Analytical drift', text: 'As a report is sanitized tier by tier, small shifts in wording change how it’s read.' },
+            { title: 'Invisible revisions', text: 'Revised reports carry no edit history, so she re-reads everything to find what changed.' },
           ] },
         ],
       },
       {
-        id: 'exploration',
-        title: 'Exploring & critique',
+        id: 'exploring', title: 'Sketch, critique, repeat',
         blocks: [
-          { t: 'p', text: 'We explored multiple interface concepts through rapid sketching. Rather than committing early, each of us independently generated concepts, then refined them through classroom critique and discussions with our instructor before moving to mid-fidelity screens.' },
-          { t: 'gallery', cols: 3, ratio: '4/3', items: [
-            { label: 'Initial idea sketches' },
-            { label: 'Concept sketches' },
-            { label: 'Final variation sketches' },
+          { t: 'p', text: 'Each of us sketched on our own first, so we wouldn’t settle on one idea too early. Then we pulled the concepts apart in class critique and with our instructor, three rounds in all, before moving to mid-fidelity screens.' },
+          { t: 'gallery', cols: 1, items: [
+            { src: m('sketches-initial.webp'), caption: 'Round one: everything on the table.' },
+            { src: m('sketches-concepts.webp'), caption: 'Round two: three concepts worth developing.' },
+            { src: m('sketches-final.webp'), caption: 'Round three: the direction we took forward.' },
           ] },
-          { t: 'h3', text: 'Refining the workflow' },
-          { t: 'p', text: "As our understanding deepened, we realized Aisha's work spans three distinct but connected activities. Instead of one large interface, we organized the product around them:" },
-          { t: 'flow', items: ['Customer management', "Aisha's understanding of the report", "The team's understanding of Aisha's feedback"] },
+          { t: 'h3', text: 'Three jobs, not one screen' },
+          { t: 'p', text: 'The more we learned, the clearer it got: Aisha’s work is three connected jobs. So instead of one giant interface, we organised Merlin around them.' },
+          { t: 'flow', items: ['Managing her customers', 'Understanding the report', 'Making sure the team understands her feedback'] },
+          { t: 'img', src: m('workflow.webp'), caption: 'Rebuilding the workflow on the wall, then in FigJam.' },
         ],
       },
       {
-        id: 'validation',
-        title: 'Back to the experts',
+        id: 'experts', title: 'Back to the experts',
         blocks: [
-          { t: 'p', text: 'We took our first prototypes back to intelligence analysts to check whether our concepts matched real reporting practice.' },
-          { t: 'lead', text: 'The strongest theme: reduce visual complexity. Their work is already reading-heavy, so any visual noise adds effort instead of removing it.' },
-          { t: 'p', text: 'That feedback shaped the next iteration of Merlin. We simplified layouts, clarified hierarchy and rethought how and when AI assistance should appear.' },
+          { t: 'p', text: 'We took our first prototype back to intelligence analysts. Their strongest feedback:' },
+          { t: 'lead', text: 'Their work is already reading-heavy. Anything extra on the screen adds effort instead of removing it.' },
+          { t: 'p', text: 'So we simplified. Fewer panels, a clearer hierarchy, and AI that shows up when it’s useful instead of all the time.' },
         ],
       },
       {
-        id: 'solution',
-        title: 'Introducing Merlin',
+        id: 'merlin', title: 'Meet Merlin',
         blocks: [
           { t: 'lead', text: 'Aligned intelligence. Trusted dissemination.' },
-          { t: 'p', text: 'Merlin helps intelligence reporters manage the controlled review and release of tiered reports. It surfaces analytical drift, contextual insights and customer impact across tiers, with tier comparison through highlighting and querying, full report dependency mapping and AI task suggestions.' },
-          { t: 'p', text: 'Two interaction models kept emerging during exploration: a familiar document-based workspace and a node-based view of relationships between reports, decisions and dependencies. We combined them. Analysts work in a traditional editor and switch to the node view whenever they need context or traceability.' },
-          { t: 'img', label: 'Merlin: editor and node view', ratio: '16/9' },
-        ],
-      },
-      {
-        id: 'features',
-        title: 'Key features',
-        blocks: [
+          { t: 'p', text: 'Two ideas kept coming back during exploration: a familiar document editor, and a node view that shows how reports, tiers and decisions connect. We kept both. Analysts write in the editor they know, and switch to the node view whenever they need the bigger picture.' },
           { t: 'features', items: [
-            { title: 'Node-based traceability', text: 'A full node map of each report shows its revision history and decisions across tiers, connects related reports and preserves AI–human interactions, so Aisha can see exactly how each decision was made.' },
-            { title: 'Customer group management', text: 'Review, approve or edit distribution groups right inside the report. Expansion requests can be approved instantly or routed to a senior authority.' },
-            { title: 'Cross-tier highlight sync', text: 'Highlighting content in one tier reflects it across every open tier. Aisha can ask the AI to compare sections and annotate them back to other analysts.' },
-            { title: 'Multi-tier viewing', text: 'Pull up to five tiers side by side and run comparisons with the AI.' },
-            { title: 'Release checklist', text: 'Before release, a consolidated checklist confirms classification, source protection and tier approvals in one place.' },
+            { title: 'Node-based traceability', video: m('node.mp4'), text: 'Every report becomes a map of its revisions and decisions across tiers, linked to related reports. Each AI suggestion and human decision is kept, so Aisha can always see how a call was made.' },
+            { title: 'Customer groups, in the report', video: m('customer.mp4'), text: 'Review, approve or edit who receives a report without leaving it. Requests to widen distribution can be approved on the spot or sent to a senior authority.' },
+            { title: 'Highlights that follow you', video: m('highlight.mp4'), text: 'Highlight a passage in one tier and it lights up in every open tier. Ask the AI to compare them, then annotate and send it back to the analysts.' },
+            { title: 'Up to five tiers side by side', video: m('multi.mp4'), text: 'Open several tiers at once and let the AI point out where meaning drifted between them.' },
+            { title: 'One last checklist', video: m('checklist.mp4'), text: 'Before release, a single checklist confirms classification, source protection and approvals for every tier.' },
           ] },
         ],
       },
       {
-        id: 'design-system',
-        title: 'A calm design system',
-        blocks: [
-          { t: 'p', text: 'Analysts spend long stretches reading and comparing reports, so the interface had to stay visually calm while holding a lot of complex information. We built a lightweight design system around readability, hierarchy, consistency and accessibility, from type and spacing to status indicators and color.' },
-          { t: 'img', label: 'Design system: type, color, components', ratio: '16/8' },
-        ],
-      },
-      {
-        id: 'impact',
-        title: 'Impact',
+        id: 'impact', title: 'What changed',
         blocks: [
           { t: 'cards', items: [
-            { title: 'Improved transparency', text: 'Report evolution, AI recommendations and workflow dependencies are visible at a glance.' },
-            { title: 'Reduced cognitive load', text: 'Fewer repetitive comparisons and less manual tracking across report tiers.' },
-            { title: 'Greater analyst confidence', text: 'Informed, policy-aware decisions, with humans firmly in control.' },
+            { title: 'More transparent', text: 'How a report evolved, what the AI suggested and who approved what are visible at a glance.' },
+            { title: 'Less to hold in your head', text: 'Far fewer manual comparisons and less tracking across tiers.' },
+            { title: 'Humans stay in charge', text: 'AI flags and explains. Aisha decides, with the evidence in front of her.' },
           ] },
-          { t: 'img', label: 'Final scenario video', caption: 'Aisha uses Merlin to manage and release intelligence ahead of peace talks between two fictional nations, resolving framing conflicts across tiers with AI support.', ratio: '16/9' },
+          { t: 'p', text: 'What I took away: in high-stakes work, trust in AI isn’t built by making it smarter. It’s built by making its reasoning easy to check.' },
         ],
       },
     ],
@@ -174,118 +130,205 @@ export const projects = [
   {
     id: 'specsight',
     title: 'SpecSight',
-    tagline: 'Checking AI-generated code against the spec, before peer review',
+    hook: 'The AI says it’s done. Is it?',
     summary:
-      'A solo research and design project on AI-assisted software development: helping developers feel confident that AI-written code meets the spec before they send it for review.',
-    categories: ['ai', 'research'],
-    tags: ['Developer tools', 'AI', 'Solo project'],
+      'A VS Code companion I researched, designed and prototyped on my own. It checks AI-written code against the task’s specs, shows what broke and why, and hands the evidence to peer review.',
+    thumb: s('shot-results.webp'),
+    cover: s('shot-intro.webp'),
+    type: 'AI · Developer tools',
     year: '2026',
-    comingSoon: true,
-    thumbLabel: 'Spec check view',
-  },
-
-  /* ──────────────────────────── BUTTERFLY ──────────────────────────── */
-  {
-    id: 'silent-wings',
-    title: 'Reviving the Silent Wings',
-    tagline: 'Preserved butterfly specimens, brought back to life',
-    summary:
-      'An immersive museum experience with projection mapping, gesture and motion tracking that turns a passing glance at preserved specimens into curiosity about conservation.',
-    categories: ['immersive'],
-    tags: ['Immersive experience', 'Interface design', 'Museum'],
-    year: '2025',
-    thumbLabel: 'Specimen interface screen',
+    color: 'persimmon',
+    links: [
+      { label: 'Open the interactive case study', href: 'https://specsightresearch.netlify.app/' },
+      { label: 'Try the prototype', href: 'https://specsightresearch.netlify.app/demo.html' },
+    ],
     meta: {
-      Role: 'Research · UI Design · 3D Design',
-      Team: '2 designers',
-      Timeline: 'Sep — Dec 2025',
-      Partner: 'Museum of Life and Science, Durham',
-      Course: 'MGXD Design Studio I',
-      Tools: 'Figma · After Effects · Spline',
+      Role: 'Solo: research, design, prototyping',
+      Course: 'GD 503 Design Studio',
+      Timeline: 'Fall 2026',
+      Research: '7 interviews, 3 roles',
+      Tools: 'Figma, FigJam, HTML/CSS/JS',
     },
-    tldr: {
-      Problem:
-        'Visitors paused only briefly at preserved butterfly specimens before heading into the conservatory, and the experience rarely went beyond a small label.',
-      Solution:
-        'An immersive transition corridor: interactive specimen displays, ambient projection mapping, and motion and gesture tracking that respond to how visitors move.',
-      Outcome:
-        'I led the interactive interface design: a futuristic but calm visual language that reveals information gradually, so the butterfly stays the hero.',
+    glance: {
+      Problem: 'Developers already check AI-generated code against a task’s acceptance criteria, but how sure they feel depends on how well the story was written. Misses show up at peer review, and the rework starts over.',
+      'What I did': 'Seven interviews across engineering, QA and product, thematic analysis, five maps, two rounds of wireframes with usability testing, and a working prototype in code.',
+      Outcome: 'A companion that verifies the AI’s work spec by spec before review. Testing cut the flow from 28 screens to 17, and the evidence summary was testers’ favourite part.',
     },
     sections: [
       {
-        id: 'overview',
-        title: 'Overview',
+        id: 'problem', title: 'The code looks right. Is it right?',
         blocks: [
-          { t: 'p', text: "Museums are full of remarkable stories, yet many exhibits still rely on static displays that visitors glance at for a few moments. At the Museum of Life and Science's Butterfly Conservatory in Durham, we watched visitors pause briefly at preserved specimens before moving on. Children pointed and asked questions, but the interaction rarely went beyond reading a small label." },
-          { t: 'p', text: 'That observation led us to rethink the transition space leading into the conservatory, turning passive observation into active exploration.' },
+          { t: 'p', text: 'AI agents write a lot of code now, and developers are expected to check it before anyone else sees it. They do, carefully. But how confident they feel depends on things they don’t control: how clearly the story was written, how much context the AI had, and how much of their testing they can actually show afterwards.' },
+          { t: 'quote', label: 'How might we', text: 'How might we help developers confidently verify that AI-generated code meets the acceptance criteria of their task before sending it for peer review?' },
         ],
       },
       {
-        id: 'challenge',
-        title: 'The challenge',
+        id: 'listen', title: 'Listen, then find the patterns',
         blocks: [
-          { t: 'p', text: 'Our challenge was not to redesign the conservatory, but to transform an overlooked corridor into an experience that sparks curiosity before visitors enter the living habitat.' },
-          { t: 'gallery', cols: 3, ratio: '4/5', items: [
-            { label: 'Corridor: specimen cases' },
-            { label: 'Corridor: information labels' },
-            { label: 'Corridor: unused wall' },
+          { t: 'stats', items: [['7', 'interviews'], ['3', 'roles'], ['8', 'themes'], ['5', 'maps']] },
+          { t: 'p', text: 'I talked to the people who write, review and plan AI-assisted code: four engineers, a QA tester and product owners. I coded every interview, clustered the codes into eight themes, and mapped who and what surrounds the developer.' },
+          { t: 'gallery', cols: 2, items: [
+            { src: s('stakeholder.webp'), caption: 'Stakeholder map' },
+            { src: s('ecosystem.webp'), caption: 'Ecosystem map' },
           ] },
-          { t: 'quote', label: 'How might we', text: 'How might we transform preserved butterfly specimens into an interactive experience that inspires curiosity while helping visitors understand why butterfly conservation matters?' },
         ],
       },
       {
-        id: 'space',
-        title: 'Understanding the space',
+        id: 'narrow', title: 'Narrowing it to one moment',
         blocks: [
-          { t: 'p', text: 'We focused on the entrance corridor because it naturally works as a transition between the outside world and the living habitat. We collected references independently, combined them into a shared direction, and found four opportunities:' },
+          { t: 'p', text: 'The journey map showed where things break: the minute the agent says “done” and the developer has to decide whether to trust it. That became the one moment SpecSight would own.' },
+          { t: 'img', src: s('journey.webp'), caption: 'The verify-before-review developer’s journey, with the moment SpecSight steps in.' },
+        ],
+      },
+      {
+        id: 'iterate', title: 'From sketch to screen, twice',
+        blocks: [
+          { t: 'p', text: 'Three participants worked through the first prototype, and my instructor reviewed it. Their notes added up to 34 problems, most of them about the flow as a whole. People got lost in the steps.' },
+          { t: 'stats', items: [['34', 'problems noted'], ['28 → 17', 'screens'], ['1', 'click to verify']] },
+          { t: 'list', items: [
+            'Checks now run in the background. One click on Verify runs every test.',
+            'Setup screens are gone. The terms overlay and related-tickets screen were cut.',
+            'Results, fixes and clarifications now live in one place.',
+          ] },
+          { t: 'img', src: s('usability.webp'), caption: 'Usability findings, grouped by theme.' },
+        ],
+      },
+      {
+        id: 'eye', title: 'Why an eye?',
+        blocks: [
+          { t: 'p', text: 'Developers told me they want the AI to show its evidence before they approve anything. So SpecSight’s mark is an eye that looks at each spec, tests it, and reports what it sees. Each spec owns a slice of the iris, so you can read progress without reading a word.' },
+          { t: 'gallery', cols: 3, items: [
+            { src: s('evo-sketch.webp'), caption: 'The first sketch' },
+            { src: s('evo-lens.webp'), caption: '3 of 5 verified' },
+            { src: s('evo-verified.webp'), caption: 'All five pass' },
+          ] },
+          { t: 'p', text: 'Testers noticed colours being reused for different things, so I fixed it: one colour, one meaning, everywhere. Green passed, coral broke, amber needs you.' },
+        ],
+      },
+      {
+        id: 'features', title: 'What SpecSight does',
+        blocks: [
+          { t: 'features', items: [
+            { title: 'Verify in one click', video: s('verify.mp4'), text: 'When the agent says it’s done, SpecSight offers to check its work against the task’s specs. One click reads them, opens the lens and starts testing.' },
+            { title: 'Clarify a vague spec', video: s('clarify.mp4'), text: 'If a spec is ambiguous, SpecSight shows what it found. You add the missing context and only that spec re-tests.' },
+            { title: 'See exactly what broke', video: s('recording.mp4'), text: 'Every test is recorded in a sandboxed copy of the app. Step through a failing test to see the moment it went wrong.' },
+            { title: 'Fix, with the reason', video: s('fix.mp4'), text: 'Suggested fixes say which specs they close and why. Send one to the agent and the broken specs re-test on their own.' },
+            { title: 'The full map', video: s('fullmap.mp4'), text: 'Zoom out to every spec and test in one view, then jump straight to the code.' },
+            { title: 'Your own test case', video: s('mine.mp4'), text: 'Write a case in plain words. SpecSight runs it like the others and can add it to the task’s tests.' },
+            { title: 'Proof Capsule', video: s('summary.mp4'), text: 'A summary of every spec, test and fix, including what wasn’t tested, attached to the pull request for review.' },
+          ] },
+        ],
+      },
+      {
+        id: 'next', title: 'What comes next',
+        blocks: [
+          { t: 'cards', items: [
+            { title: 'Test with working engineers', text: 'On their own sprint tickets, with their own agents and codebases.' },
+            { title: 'Design the reviewer’s side', text: 'Reviewers asked how code was tested. A reviewer view of the Proof Capsule would answer that inside the pull request.' },
+            { title: 'Two tasks at once', text: 'Check two related tickets in one run and flag when fixing one breaks the other.' },
+          ] },
+        ],
+      },
+    ],
+  },
+
+  /* ──────────────────────────── SILENT WINGS ──────────────────────────── */
+  {
+    id: 'silent-wings',
+    title: 'Reviving the Silent Wings',
+    hook: 'A museum corridor worth slowing down for.',
+    summary:
+      'For the Museum of Life and Science in Durham, we turned preserved butterfly specimens into an immersive conservation experience, with projection, motion and gesture tracking. I led the interface design.',
+    thumb: b('cover.webp'),
+    cover: b('cover.webp'),
+    type: 'Immersive · Spatial',
+    year: '2025',
+    color: 'sage',
+    meta: {
+      Role: 'Research, UI design (lead), 3D',
+      Team: '2 designers',
+      Timeline: 'Sep – Dec 2025',
+      Partner: 'Museum of Life and Science',
+      Tools: 'Figma, After Effects, Spline',
+    },
+    glance: {
+      Problem: 'Visitors gave the preserved butterflies a few seconds and a glance at the label on their way into the conservatory.',
+      'What I did': 'Observed visitors in the space, built mood boards and storyboards, led the design of the interactive specimen interface, and modelled the corridor in 3D.',
+      Outcome: 'A calm, immersive corridor: interactive specimen displays, ambient projection, and butterflies that gather when you stand still and flutter when you point.',
+    },
+    sections: [
+      {
+        id: 'noticed', title: 'What we noticed',
+        blocks: [
+          { t: 'p', text: 'At the Butterfly Conservatory in Durham, the living butterflies get all the attention. Just before them, in a quiet corridor, sit preserved specimens that visitors pass in seconds. Kids pointed and asked questions, but the experience rarely went further than a small label.' },
+          { t: 'gallery', cols: 3, items: [
+            { src: b('space-2.webp') }, { src: b('space-3.webp') }, { src: b('space-4.webp') },
+          ] },
+          { t: 'quote', label: 'How might we', text: 'How might we turn preserved specimens into an experience that sparks curiosity and helps visitors understand why butterfly conservation matters?' },
+        ],
+      },
+      {
+        id: 'space', title: 'Reading the space',
+        blocks: [
+          { t: 'p', text: 'We didn’t want to redesign the conservatory. We wanted to make the corridor before it a proper beginning. We collected references separately, merged them into one direction, and found four opportunities.' },
           { t: 'list', ordered: true, items: [
-            'Bring preserved specimens to life through digital augmentation.',
-            'Turn static information panels into interactive learning experiences.',
-            'Activate the unused wall with large-scale projection mapping.',
-            'Extend interaction onto the floor with motion-responsive projections.',
+            'Bring the preserved specimens to life with digital layers.',
+            'Turn static labels into something you can explore.',
+            'Use the empty wall for large-scale projection.',
+            'Let the floor respond to how people move.',
           ] },
-          { t: 'gallery', cols: 3, ratio: '1/1', items: [
-            { label: 'Storyboard: scene 01' }, { label: 'Storyboard: scene 02' }, { label: 'Storyboard: scene 03' },
-            { label: 'Storyboard: scene 04' }, { label: 'Storyboard: scene 05' }, { label: 'Storyboard: scene 06' },
+          { t: 'gallery', cols: 2, items: [
+            { src: b('mood-1.webp') }, { src: b('mood-2.webp') }, { src: b('mood-3.webp') }, { src: b('mood-4.webp') },
           ] },
         ],
       },
       {
-        id: 'interface',
-        title: 'Designing the interface',
+        id: 'story', title: 'Storyboarding the visit',
         blocks: [
-          { t: 'p', text: 'I led the design of the interactive interface that accompanies each specimen. The goal was an interface that felt immersive and futuristic without distracting from the butterfly itself.' },
-          { t: 'p', text: 'After studying museums, science exhibits and futuristic interfaces, I built a visual language that balances scientific information with engaging interaction: subtle motion, layered information and clear navigation. Instead of long descriptions, information is revealed gradually, so visitors explore what interests them at their own pace.' },
-          { t: 'gallery', cols: 3, ratio: '9/16', items: [
-            { label: 'Home', caption: 'Home' },
-            { label: 'Stories of fragility', caption: 'Stories of fragility' },
-            { label: 'Magic sliders', caption: 'Magic sliders' },
-          ] },
+          { t: 'p', text: 'We sketched the visit from the doorway to the conservatory, one moment at a time.' },
+          { t: 'gallery', cols: 3, items: [1, 2, 3, 4, 5, 6].map((i) => ({ src: b(`story-${i}.webp`) })) },
         ],
       },
       {
-        id: 'beyond',
-        title: 'Beyond the screen',
+        id: 'interface', title: 'Designing the interface',
+        blocks: [
+          { t: 'p', text: 'I led the design of the screen beside each specimen. The challenge was making it feel futuristic without upstaging the butterfly. I settled on a quiet visual language with soft motion and layered information that reveals itself as you explore, so visitors go as deep as they want.' },
+          { t: 'gallery', cols: 3, items: [
+            { src: b('screen-1.webp'), caption: 'Home' },
+            { src: b('screen-2.webp'), caption: 'Stories of fragility' },
+            { src: b('screen-3.webp'), caption: 'Magic sliders' },
+          ] },
+          { t: 'video', src: b('prototype-screens.mp4'), caption: 'The interface prototype.' },
+        ],
+      },
+      {
+        id: 'beyond', title: 'Beyond the screen',
         blocks: [
           { t: 'h3', text: 'Projection mapping' },
-          { t: 'p', text: 'The walls become an ambient landscape of subtle butterfly movement, extending the experience beyond the interface.' },
-          { t: 'img', label: 'Wall projection', ratio: '16/7' },
+          { t: 'p', text: 'The wall becomes a quiet landscape of butterflies in motion, so the experience reaches past the screens.' },
+          { t: 'video', src: b('wall.mp4') },
           { t: 'h3', text: 'Motion tracking' },
-          { t: 'p', text: 'To encourage visitors to slow down, a gentle ring of butterflies gathers around their feet when they stay in one place, and disperses the moment they start walking again.' },
-          { t: 'gallery', cols: 2, ratio: '4/3', items: [{ label: 'Butterflies gather' }, { label: 'Butterflies disperse' }] },
+          { t: 'p', text: 'To get people to slow down, butterflies gather around your feet when you stand still, and scatter when you walk on.' },
+          { t: 'gallery', cols: 2, items: [{ video: b('leg1.mp4'), caption: 'They gather' }, { video: b('leg2.mp4'), caption: 'They scatter' }] },
           { t: 'h3', text: 'Gesture tracking' },
-          { t: 'p', text: 'Pointing at a specimen makes it softly glow and flap its wings, symbolically bringing it back to life, while the display beside it opens that species’ story.' },
-          { t: 'img', label: 'Gesture interaction', ratio: '16/7' },
+          { t: 'p', text: 'Point at a specimen and it glows and flaps its wings, as if it’s come back to life, while the screen beside it tells its story.' },
+          { t: 'video', src: b('touch.mp4') },
         ],
       },
       {
-        id: 'iteration',
-        title: 'A direction we let go',
+        id: 'let-go', title: 'An idea we let go',
         blocks: [
-          { t: 'p', text: "I first explored a narrative concept: the opposite wall as an evolving ecosystem that slowly woke up as visitors walked by, from glowing trails to a chrysalis emerging and butterflies taking flight." },
-          { t: 'p', text: 'In critique we realized this cinematic story could compete with the specimen displays and pull attention away from the butterflies themselves. So we refined it into a calmer ambient projection that supports the displays instead of leading the experience.' },
-          { t: 'gallery', cols: 2, ratio: '16/10', items: [{ label: 'Narrative concept (explored)' }, { label: 'Ambient projection (final)' }] },
-          { t: 'img', label: '3D model of the corridor', ratio: '16/8' },
+          { t: 'p', text: 'My first idea for the wall was a story: an ecosystem that slowly woke up as you walked past, from glowing trails to a chrysalis to butterflies taking flight.' },
+          { t: 'p', text: 'In critique we realised it would compete with the specimens for attention. So we calmed it down into an ambient projection that supports the displays instead of leading them.' },
+          { t: 'gallery', cols: 2, items: [{ video: b('alt.mp4'), caption: 'The story version' }, { video: b('new.mp4'), caption: 'The calmer final' }] },
+        ],
+      },
+      {
+        id: 'model', title: 'Building it in 3D',
+        blocks: [
+          { t: 'p', text: 'To check scale and sightlines, we modelled the corridor and walked through it before anyone built anything.' },
+          { t: 'video', src: b('model-walkthrough.mp4') },
+          { t: 'gallery', cols: 2, items: [1, 2, 4, 5].map((i) => ({ src: b(`model-${i}.webp`) })) },
         ],
       },
     ],
@@ -295,136 +338,78 @@ export const projects = [
   {
     id: 'design-library',
     title: 'Design Library Research',
-    tagline: 'How seating and space shape student collaboration',
+    hook: 'Why can’t students find a place to work together?',
     summary:
-      "A mixed-methods study for NC State's Design Library on why students struggle to find space for group work, and what to change.",
-    categories: ['research'],
-    tags: ['UX research', 'Mixed methods', 'Spatial behavior'],
+      'A ten-method research study for NC State’s Design Library on seating, space and group work, ending in prioritised recommendations, plus a modelling method we invented along the way.',
+    thumb: l('cover.webp'),
+    cover: l('cover.webp'),
+    type: 'UX research',
     year: '2025',
-    thumbLabel: 'Findings & data visualization',
+    color: 'marigold',
     meta: {
-      Role: 'UX Research',
+      Role: 'UX research',
       Team: '4 designers',
-      Timeline: 'Aug — Nov 2025',
+      Timeline: 'Aug – Nov 2025',
       Partner: 'NC State Design Library',
-      Course: 'Design Research Methods',
-      Tools: 'Figma · FigJam · Google Sheets',
+      Tools: 'FigJam, Google Sheets, Figma',
     },
-    tldr: {
-      Problem:
-        'The library is a central study space for design students, but crowd flow is uneven and students struggle to find seating for planned group work.',
-      Solution:
-        'Ten research and modeling methods, from open coding of survey data to fly-on-the-wall observation and a new method we designed: Thematic Archetype Mapping.',
-      Outcome:
-        'Six key findings and prioritized recommendations: dedicated collaborative zones, seating variety, movable furniture and clearer spatial cues.',
+    glance: {
+      Problem: 'The Design Library is a key study space, but students who plan group work struggle to find seating that supports it.',
+      'What we did': 'Ten research and modelling methods across two phases, from open coding of survey data to fly-on-the-wall observation, plus Thematic Archetype Mapping, a method we created.',
+      Outcome: 'Six findings and prioritised recommendations: dedicated collaborative zones, more seating variety, movable furniture and clearer cues.',
     },
     sections: [
       {
-        id: 'summary',
-        title: 'Summary',
+        id: 'question', title: 'The question',
         blocks: [
-          { t: 'quote', label: 'Research purpose', text: 'Investigate how the Design Library study lounge can support students who need flexible, comfortable and collaborative seating for group work.' },
-          { t: 'h3', text: 'Key findings' },
+          { t: 'p', text: 'The library committee had collected student feedback through surveys and pop-up interviews. Our job was to make sense of it, go and see for ourselves, and work out what to change. One theme kept surfacing: students who wanted to work together couldn’t find a place to do it.' },
+          { t: 'quote', label: 'Research question', text: 'How can flexible, varied seating in the study lounge help undergraduates find a space for planned group work, and the connection that comes with it?' },
+          { t: 'img', src: l('timeline.webp'), caption: 'Our timeline across the discovery and definition phases.' },
+        ],
+      },
+      {
+        id: 'found', title: 'What we found',
+        blocks: [
           { t: 'list', ordered: true, items: [
-            'The current layout does not support flexible seating for collaborative work.',
-            'The central space is underused and creates a “fishbowl effect” that discourages group use.',
-            'Students repeatedly reported a lack of seating during peak hours.',
-            "Poor layout flow undermines students' willingness to use the space.",
-            'Students need a balance between quiet individual spaces and group-work areas.',
-            'Seating comfort falls short: couches are “too low,” chairs are “uncomfortable,” and nothing supports long sessions.',
+            'The layout doesn’t support flexible seating for group work.',
+            'The central space is underused. It feels like a fishbowl, so groups avoid it.',
+            'Students run out of seats at peak hours.',
+            'Poor flow through the room puts people off using it.',
+            'Students need both quiet corners and places to talk.',
+            'Comfort falls short: couches too low, chairs uncomfortable, nothing for long sessions.',
           ] },
+          { t: 'img', src: l('findings.webp'), caption: 'How student needs map to today’s spaces and to possible solutions.' },
         ],
       },
       {
-        id: 'context',
-        title: 'Context',
+        id: 'discovery', title: 'Phase 1: Discovery',
         blocks: [
-          { t: 'cards', items: [
-            { title: 'Project context', text: 'The library committee collected student responses through online surveys and pop-up interviews. We analyzed that feedback to find opportunities to improve the space.' },
-            { title: 'Target users', text: 'Undergraduate design students who want to use the library for collaboration and group work.' },
-            { title: 'Motivation', text: 'Students reported confusion finding space for planned group work. We wanted to uncover the obstacles.' },
-          ] },
-          { t: 'quote', label: 'Research question', text: 'How can the study lounge, through flexible and varied seating arrangements, support undergraduate students in finding a space for planned group work, thereby fostering connection that promotes the exchange of knowledge?' },
+          { t: 'method', n: 1, title: 'Open coding & affinity clustering', did: 'Coded the survey responses into clusters like seating, spaces and layout, then merged them as a class into three meta-themes and six core themes.', learned: '“Space” held the most responses, especially limited seating and group areas. That set our direction.', src: l('method-1.webp'), src2: l('method-2.webp') },
+          { t: 'method', n: 2, title: 'Thematic analysis', did: 'Logged every coded phrase in a sheet with its response, code, description, count and theme.', learned: 'Counting made it obvious which patterns were strongest.', src: l('method-3.webp') },
+          { t: 'method', n: 3, title: 'Fly-on-the-wall observation', did: 'Quietly observed seven students across carrels, tables and stacks: where they sat, how long they stayed, when they moved.', learned: 'Real behaviour, pain points and decisions that surveys alone couldn’t show.', src: l('method-4.webp') },
+          { t: 'method', n: 4, title: 'Empathy mapping', did: 'Sorted what students say, think, do and feel, then pulled out pains and gains.', learned: 'A shared picture of the student’s experience to guide everything after.', src: l('method-5.webp') },
+          { t: 'method', n: 5, title: 'Journey mapping', did: 'Followed a “Collaborative Learner” through finding a space, trying to collaborate, adapting and finishing.', learned: 'Exactly where seating lets group work down.', src: l('method-6.webp') },
         ],
       },
       {
-        id: 'discovery',
-        title: 'Phase 01 · Discovery',
+        id: 'definition', title: 'Phase 2: Definition',
         blocks: [
-          { t: 'method', n: '01', title: 'Open coding & affinity clustering',
-            approach: 'Qualitative analysis of student survey responses from the Design Library Committee, looking for patterns through open coding and affinity clustering.',
-            method: 'Round 1: each group coded a set of survey questions into clusters like Seating, Spaces, Collaborative areas and Layout. Round 2: the whole class merged themes into 3 meta-themes and 6 core themes.',
-            outcome: '“Space” held the most responses, especially around limited seating and collaboration areas. That set the direction for our research question.',
-            img: 'Affinity clusters & theme map' },
-          { t: 'method', n: '02', title: 'Thematic analysis',
-            approach: 'Qualitative and quantitative analysis of each response code.',
-            method: 'We organized every coded phrase in a spreadsheet with the raw response, assigned code, code description, number of snippets and theme category.',
-            outcome: 'Quantifying frequency helped us see which patterns were strongest.',
-            img: 'Thematic analysis sheet' },
-          { t: 'method', n: '03', title: 'Fly-on-the-wall observation',
-            approach: 'Non-intrusive observation of seven students across study carrels, tables and the book stacks during regular library hours, with no identifying information recorded.',
-            method: 'We tracked where students sat, how they moved, whether they interacted, how long they stayed and when they shifted seats, using field notes and an observational coding chart.',
-            outcome: 'Captured authentic behavior, pain points and decision-making patterns that surveys alone could not show.',
-            img: 'Observation coding chart' },
-          { t: 'method', n: '04', title: 'Empathy mapping',
-            approach: 'Synthesized what we heard and saw into what students say, think, do and feel.',
-            method: 'Using the four quadrants, we identified pain points (what annoys, confuses or slows students down) and gain points (what they hope for and value).',
-            outcome: "A structured view of students' internal and external experience that guided the rest of the research.",
-            img: 'Empathy map' },
-          { t: 'method', n: '05', title: 'Journey mapping',
-            approach: 'Visualized the end-to-end experience of a “Collaborative Learner” archetype who visits hoping to work with peers but often leaves disappointed.',
-            method: 'Four stages (space identification, collaboration attempt, adaptation and completion), each with touchpoints, thoughts, experience, pains, gains and objectives.',
-            outcome: 'Pinpointed where seating arrangements could better support group work.',
-            img: 'Journey map' },
+          { t: 'method', n: 6, title: 'Poke mapping', did: 'Turned each data point into a character card and clustered them into four groups: “Vibe Seeker”, “I Want It All”, “Design Library Avoiders” and “Princess and the Pea”.', learned: 'Memorable personas that made motivations easy to talk about.', src: l('method-7.webp') },
+          { t: 'method', n: 7, title: 'Dynamic selves', did: 'Used one interview to show the same student in different situations, with context photos instead of stereotypes.', learned: 'Behaviour depends on the task, not just the person.', src: l('method-8.webp') },
+          { t: 'method', n: 8, title: '5 Whys', did: 'Asked “why” five times, starting from our research question.', learned: 'The root cause: students need to feel connected, and the space doesn’t help.', src: l('method-9.webp') },
+          { t: 'method', n: 9, title: 'Thematic Archetype Mapping (our own method)', did: 'Named archetypes from observed behaviour, sorted responses into quadrants, and compared which held the most data.', learned: 'A repeatable way to see which behaviours dominate.', src: l('method-10.webp') },
+          { t: 'method', n: 10, title: 'Epics & user stories', did: 'Turned recurring goals and pains into two epics and their user stories.', learned: 'A clear bridge from research to design requirements.', src: l('method-11.webp') },
         ],
       },
       {
-        id: 'definition',
-        title: 'Phase 02 · Definition',
+        id: 'recommend', title: 'What we recommended',
         blocks: [
-          { t: 'method', n: '06', title: 'Poke mapping',
-            approach: 'A creative modeling method that assigns metaphorical character types to users based on behavior.',
-            method: 'We turned each data point into a user card with a memorable tag, then clustered them into four segments: “Vibe Seeker,” “I Want It All,” “Design Library Avoiders” and “Princess and the Pea.”',
-            outcome: 'Made user motivations easy to grasp and gave our design direction a shape.',
-            img: 'Poke map clusters' },
-          { t: 'method', n: '07', title: 'Dynamic selves',
-            approach: 'Shows how one student acts differently across different tasks and contexts.',
-            method: 'From a pop-up interview transcript, we sorted cards with photos representing the same student in different situations.',
-            outcome: 'Revealed the situations behind behavior, using context photos rather than stereotypes.',
-            img: 'Dynamic selves cards' },
-          { t: 'method', n: '08', title: '5 Whys',
-            approach: 'A root-cause method that keeps asking “why” until the real problem appears.',
-            method: 'Starting from our research question, we asked “why” four to five times until the root cause was clear.',
-            outcome: 'Sharpened our research focus and pointed to future design opportunities.',
-            img: '5 Whys chain' },
-          { t: 'method', n: '09', title: 'Thematic Archetype Mapping (our own method)',
-            approach: 'We designed a new modeling method that clusters user data into behavioral-theme quadrants.',
-            method: 'We named archetypes from observed behavior, sorted responses into the quadrant that best fit, compared which archetypes held the most data, and inferred the most prominent behaviors.',
-            outcome: 'A repeatable way to see which behaviors dominate the data.',
-            img: 'Thematic archetype quadrants' },
-          { t: 'method', n: '10', title: 'Epics & user stories',
-            approach: 'Turned recurring goals and pain points into epics, then into small user stories.',
-            method: 'Two broad epics emerged: “I want a collaborative space to connect with others” and “I want a comfortable environment for learning.”',
-            outcome: 'Bridged research insights and concrete design needs.',
-            img: 'Epics & user stories' },
-        ],
-      },
-      {
-        id: 'recommendations',
-        title: 'Recommendations',
-        blocks: [
-          { t: 'img', label: 'Findings & insights data visualization', ratio: '16/8' },
           { t: 'priority', items: [
-            { level: 'High', items: ['Dedicated collaborative areas with multi-sized table setups.', 'Diverse seating, from ergonomic chairs to soft seating, so students stay longer.'] },
-            { level: 'Medium', items: ['Movable tables and chairs that are easy to rearrange.', 'Separate collaborative spaces with physical or visual dividers.'] },
-            { level: 'Low', items: ['Spatial cues and clear signage to help students find group-work areas.'] },
+            { level: 'High', items: ['Dedicated collaborative areas with tables in different sizes.', 'More seating variety, from ergonomic chairs to soft seating, so students can stay longer.'] },
+            { level: 'Medium', items: ['Movable tables and chairs.', 'Dividers that separate group areas from quiet ones.'] },
+            { level: 'Low', items: ['Signs and visual cues that point to group-work spaces.'] },
           ] },
-          { t: 'h3', text: 'Limitations' },
-          { t: 'cards', items: [
-            { title: 'Short timeline', text: 'Methods were completed within a semester, which limited deeper iteration.' },
-            { title: 'Observation scope', text: 'Observation windows were short, so some collaborative behavior likely went unseen.' },
-            { title: 'Interpretation bias', text: 'Qualitative coding depends on each researcher’s judgment and can vary from coder to coder.' },
-          ] },
+          { t: 'p', text: 'Limits worth naming: one semester, short observation windows, and coding that depends on each researcher’s judgement.' },
         ],
       },
     ],
