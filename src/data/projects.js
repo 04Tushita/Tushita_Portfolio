@@ -16,7 +16,7 @@ export const projects = [
     hook: 'One report. Many readers. No room for drift.',
     summary:
       'With the Laboratory for Analytic Sciences, our team of three designed an AI-assisted workspace that helps intelligence analysts release one report across security tiers, without losing what it means.',
-    thumb: m('cover.webp'),
+    thumb: m('thumb.webp'),
     cover: m('cover.webp'),
     type: 'AI · Enterprise UX',
     year: '2026',
@@ -133,7 +133,7 @@ export const projects = [
     hook: 'The AI says it’s done. Is it?',
     summary:
       'A VS Code companion I researched, designed and prototyped on my own. It checks AI-written code against the task’s specs, shows what broke and why, and hands the evidence to peer review.',
-    thumb: s('shot-results.webp'),
+    thumb: s('thumb.webp'),
     cover: s('shot-intro.webp'),
     type: 'AI · Developer tools',
     year: '2026',
@@ -241,7 +241,7 @@ export const projects = [
     hook: 'A museum corridor worth slowing down for.',
     summary:
       'For the Museum of Life and Science in Durham, we turned preserved butterfly specimens into an immersive conservation experience, with projection, motion and gesture tracking. I led the interface design.',
-    thumb: b('cover.webp'),
+    thumb: b('thumb.webp'),
     cover: b('cover.webp'),
     type: 'Immersive · Spatial',
     year: '2025',
@@ -343,7 +343,7 @@ export const projects = [
     hook: 'Why can’t students find a place to work together?',
     summary:
       'A ten-method research study for NC State’s Design Library on seating, space and group work, ending in prioritised recommendations, plus a modelling method we invented along the way.',
-    thumb: l('cover.webp'),
+    thumb: l('thumb.webp'),
     cover: l('cover.webp'),
     type: 'UX research',
     year: '2025',

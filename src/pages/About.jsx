@@ -9,19 +9,31 @@ import { asset } from '../lib/asset';
 function Carousel() {
   const track = useRef(null);
   const [index, setIndex] = useState(0);
+  // the active photo is whichever frame sits closest to the middle of the strip
+  const sync = () => {
+    const el = track.current;
+    const mid = el.scrollLeft + el.clientWidth / 2;
+    let best = 0, dist = Infinity;
+    Array.from(el.children).forEach((c, i) => {
+      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < dist) { dist = d; best = i; }
+    });
+    setIndex(best);
+  };
   const go = (dir) => {
-    const items = track.current.children;
+    const el = track.current;
+    const items = el.children;
     const next = Math.max(0, Math.min(items.length - 1, index + dir));
-    items[next].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    const c = items[next];
+    el.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - el.clientWidth / 2, behavior: 'smooth' });
+    setIndex(next);
   };
   useEffect(() => {
     const el = track.current;
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setIndex(Number(e.target.dataset.i))),
-      { root: el, threshold: 0.6 }
-    );
-    Array.from(el.children).forEach((c) => io.observe(c));
-    return () => io.disconnect();
+    let t;
+    const on = () => { clearTimeout(t); t = setTimeout(sync, 90); };
+    el.addEventListener('scroll', on, { passive: true });
+    return () => el.removeEventListener('scroll', on);
   }, []);
   return (
     <div className="carousel">
@@ -94,7 +106,7 @@ function TwoSides() {
           <span><Arrow dir="left" size={12} /><Arrow size={12} /></span>
         </div>
       </div>
-      <p className="scribble sides-note">drag me. it’s the same person.</p>
+      <p className="hint sides-note">↔ Drag the handle. Same person, two ways of thinking.</p>
     </div>
   );
 }
@@ -131,7 +143,7 @@ export default function About() {
       <section className="wrap about-hero">
         <div className="about-hero-text">
           <Reveal className="eyebrow">About me</Reveal>
-          <Reveal as="h1" className="about-title" delay={60}>Hi, I’m <em>Tushita</em>.</Reveal>
+          <Reveal as="h1" className="about-title" delay={60}>Hi, I’m <span className="s">Tushita</span>.</Reveal>
           <Reveal as="p" className="about-lead" delay={120}>
             Engineer turned designer, based in Raleigh. I care about the people at the other end of the screen.
           </Reveal>
@@ -155,7 +167,7 @@ export default function About() {
       <section className="wrap sec">
         <Reveal className="sec-head">
           <span className="eyebrow">Two sides</span>
-          <h2 className="h2">I think like an engineer and <em>design like a designer</em>.</h2>
+          <h2 className="h2">I think like an engineer and <span className="s">design like a designer</span>.</h2>
         </Reveal>
         <Reveal><TwoSides /></Reveal>
       </section>
@@ -163,7 +175,7 @@ export default function About() {
       <section className="wrap sec">
         <Reveal className="sec-head">
           <span className="eyebrow">How I got here</span>
-          <h2 className="h2">From writing the code to <em>designing what it does</em>.</h2>
+          <h2 className="h2">From writing the code to <span className="s">designing what it does</span>.</h2>
         </Reveal>
         <Reveal><Path /></Reveal>
       </section>
@@ -171,7 +183,7 @@ export default function About() {
       <section className="wrap sec">
         <Reveal className="sec-head">
           <span className="eyebrow">Working with me</span>
-          <h2 className="h2">What my teammates <em>get</em>.</h2>
+          <h2 className="h2">What my teammates <span className="s">get</span>.</h2>
         </Reveal>
         <div className="wwm">
           {workingWithMe.map((w, i) => (
@@ -187,7 +199,7 @@ export default function About() {
       <section className="wrap sec">
         <Reveal className="sec-head">
           <span className="eyebrow">How I work</span>
-          <h2 className="h2">Listen. Make sense. <em>Make it.</em> Test.</h2>
+          <h2 className="h2">Listen. Make sense. <span className="s">Make it.</span> Test.</h2>
         </Reveal>
         <ol className="steps">
           {process.map((p, i) => (

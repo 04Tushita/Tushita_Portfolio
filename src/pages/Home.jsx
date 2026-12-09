@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { profile, traits, featured } from '../data/profile';
+import { profile, featured } from '../data/profile';
 import { projects } from '../data/projects';
 import { openBadge, ProjectLink } from '../components/Layout';
 import { Arrow, Reveal } from '../components/ui';
@@ -18,7 +18,6 @@ const CODE = `const tushita = {
 };`;
 
 function highlight(src) {
-  // tiny syntax colouring: keys, strings, keywords, punctuation
   return src.split(/("[^"]*"|\b(?:const)\b|\b\w+(?=:)|[{}[\],;=])/g).map((part, i) => {
     if (!part) return null;
     let c = '';
@@ -57,32 +56,27 @@ function Hero() {
     <section className={`hero ${dev ? 'inspect' : ''}`} aria-label="Introduction">
       <div className="hero-grid-bg" aria-hidden="true" />
       <div className="wrap hero-in">
-        <Reveal className="hero-top" data-spec="div · flex · gap 12px">
+        <Reveal className="hero-top" data-spec="nav · flex · gap 10">
           <span className="pill"><i className="dot" /> {profile.availability}</span>
-          <span className="pill ghost">{profile.location}</span>
+          <span className="pill ghost">Product &amp; UX Designer · {profile.location}</span>
         </Reveal>
 
-        <Reveal as="p" className="hello" delay={60}>Hello, I’m</Reveal>
-        <Reveal as="h1" className="name" delay={120} data-spec="h1 · Fraunces 600 · clamp(72px, 15vw, 208px) · #7B2D3B">
-          <span className="br" aria-hidden="true">&lt;</span>Tushita <em>Kaul</em><span className="br" aria-hidden="true">&nbsp;/&gt;</span>
+        <Reveal as="h1" className="hero-title" delay={80} data-spec="h1 · Bricolage Grotesque 700 · 76px / 1.02 · #3A1D23">
+          Hi, I’m Tushita. A product designer who started out <span className="hl">writing code</span>.
         </Reveal>
-        <div className="gap-mark" aria-hidden="true"><span>32</span></div>
 
         <div className="hero-row">
-          <Reveal as="p" className="intro" delay={200} data-spec="p · Inter 400 · 22px / 1.5 · max 34ch">
-            A product &amp; UX designer who used to be a software engineer. I research how people really work,
-            then design tools, especially AI tools, that they can <span className="u">understand, question and trust.</span>
+          <Reveal as="p" className="intro" delay={160} data-spec="p · Inter 400 · 21px / 1.55 · max 46ch">
+            Now I research how people really work, and design tools, especially AI tools, that they can
+            understand, question and trust. Currently at NC State; before that, a software engineer at Tech Mahindra.
           </Reveal>
-          <Reveal className="hero-side" delay={280} data-spec="aside · grid · gap 14px">
-            <dl className="hero-facts">
-              <div><dt>Now</dt><dd>MGXD at NC State</dd></div>
-              <div><dt>Before</dt><dd>Software Engineer at Tech Mahindra</dd></div>
-              <div><dt>Into</dt><dd>AI, enterprise &amp; developer tools</dd></div>
-            </dl>
+          <Reveal className="hero-ctas" delay={240} data-spec="div · flex · gap 10">
+            <a href="#work" className="btn btn-dark">See my work <Arrow dir="down" /></a>
+            <button className="btn btn-ghost" onClick={openBadge}>The 30-second version</button>
           </Reveal>
         </div>
 
-        <Reveal className="hero-controls" delay={340}>
+        <Reveal className="hero-controls" delay={320}>
           <div className="toggle" role="radiogroup" aria-label="View this introduction as">
             <span className="toggle-thumb" style={{ transform: dev ? 'translateX(100%)' : 'none' }} />
             <button role="radio" aria-checked={!dev} className={!dev ? 'on' : ''} onClick={() => setDev(false)}>
@@ -94,112 +88,115 @@ function Hero() {
               Developer view
             </button>
           </div>
-          <span className="scribble" aria-hidden="true">
-            <svg width="40" height="20" viewBox="0 0 44 22" fill="none"><path d="M42 16C30 18 14 14 5 6m0 0l1 8m-1-8l8 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            {dev ? 'same me, now with redlines' : 'flip it, I speak both'}
-          </span>
+          <span className="hint">{dev ? '↳ Same page, now with redlines and specs.' : '↳ Flip it. I speak both.'}</span>
         </Reveal>
 
         <div className="dev-panel" aria-hidden={!dev}>
           <TypedCode run={dev} />
-          <p className="dev-note">This is how I think about handoff: every spacing, size and colour named, so nothing gets lost between Figma and the build.</p>
+          <p className="dev-note">This is how I think about handoff: every size, space and colour named, so nothing gets lost between Figma and the build.</p>
         </div>
-
-        <Reveal className="hero-ctas" delay={400}>
-          <a href="#work" className="btn btn-dark">See my work <Arrow dir="down" /></a>
-          <button className="btn btn-ghost" onClick={openBadge}>The 30-second version</button>
-        </Reveal>
       </div>
     </section>
   );
 }
 
-function Ribbon() {
-  const row = [...traits, ...traits];
-  return (
-    <div className="ribbon" aria-label={`A few things about me: ${traits.join(', ')}`}>
-      <div className="ribbon-track" aria-hidden="true">
-        {row.map((t, i) => (
-          <span key={i}>{t}<svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 1l1.6 5.4L15 8l-5.4 1.6L8 15l-1.6-5.4L1 8l5.4-1.6z" fill="currentColor" /></svg></span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ───────── work ───────── */
+/* ───────── work: big project cards that stack as you scroll ───────── */
 
 export function AccessCover() {
   return (
-    <svg className="access-cover" viewBox="0 0 640 420" role="img" aria-label="Accessibility projects cover">
-      <rect width="640" height="420" fill="#f6e0dc" />
-      <circle cx="520" cy="80" r="140" fill="#efc9c3" />
-      <text x="56" y="250" fontFamily="Fraunces, Georgia, serif" fontSize="210" fontWeight="600" fill="#7b2d3b">Aa</text>
-      <g transform="translate(56 300)">
-        {['#3b1e24', '#7b2d3b', '#c97b84', '#f0cf7e', '#fcf7f2'].map((c, i) => (
-          <rect key={c} x={i * 56} y="0" width="46" height="46" rx="12" fill={c} stroke="#3b1e24" strokeOpacity=".15" />
+    <svg className="access-cover" viewBox="0 0 800 520" role="img" aria-label="Accessibility projects">
+      <defs>
+        <linearGradient id="acg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f8e6e2" /><stop offset="1" stopColor="#efcfc9" /></linearGradient>
+      </defs>
+      <rect width="800" height="520" fill="url(#acg)" />
+      <circle cx="660" cy="90" r="170" fill="#fff" opacity=".35" />
+      <text x="70" y="300" fontFamily="Bricolage Grotesque, Inter, sans-serif" fontSize="230" fontWeight="800" letterSpacing="-10" fill="#7b2d3b">Aa</text>
+      <g transform="translate(74 360)">
+        {['#3a1d23', '#7b2d3b', '#c97b84', '#e9a57e', '#fdf8f3'].map((c, i) => (
+          <rect key={c} x={i * 62} y="0" width="50" height="50" rx="14" fill={c} stroke="#3a1d23" strokeOpacity=".12" />
         ))}
-        <text x="0" y="78" fontFamily="JetBrains Mono, monospace" fontSize="15" fill="#6b4f55">contrast 7.4 : 1 · AAA</text>
+        <text x="0" y="86" fontFamily="JetBrains Mono, monospace" fontSize="17" fill="#6a4e54">contrast 7.4 : 1 · AAA</text>
       </g>
-      <g transform="translate(390 200)">
-        <rect width="190" height="64" rx="32" fill="#fcf7f2" />
-        <rect x="-7" y="-7" width="204" height="78" rx="39" fill="none" stroke="#7b2d3b" strokeWidth="4" strokeDasharray="10 8" />
-        <text x="95" y="40" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="600" fontSize="20" fill="#3b1e24">Focus me</text>
+      <g transform="translate(470 250)">
+        <rect width="230" height="76" rx="38" fill="#fdf8f3" />
+        <rect x="-8" y="-8" width="246" height="92" rx="46" fill="none" stroke="#7b2d3b" strokeWidth="4" strokeDasharray="12 9" />
+        <text x="115" y="47" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="600" fontSize="23" fill="#3a1d23">Focus me</text>
       </g>
-      <g transform="translate(420 310)" fill="#3b1e24">
-        <path d="M0 0l0 54 14-14 10 22 9-4-10-21 19-1z" />
-      </g>
+      <path d="M560 360l0 62 16-16 12 25 10-5-12-24 22-1z" fill="#3a1d23" />
     </svg>
   );
 }
 
-function Tilt({ children, className = '' }) {
-  const ref = useRef(null);
-  const move = (e) => {
-    const el = ref.current;
-    if (!el || window.matchMedia('(hover: none)').matches) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
-    el.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`);
-    el.style.setProperty('--mx', `${(x * 100 + 50).toFixed(1)}%`);
-    el.style.setProperty('--my', `${(y * 100 + 50).toFixed(1)}%`);
-  };
-  const leave = () => {
-    const el = ref.current;
-    ['--rx', '--ry'].forEach((k) => el.style.setProperty(k, '0deg'));
-  };
-  return <div ref={ref} className={`tilt ${className}`} onPointerMove={move} onPointerLeave={leave}>{children}</div>;
+function ProjectCard({ p, i, total }) {
+  const cta = p.comingSoon ? 'See the layout' : p.external ? 'Explore the case study' : 'Read the case study';
+  return (
+    <article className={`pcard tone-${p.color}`} style={{ '--i': i, top: `calc(92px + ${i * 16}px)` }} data-pcard>
+      <ProjectLink p={p} className="pcard-media" aria-label={`${p.title}: ${cta}`}>
+        {p.thumb ? <img src={asset(p.thumb)} alt={`${p.title} preview`} loading={i < 2 ? 'eager' : 'lazy'} /> : <AccessCover />}
+        <span className="pcard-go">{cta} <Arrow /></span>
+      </ProjectLink>
+      <div className="pcard-text">
+        <div className="pcard-top">
+          <span className="num">{String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
+          <span>{p.type}</span>
+        </div>
+        <h3>{p.title}</h3>
+        <p className="pcard-hook">{p.hook}</p>
+        <p className="pcard-sum">{p.summary}</p>
+        <dl className="pcard-meta">
+          <div><dt>Role</dt><dd>{p.meta.Role}</dd></div>
+          <div><dt>{p.meta.Team ? 'Team' : p.meta.Course ? 'Course' : 'Scope'}</dt><dd>{p.meta.Team || p.meta.Course || `${p.meta.Projects} projects`}</dd></div>
+          <div><dt>When</dt><dd>{p.meta.Timeline}</dd></div>
+        </dl>
+        <div className="pcard-ctas">
+          <ProjectLink p={p} className="btn btn-dark">{cta} <Arrow /></ProjectLink>
+          {p.links && <a href={asset('specsight/#try')} className="btn btn-ghost">Try the prototype</a>}
+        </div>
+      </div>
+    </article>
+  );
 }
 
-function WorkCard({ p, i }) {
+function Work() {
+  const ref = useRef(null);
+  // As the next card slides over, the one underneath eases back a little.
+  useEffect(() => {
+    const cards = Array.from(ref.current.querySelectorAll('[data-pcard]'));
+    let raf = 0;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        cards.forEach((c, i) => {
+          const next = cards[i + 1];
+          if (!next) return c.style.setProperty('--k', 0);
+          const a = c.getBoundingClientRect();
+          const b = next.getBoundingClientRect();
+          const k = Math.max(0, Math.min(1, 1 - (b.top - a.top) / a.height));
+          c.style.setProperty('--k', k.toFixed(3));
+        });
+      });
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => {
+      window.removeEventListener('scroll', on);
+      window.removeEventListener('resize', on);
+    };
+  }, []);
   return (
-    <Reveal className={`wcard tone-${p.color} ${i === 0 ? 'wide' : ''}`} delay={(i % 2) * 90}>
-      <ProjectLink p={p} className="wcard-link" aria-label={`${p.title}: ${p.hook}`}>
-        <Tilt className="wcard-media">
-          <div className="wcard-shine" aria-hidden="true" />
-          {p.thumb ? <img src={asset(p.thumb)} alt="" loading="lazy" /> : <AccessCover />}
-          <span className="wcard-go">{p.comingSoon ? 'Peek at the layout' : p.external ? 'Explore the case study' : 'Read the case study'} <Arrow /></span>
-          {p.comingSoon && <span className="wcard-soon">Write-up coming soon</span>}
-        </Tilt>
-        <div className="wcard-text">
-          <div className="wcard-top">
-            <span className="num">{String(i + 1).padStart(2, '0')}</span>
-            <span>{p.type}</span>
-            <span className="dim">{p.year}</span>
-          </div>
-          <h3>{p.title}</h3>
-          <p className="wcard-hook">{p.hook}</p>
-          <p className="wcard-sum">{p.summary}</p>
-          <ul className="wcard-meta">
-            <li>{p.meta.Role}</li>
-            <li>{p.meta.Team || p.meta.Course || `${p.meta.Projects} projects`}</li>
-            <li>{p.meta.Timeline}</li>
-          </ul>
+    <section id="work" className="wrap sec work" aria-labelledby="work-title">
+      <Reveal className="sec-head row">
+        <div>
+          <span className="eyebrow">Selected work</span>
+          <h2 id="work-title" className="h2">Five projects, five very different <span className="s">groups of people</span>.</h2>
         </div>
-      </ProjectLink>
-    </Reveal>
+        <p className="lede">Intelligence analysts, developers, museum visitors, students and people a typical design leaves out.</p>
+      </Reveal>
+      <div className="stack" ref={ref}>
+        {projects.map((p, i) => <ProjectCard key={p.id} p={p} i={i} total={projects.length} />)}
+      </div>
+    </section>
   );
 }
 
@@ -209,21 +206,19 @@ function Featured() {
       <Reveal className="sec-head row">
         <div>
           <span className="eyebrow">Featured</span>
-          <h2 id="feat-title" className="h2">Where my work has <em>shown up</em>.</h2>
+          <h2 id="feat-title" className="h2">Where my work has <span className="s">shown up</span>.</h2>
         </div>
-        <p className="lede">Two projects that NC State has written about.</p>
+        <p className="lede">NC State has written about two of these projects.</p>
       </Reveal>
       <div className="feat-grid">
         {featured.map((f, i) => (
           <Reveal key={f.href} delay={i * 100}>
-            <a className="feat-card" href={f.href} target="_blank" rel="noreferrer">
+            <a className="feat" href={f.href} target="_blank" rel="noreferrer">
               <div className="feat-img"><img src={asset(f.thumb)} alt="" loading="lazy" /></div>
-              <div className="feat-text">
-                <span className="feat-src">{f.source} · {f.date}</span>
-                <h3>{f.title}</h3>
-                <p>{f.note}</p>
-                <span className="feat-go">Read the feature <Arrow dir="up-right" /></span>
-              </div>
+              <span className="feat-src">{f.source} · {f.date}</span>
+              <h3>{f.title}</h3>
+              <p>{f.note}</p>
+              <span className="feat-go">Read the feature <Arrow dir="up-right" /></span>
             </a>
           </Reveal>
         ))}
@@ -236,17 +231,12 @@ function AboutTeaser() {
   return (
     <section className="wrap sec">
       <Reveal className="teaser">
-        <div className="teaser-arch" aria-hidden="true">
-          <div className="arch-photo"><span>TK</span></div>
-          <span className="arch-tag a">ex-engineer</span>
-          <span className="arch-tag b">researcher</span>
-          <span className="arch-tag c">singer</span>
-        </div>
+        <div className="teaser-photo" aria-hidden="true"><span>Photo coming soon</span></div>
         <div className="teaser-text">
-          <span className="eyebrow light">Off the case studies</span>
-          <h2 className="h2">The person behind <em>the process</em>.</h2>
-          <p>I swapped code for design, moved across the world for it, became a TA, and still sing whenever I get the chance. There’s a bit more to me than case studies.</p>
-          <Link to="/about" className="btn btn-light">Get to know me <Arrow /></Link>
+          <span className="eyebrow">Off the case studies</span>
+          <h2 className="h2">There’s a bit more to me than <span className="s">case studies</span>.</h2>
+          <p>I swapped code for design and moved across the world to study it. I teach, I ran our program’s social media, and I sing whenever I get the chance.</p>
+          <Link to="/about" className="btn btn-dark">Get to know me <Arrow /></Link>
         </div>
       </Reveal>
     </section>
@@ -257,19 +247,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Ribbon />
-      <section id="work" className="wrap sec work" aria-labelledby="work-title">
-        <Reveal className="sec-head row">
-          <div>
-            <span className="eyebrow">Selected work</span>
-            <h2 id="work-title" className="h2">Things I’ve <em>researched, designed</em> and built.</h2>
-          </div>
-          <p className="lede">Intelligence analysts, developers, museum visitors and students. Each project starts with the people.</p>
-        </Reveal>
-        <div className="wgrid">
-          {projects.map((p, i) => <WorkCard key={p.id} p={p} i={i} />)}
-        </div>
-      </section>
+      <Work />
       <Featured />
       <AboutTeaser />
     </>

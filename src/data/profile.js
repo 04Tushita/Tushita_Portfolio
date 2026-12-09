@@ -18,6 +18,7 @@ export const profile = {
 
 // The badge recruiters can "grab" from the top bar.
 export const badge = {
+  pitch: 'A product designer who used to be a software engineer. I research how people really work, then design AI and enterprise tools they can understand and trust.',
   lookingFor: 'Full-time product or UX design roles, ideally on AI, enterprise or developer tools.',
   facts: [
     ['Studying', 'MGXD, NC State University'],
@@ -47,9 +48,9 @@ export const featured = [
     source: 'Laboratory for Analytic Sciences',
     date: 'June 2026',
     title: 'Designing the Future of Intelligence: MGXD Students Take on AI-Assisted Reporting',
-    note: 'Our Merlin prototype, presented to intelligence community stakeholders.',
+    note: 'Our Merlin prototype was one of four the studio presented to intelligence community stakeholders.',
     href: 'https://ncsu-las.org/2026/06/designing-the-future-of-intelligence-mgxd-students-take-on-ai-assisted-reporting/',
-    thumb: 'work/merlin/cover.webp',
+    thumb: 'work/featured/las.webp',
     project: 'merlin',
   },
   {
@@ -58,7 +59,7 @@ export const featured = [
     title: 'Re-envisioning the Design Library',
     note: 'My research on space and collaboration, featured with the course’s library proposals.',
     href: 'https://design.ncsu.edu/academics/re-envisioning-the-design-library/gd-571-design-research-methods/',
-    thumb: 'work/design-library/cover.webp',
+    thumb: 'work/featured/college-of-design.webp',
     project: 'design-library',
   },
 ];

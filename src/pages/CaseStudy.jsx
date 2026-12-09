@@ -183,11 +183,18 @@ function useScrollSpy(ids) {
   return active;
 }
 
-/* The case-study bar: always visible, every chapter one click away (like SpecSight's). */
+/* The case-study bar: always visible, every chapter one click away, and the other projects in a menu. */
 function CaseBar({ p, active }) {
   const nav = useRef(null);
   const [ind, setInd] = useState({ x: 0, w: 0 });
   const [prog, setProg] = useState(0);
+  const [edges, setEdges] = useState({ l: false, r: false });
+  const [menu, setMenu] = useState(false);
+  const measure = () => {
+    const el = nav.current;
+    if (!el) return;
+    setEdges({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+  };
   useEffect(() => {
     const on = () => {
       const h = document.documentElement;
@@ -195,31 +202,68 @@ function CaseBar({ p, active }) {
     };
     on();
     window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
+    window.addEventListener('resize', measure);
+    const el = nav.current;
+    // a normal mouse wheel scrolls the chapter list sideways
+    const wheel = (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth) {
+        e.preventDefault();
+        el.scrollLeft += e.deltaY;
+      }
+    };
+    el.addEventListener('wheel', wheel, { passive: false });
+    el.addEventListener('scroll', measure, { passive: true });
+    measure();
+    return () => {
+      window.removeEventListener('scroll', on);
+      window.removeEventListener('resize', measure);
+      el.removeEventListener('wheel', wheel);
+      el.removeEventListener('scroll', measure);
+    };
   }, []);
   useEffect(() => {
     const el = nav.current?.querySelector(`[data-id="${active}"]`);
     if (!el) return;
     setInd({ x: el.offsetLeft, w: el.offsetWidth });
-    el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    const n = nav.current;
+    n.scrollTo({ left: el.offsetLeft - n.clientWidth / 2 + el.offsetWidth / 2, behavior: 'smooth' });
   }, [active]);
+  const nudge = (d) => nav.current.scrollBy({ left: d * nav.current.clientWidth * 0.6, behavior: 'smooth' });
+  const jump = (id) => (id === 'top' ? window.scrollTo({ top: 0, behavior: 'smooth' }) : document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   return (
     <header className="cbar">
       <div className="cbar-in">
         <Link to="/#work" className="cbar-brand" aria-label="Back to all work">
-          <Logo size={28} /><span className="cbar-back" aria-hidden="true">←</span><span className="cbar-name">{p.title}</span>
+          <span className="cbar-back" aria-hidden="true">←</span><Logo size={32} />
         </Link>
-        <nav className="cbar-nav" ref={nav} aria-label="Chapters">
-          <span className="cbar-ind" style={{ transform: `translateX(${ind.x}px)`, width: ind.w }} />
-          <a href="#top" data-id="top" className={active === 'top' ? 'on' : ''} onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Overview</a>
-          {p.sections.map((s) => (
-            <a key={s.id} href={`#${s.id}`} data-id={s.id} className={active === s.id ? 'on' : ''}
-              onClick={(e) => { e.preventDefault(); document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
-              {s.title}
-            </a>
-          ))}
-        </nav>
-        <Link to="/#work" className="cbar-cta">All work</Link>
+        <div className={`cbar-navwrap ${edges.l ? 'l' : ''} ${edges.r ? 'r' : ''}`}>
+          <button className="cbar-arrow left" onClick={() => nudge(-1)} aria-label="Earlier chapters" tabIndex={edges.l ? 0 : -1}><Arrow dir="left" size={14} /></button>
+          <nav className="cbar-nav" ref={nav} aria-label="Chapters">
+            <span className="cbar-ind" style={{ transform: `translateX(${ind.x}px)`, width: ind.w }} />
+            <a href="#top" data-id="top" className={active === 'top' ? 'on' : ''} onClick={(e) => { e.preventDefault(); jump('top'); }}>{p.title}</a>
+            {p.sections.map((s, i) => (
+              <a key={s.id} href={`#${s.id}`} data-id={s.id} className={active === s.id ? 'on' : ''} onClick={(e) => { e.preventDefault(); jump(s.id); }}>
+                <i>{String(i + 1).padStart(2, '0')}</i>{s.title}
+              </a>
+            ))}
+          </nav>
+          <button className="cbar-arrow right" onClick={() => nudge(1)} aria-label="Later chapters" tabIndex={edges.r ? 0 : -1}><Arrow size={14} /></button>
+        </div>
+        <div className="cbar-more">
+          <button className="cbar-cta" onClick={() => setMenu((m) => !m)} aria-expanded={menu}>More work <span aria-hidden="true">▾</span></button>
+          {menu && (
+            <ul className="cbar-menu" onMouseLeave={() => setMenu(false)}>
+              {projects.filter((x) => x.id !== p.id).map((x) => (
+                <li key={x.id}>
+                  <ProjectLink p={x} onClick={() => setMenu(false)}>
+                    {x.thumb ? <img src={asset(x.thumb)} alt="" /> : <span className="cbar-menu-ph" />}
+                    <span><b>{x.title}</b><i>{x.type}</i></span>
+                  </ProjectLink>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
         <div className="cbar-prog" style={{ transform: `scaleX(${prog})` }} />
       </div>
     </header>
@@ -298,6 +342,7 @@ export default function CaseStudy() {
         {feature && (
           <Reveal>
             <a className="cs-featured" href={feature.href} target="_blank" rel="noreferrer">
+              <img src={asset(feature.thumb)} alt="" className="cs-featured-img" />
               <span className="cs-featured-badge">Featured</span>
               <span className="cs-featured-text"><b>{feature.source}</b> wrote about this project: “{feature.title}”</span>
               <span className="cs-featured-go">Read it <Arrow dir="up-right" /></span>

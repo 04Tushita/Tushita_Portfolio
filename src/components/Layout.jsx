@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { profile, badge } from '../data/profile';
+import { profile, badge, featured } from '../data/profile';
 import { projects } from '../data/projects';
 import { Arrow, LocalTime, Reveal } from './ui';
 import Logo from './Logo';
@@ -35,63 +35,75 @@ export function CopyEmail({ className = 'btn btn-ghost' }) {
   );
 }
 
-/* ───────── the recruiter badge: drops down on a lanyard, flip it for the details ───────── */
+/* ───────── the recruiter badge: drops in on a lanyard, flip it for the overview ───────── */
 function Badge({ open, onClose }) {
   const [flipped, setFlipped] = useState(false);
   useEffect(() => {
     if (!open) return setFlipped(false);
     const k = (e) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', k);
-    return () => document.removeEventListener('keydown', k);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', k);
+      document.body.style.overflow = '';
+    };
   }, [open]);
   if (!open) return null;
+  const work = projects.filter((p) => !p.comingSoon);
   return (
-    <div className="badge-layer" role="dialog" aria-modal="true" aria-label="Tushita’s badge: the 30-second version">
-      <div className="badge-scrim" onClick={onClose} />
-      <div className="badge-drop">
+    <div className="badge-layer" role="dialog" aria-modal="true" aria-label="Tushita’s badge: the 30-second version" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <button className="badge-close" onClick={onClose} aria-label="Close">×</button>
+      <div className="badge-drop" onClick={(e) => e.target === e.currentTarget && onClose()}>
         <div className="lanyard" aria-hidden="true"><span /><span /></div>
         <div className={`badge ${flipped ? 'is-flipped' : ''}`}>
-          <div className="badge-inner">
-            {/* front */}
-            <section className="badge-face badge-front" aria-hidden={flipped}>
-              <div className="badge-clip" aria-hidden="true" />
-              <div className="badge-head">
-                <Logo size={30} />
-                <span>Hello, my name is</span>
-              </div>
-              <div className="badge-body">
-                <div className="badge-avatar" aria-hidden="true">TK</div>
-                <h2>Tushita Kaul</h2>
-                <p className="badge-role">{profile.role}</p>
-                <p className="badge-status"><i className="dot" /> {profile.availability} · {profile.location}</p>
-                <ul className="badge-tags">
-                  {badge.strengths.map((s) => <li key={s}>{s}</li>)}
-                </ul>
-              </div>
-              <button className="badge-flip" onClick={() => setFlipped(true)}>Flip for the 30-second version <Arrow /></button>
-            </section>
-            {/* back */}
-            <section className="badge-face badge-back" aria-hidden={!flipped}>
-              <div className="badge-clip" aria-hidden="true" />
-              <p className="badge-look"><b>Looking for</b>{badge.lookingFor}</p>
-              <dl className="badge-facts">
-                {badge.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-              </dl>
-              <p className="badge-sub">Start with</p>
-              <div className="badge-work">
-                {projects.filter((p) => !p.comingSoon).map((p) => (
-                  <ProjectLink key={p.id} p={p} onClick={onClose}>{p.title} <Arrow dir="up-right" size={12} /></ProjectLink>
-                ))}
-              </div>
-              <div className="badge-actions">
-                <a className="btn btn-dark sm" href={profile.resume} target="_blank" rel="noreferrer">Resume <Arrow dir="up-right" /></a>
-                <CopyEmail className="btn btn-ghost sm" />
-              </div>
-              <button className="badge-flip" onClick={() => setFlipped(false)}><Arrow dir="left" /> Flip back</button>
-            </section>
-          </div>
+          <section className="badge-face badge-front" aria-hidden={flipped}>
+            <div className="badge-head">
+              <span className="badge-slot" aria-hidden="true" />
+              <Logo size={34} />
+              <span>Hello, my name is</span>
+            </div>
+            <div className="badge-body">
+              <div className="badge-avatar" aria-hidden="true"><span>Photo</span></div>
+              <h2>Tushita Kaul</h2>
+              <p className="badge-role">{profile.role}</p>
+              <p className="badge-status"><i className="dot" /> {profile.availability} · {profile.location}</p>
+              <p className="badge-pitch">{badge.pitch}</p>
+              <ul className="badge-tags">{badge.strengths.map((s) => <li key={s}>{s}</li>)}</ul>
+            </div>
+            <button className="badge-flip" onClick={() => setFlipped(true)}>Flip me for the 30-second version <Arrow /></button>
+          </section>
+          <section className="badge-face badge-back" aria-hidden={!flipped}>
+            <div className="badge-back-head">
+              <span className="badge-slot dark" aria-hidden="true" />
+              <span className="eyebrow">The 30-second version</span>
+              <h3>Looking for</h3>
+              <p>{badge.lookingFor}</p>
+            </div>
+            <dl className="badge-facts">
+              {badge.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+            <h3 className="badge-h">Start with these</h3>
+            <ul className="badge-work">
+              {work.map((p) => (
+                <li key={p.id}>
+                  <ProjectLink p={p} onClick={onClose}>
+                    <b>{p.title}</b><span>{p.hook}</span><Arrow />
+                  </ProjectLink>
+                </li>
+              ))}
+            </ul>
+            <h3 className="badge-h">Featured by NC State</h3>
+            <ul className="badge-feat">
+              {featured.map((f) => <li key={f.href}><a href={f.href} target="_blank" rel="noreferrer">{f.source} <Arrow dir="up-right" size={12} /></a></li>)}
+            </ul>
+            <div className="badge-actions">
+              <a className="btn btn-dark" href={profile.resume} target="_blank" rel="noreferrer">Resume <Arrow dir="up-right" /></a>
+              <CopyEmail className="btn btn-ghost" />
+              <a className="btn btn-ghost" href={profile.links[0].href} target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
+            <button className="badge-flip back" onClick={() => setFlipped(false)}><Arrow dir="left" /> Flip back</button>
+          </section>
         </div>
-        <button className="badge-close" onClick={onClose} aria-label="Put the badge back">×</button>
       </div>
     </div>
   );
@@ -121,7 +133,7 @@ export function Nav() {
         <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
           <div className="nav-bar">
             <Link to="/" className="nav-logo" aria-label="Tushita Kaul, home">
-              <Logo size={34} />
+              <Logo size={38} />
               <span className="nav-name">Tushita Kaul</span>
             </Link>
             <nav className="nav-links" aria-label="Primary">
@@ -147,7 +159,7 @@ export function Footer() {
       <div className="wrap">
         <Reveal className="footer-top">
           <span className="eyebrow light">Say hello</span>
-          <h2 className="footer-title">Let’s make something people <em>trust</em>.</h2>
+          <h2 className="footer-title">Let’s make something people <span className="s">trust</span>.</h2>
           <p className="footer-lede">I’m looking for my first full-time product design role. If your team builds tools for complex work, I’d love to hear from you.</p>
           <div className="footer-actions">
             <a href={`mailto:${profile.email}`} className="btn btn-light">Email me <Arrow /></a>

@@ -21,7 +21,7 @@ const s = (tag, attrs = {}, ...kids) => {
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const COL = { pass: '#86d4c2', fail: '#ff8f7e', wait: '#f6c177', run: '#7dd3fc', idle: '#a98b90', queued: '#a98b90' };
+const COL = { pass: '#86d4c2', fail: '#ff8f7e', wait: '#f6c177', run: '#7dd3fc', idle: '#8c84b0', queued: '#8c84b0' };
 
 // wrap text into lines by an estimated character width
 function wrap(text, maxChars) {
@@ -179,7 +179,7 @@ class Eye {
     this.lookAt = null;
     const svg = s('svg', { viewBox: '-4 -14 108 86', 'aria-hidden': 'true' });
     const clip = s('clipPath', { id: 'c' + this.id }, (this.shapeP = s('path')));
-    svg.append(s('defs', {}, clip, s('radialGradient', { id: 'g' + this.id }, s('stop', { offset: '0', 'stop-color': '#b04a5e', 'stop-opacity': '.55' }), s('stop', { offset: '1', 'stop-color': '#b04a5e', 'stop-opacity': '0' }))));
+    svg.append(s('defs', {}, clip, s('radialGradient', { id: 'g' + this.id }, s('stop', { offset: '0', 'stop-color': '#8B5CF6', 'stop-opacity': '.55' }), s('stop', { offset: '1', 'stop-color': '#8B5CF6', 'stop-opacity': '0' }))));
     this.fillP = s('path', { fill: '#100D1A' });
     const g = s('g', { 'clip-path': `url(#c${this.id})` });
     this.glow = s('circle', { r: 26, fill: `url(#g${this.id})` });
@@ -188,10 +188,10 @@ class Eye {
     this.sh1 = s('circle', { r: 2.5, fill: '#fff', opacity: 0.9 });
     this.sh2 = s('circle', { r: 1.1, fill: '#fff', opacity: 0.5 });
     g.append(this.glow, ...this.arcs, this.pupilC, this.sh1, this.sh2);
-    this.up = s('path', { fill: 'none', stroke: o.lid || '#e9b8b8', 'stroke-width': 2.8, 'stroke-linecap': 'round' });
-    this.lo = s('path', { fill: 'none', stroke: '#a98b90', 'stroke-width': 1.8, 'stroke-linecap': 'round' });
-    this.lashes = [0, 1, 2, 3, 4].map(() => s('path', { stroke: '#a98b90', 'stroke-width': 2, 'stroke-linecap': 'round' }));
-    this.brow = s('path', { fill: 'none', stroke: o.lid || '#e9b8b8', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0.85 });
+    this.up = s('path', { fill: 'none', stroke: o.lid || '#C4B5FD', 'stroke-width': 2.8, 'stroke-linecap': 'round' });
+    this.lo = s('path', { fill: 'none', stroke: '#8C84B0', 'stroke-width': 1.8, 'stroke-linecap': 'round' });
+    this.lashes = [0, 1, 2, 3, 4].map(() => s('path', { stroke: '#8C84B0', 'stroke-width': 2, 'stroke-linecap': 'round' }));
+    this.brow = s('path', { fill: 'none', stroke: o.lid || '#C4B5FD', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0.85 });
     svg.append(this.fillP, g, this.up, this.lo, ...this.lashes, this.brow);
     host.append(svg);
     this.svg = svg;
@@ -344,7 +344,7 @@ const io = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isInte
 if (!reduce) $$('[data-r]').forEach((el) => { if (el.getBoundingClientRect().top > innerHeight * 0.9) { el.classList.add('pre'); io.observe(el); } });
 
 /* ======================================================= Hero eye */
-const heroEye = new Eye($('#heroEye'), { mood: 'squint', lid: '#7b2d3b' });
+const heroEye = new Eye($('#heroEye'), { mood: 'squint', lid: '#6b4ce6' });
 const hs = $('#heroSpecs'), hm = $('#heroMsg');
 const specChips = [1, 2, 3, 4, 5].map((n) => hs.appendChild(h('span', { class: 'spec', 'data-st': 'idle' }, 'Spec ' + n)));
 const STORY = [
@@ -369,7 +369,7 @@ let si = 0;
 })();
 
 /* ======================================================= Interviews */
-const PCOL = ['#7b2d3b', '#1f8a6e', '#d9822b', '#c4442d', '#2f7fd1', '#b0408a', '#8a6d12'];
+const PCOL = ['#6b4ce6', '#1f8a6e', '#d9822b', '#c4442d', '#2f7fd1', '#b0408a', '#8a6d12'];
 const person = (c, w = 36, hh = 50) => s('svg', { viewBox: '0 0 36 50', width: w, height: hh, 'aria-hidden': 'true' }, s('circle', { cx: 18, cy: 12, r: 9, fill: c }), s('path', { d: 'M3 50 V40 C3 30 10 25 18 25 C26 25 33 30 33 40 V50 Z', fill: c }));
 const NOTES = 'From my interview notes', TRANS = 'From the interview transcript';
 const ROLES = [
@@ -451,7 +451,7 @@ function ivStep(d) {
 ivRole(0);
 
 /* ======================================================= Thematic analysis: sticky board */
-const EYEG = '<svg viewBox="0 0 100 64" aria-hidden="true"><path d="M6 32 C 28 4 72 4 94 32 C 72 58 28 58 6 32 Z" fill="none" stroke="#e9b8b8" stroke-width="7"/><circle cx="50" cy="32" r="13" fill="#86d4c2"/></svg>';
+const EYEG = '<svg viewBox="0 0 100 64" aria-hidden="true"><path d="M6 32 C 28 4 72 4 94 32 C 72 58 28 58 6 32 Z" fill="none" stroke="#c4b5fd" stroke-width="7"/><circle cx="50" cy="32" r="13" fill="#86d4c2"/></svg>';
 const MOMENTS = [['Before', 'Understanding the task'], ['During', 'Working with the AI'], ['After', 'Handing off']];
 const THEMES = [
   { id: 'T1', m: 0, t: 'The acceptance criteria are the finish line', d: 'Every role uses the acceptance criteria to decide whether work is done, but each person re-reads them on their own.', heard: ['“Done” is decided by running the change against the acceptance criteria.', 'Developers, QA and product owners all go back to the same criteria, separately.'], so: 'SpecSight reads the task’s specs and turns each one into tests, so everyone checks against the same list.', fr: [5, 'Late discovery as rework'] },
@@ -463,7 +463,7 @@ const THEMES = [
   { id: 'T8', m: 1, t: 'Data rules shape how AI is used', d: 'Only approved AI tools are allowed, and sensitive data is kept out of prompts.', heard: ['Confidential data can’t go into non-enterprise AI tools.', 'Sanitizing context before prompting takes time.'], so: 'Not solved yet. The next step is to show clearly which code and data SpecSight reads, and keep it to approved tools.', fr: [2, 'Rebuilding context for AI'] },
   { id: 'T7', m: 2, t: 'Evidence matters at handoff', d: 'Reviewers and QA need to see what changed, how it was built and what was tested.', heard: ['Tests get shown in a PR meeting.', 'QA asks how it was built.'], so: 'The Proof Capsule and the test recordings go into the pull request, with what was and wasn’t tested.', fr: [4, 'No evidence at handoff'] },
 ];
-const LANEC = [['#ffe9b8', '#6b4a06'], ['#f6e1df', '#5e1f2c'], ['#cff2e5', '#145c49']];
+const LANEC = [['#ffe9b8', '#6b4a06'], ['#e2d9ff', '#3d2a8a'], ['#cff2e5', '#145c49']];
 const tboard = $('#tboard'), tdetail = $('#tdetail');
 const tNotes = [];
 const ROT = [-1.6, 1.2, -0.6, 1.8, -1.2, 0.8, -1.8, 1.4];
@@ -560,7 +560,7 @@ addEventListener('resize', () => { if (tOpen >= 0) { const { left } = tPlace(nul
 const STAKE = {
   vb: [2180, 700, 3520, 3260],
   rings: [[3856, 2328, 1564], [3856, 2328, 1112], [3856, 2328, 602]],
-  groups: { core: ['Goal', '#ffc7c2'], eng: ['Engineering & AI', '#f2d4d1'], des: ['Design, research & frontend', '#ffc2ec'], mgmt: ['Leads & managers', '#cdf4d3'], qa: ['Quality', '#ffecbd'], gov: ['Governance & policy', '#c2e5ff'], biz: ['Business & customers', '#ffe0c2'] },
+  groups: { core: ['Goal', '#ffc7c2'], eng: ['Engineering & AI', '#dcccff'], des: ['Design, research & frontend', '#ffc2ec'], mgmt: ['Leads & managers', '#cdf4d3'], qa: ['Quality', '#ffecbd'], gov: ['Governance & policy', '#c2e5ff'], biz: ['Business & customers', '#ffe0c2'] },
   nodes: [
     ['74600', 'core', 3856, 2328, 560, 224, 'High Quality AI Outputs'], ['74601', 'eng', 3440, 2555, 416, 166, 'Backend Engineer'], ['74603', 'des', 2952, 2715, 416, 166, 'UX Designer'],
     ['74604', 'des', 3296, 3019, 416, 166, 'UI Designer'], ['74606', 'des', 2672, 2293, 416, 166, 'UX Researcher'], ['74608', 'des', 3856, 2904, 416, 160, 'Frontend Engineer'],
@@ -585,7 +585,7 @@ const ECO = {
   quad: [['AI prompting & development', 3468, 700], ['Legal & compliance', 5290, 2525, 90], ['Product management', 3468, 4400], ['Design & research', 1650, 2525, -90]],
   groups: { dev: ['Developer', '#1a4b50'], actor: ['Actors', '#2a77b0'], tool: ['Tools', '#ffecbd'], art: ['Artifacts', '#3dadff'], proc: ['Processes', '#ffc2ec'] },
   nodes: [
-    ['74699', 'dev', 3474, 2527, 746, 746, 'Developer', 'E'], ['74700', 'tool', 4414, 3622, 304, 304, 'Communication Platforms: Gmail, Slack, Microsoft', 'E', '#f2d4d1'], ['74701', 'tool', 3234, 2231, 304, 304, 'AI Platforms: Copilot, Gemini, ChatGPT, Claude Code', 'E'],
+    ['74699', 'dev', 3474, 2527, 746, 746, 'Developer', 'E'], ['74700', 'tool', 4414, 3622, 304, 304, 'Communication Platforms: Gmail, Slack, Microsoft', 'E', '#dcccff'], ['74701', 'tool', 3234, 2231, 304, 304, 'AI Platforms: Copilot, Gemini, ChatGPT, Claude Code', 'E'],
     ['74702', 'tool', 2664, 1994, 230, 230, 'Jira', 'E'], ['74703', 'tool', 4060, 1517, 259, 259, 'Database Management Systems', 'E'], ['74704', 'tool', 2328, 2963, 230, 230, 'Storyboarding Platforms', 'E'],
     ['74705', 'tool', 3444, 1454, 240, 240, 'VS Code', 'E'], ['74707', 'tool', 2986, 1717, 230, 230, 'IDE', 'E'], ['74708', 'actor', 2498, 2513, 276, 276, 'UX Designer', 'E'],
     ['74710', 'actor', 3866, 3719, 304, 304, 'Stakeholders', 'E'], ['74711', 'actor', 4613, 2736, 230, 230, 'CSO', 'E'], ['74712', 'actor', 3328, 3891, 269, 269, 'Project Managers', 'E'],
@@ -597,7 +597,7 @@ const ECO = {
     ['74749', 'art', 4206, 2367, 194, 125, 'API Auth Token', 'R'], ['74751', 'proc', 2669, 1701, 240, 111, 'Kill Switch', 'R'], ['74753', 'actor', 3468, 2854, 268, 268, 'QA Team', 'E'],
     ['74754', 'proc', 3829, 2037, 230, 145, 'AI Harnessing', 'R'], ['74756', 'proc', 4166, 1831, 219, 148, 'AI diagnostic loops', 'R'], ['74758', 'proc', 3639, 3255, 197, 92, 'Test Driven Development', 'R'],
     ['74762', 'actor', 2914, 3654, 304, 304, 'Customers', 'E'], ['74765', 'actor', 3302, 3254, 269, 269, 'Product Manager', 'E'], ['74768', 'art', 3026, 2894, 219, 92, 'Feature Specs', 'R'],
-    ['74770', 'actor', 4275, 3146, 219, 219, 'CTO', 'E'], ['74773', 'tool', 4628, 3309, 187, 187, 'Google Suite Tools', 'E', '#f2d4d1'], ['74782', 'actor', 3766, 1247, 280, 280, 'Engineering Lead', 'E'],
+    ['74770', 'actor', 4275, 3146, 219, 219, 'CTO', 'E'], ['74773', 'tool', 4628, 3309, 187, 187, 'Google Suite Tools', 'E', '#dcccff'], ['74782', 'actor', 3766, 1247, 280, 280, 'Engineering Lead', 'E'],
     ['74783', 'art', 3072, 1410, 243, 157, 'Terminal Logs', 'R'], ['74786', 'tool', 3756, 1755, 259, 259, 'Git Hosting Services', 'E'], ['74790', 'actor', 3059, 2616, 269, 269, 'Platform Architect', 'E'],
     ['74794', 'art', 2694, 2815, 243, 157, 'Figma mockups', 'R'], ['74798', 'art', 3069, 3111, 197, 92, 'Project Requirement Docs', 'R'], ['74801', 'art', 3506, 2030, 144, 97, 'Tokens', 'R'],
     ['74804', 'tool', 3363, 1789, 243, 157, 'Code Languages: Java, TypeScript, React', 'R', '#ffc7c2'], ['74807', 'art', 3556, 3622, 240, 155, 'Weekly Reports', 'R'],
@@ -693,11 +693,11 @@ function buildMap(M) {
   const isS = M === STAKE;
   const svg = s('svg', { viewBox: M.vb.join(' '), width: vw, height: vh, role: 'img', 'aria-label': isS ? 'Interactive stakeholder map' : 'Interactive ecosystem map' });
   const mk = 'ar' + M.key;
-  svg.append(s('defs', {}, s('marker', { id: mk, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto-start-reverse' }, s('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#9a8187' }))));
+  svg.append(s('defs', {}, s('marker', { id: mk, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto-start-reverse' }, s('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#7d7690' }))));
   const bg = s('rect', { x: vx, y: vy, width: vw, height: vh, fill: 'transparent' });
   svg.append(bg);
   const rg = s('g');
-  M.rings.forEach(([cx, cy, r, f]) => rg.append(s('circle', { cx, cy, r, fill: f || 'rgba(123,45,59,0.035)', stroke: f ? 'none' : '#f0d9d5', 'stroke-width': 8, 'stroke-dasharray': f ? null : '28 22' })));
+  M.rings.forEach(([cx, cy, r, f]) => rg.append(s('circle', { cx, cy, r, fill: f || 'rgba(107,76,230,0.035)', stroke: f ? 'none' : '#d8cdf3', 'stroke-width': 8, 'stroke-dasharray': f ? null : '28 22' })));
   svg.append(rg);
   if (M.quad) M.quad.forEach(([t, x, y, rot]) => svg.append(s('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 60, 'font-weight': 700, fill: '#3f858c', 'font-family': 'Inter, sans-serif', transform: rot ? `rotate(${rot} ${x} ${y})` : null, 'letter-spacing': 3 }, t.toUpperCase())));
   const byId = {};
@@ -716,7 +716,7 @@ function buildMap(M) {
     if (!A || !Bn) return;
     const [x1, y1] = clipPt(A, Bn.x, Bn.y), [x2, y2] = clipPt(Bn, A.x, A.y);
     const g = s('g', { class: 'ed' });
-    g.append(s('path', { d: `M${x1} ${y1} L${x2} ${y2}`, stroke: dash === 'o' ? '#f39a43' : dash === 'b' ? '#5aa9e6' : '#ab9599', 'stroke-width': dash ? 5 : 4, 'stroke-dasharray': dash ? '18 14' : null, fill: 'none', 'marker-end': `url(#${mk})` }));
+    g.append(s('path', { d: `M${x1} ${y1} L${x2} ${y2}`, stroke: dash === 'o' ? '#f39a43' : dash === 'b' ? '#5aa9e6' : '#9b94ad', 'stroke-width': dash ? 5 : 4, 'stroke-dasharray': dash ? '18 14' : null, fill: 'none', 'marker-end': `url(#${mk})` }));
     eg.append(g);
     const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
     if (lab) allLabs.append(labelEl(mx, my, lab, fsz));
@@ -857,7 +857,7 @@ const JR = [
   { n: 'Prepare AI Input', c: '#6bd66f', dk: 1, obj: 'Package the task, criteria, and constraints into one clear prompt.', a: ['Give the AI the task, acceptance criteria, and gathered context.', 'Include relevant code, expected output, and known constraints.', 'Remove or generalize anything sensitive before sharing it.'], tp: ['Desktop/Laptop', 'VS Code (or other IDE)', 'AI Chat Interface'], ac: ['AI Agent', 'Software Developer'], p: ['Can’t paste proprietary or confidential data into non-enterprise AI tools; sanitizing context takes time.', 'Deciding how much context to include is important: too little and the output misses the mark.'], g: ['A well-structured, specific prompt produces a far more useful AI response.', 'Sanitizing proprietary data forces a cleaner, more precise problem statement.'], w: ['Engaged', 0.32], b: ['Repetitive', -0.34] },
   { n: 'Generate Code', c: '#5ed6cf', dk: 1, obj: 'Use AI to generate code that addresses the task.', a: ['AI generates code addressing the prompt.', 'Scan the first output for anything off.', 'Iterate on the prompt if the result misses the intent.'], tp: ['Desktop/Laptop', 'VS Code (or other IDE)', 'AI Chat Interface'], ac: ['AI Agent', 'Software Developer'], p: ['AI loses context in long sessions; vague prompts produce low-quality output.'], g: ['AI accelerates the first working draft of the code.', 'Iterating on the prompt is faster than rewriting code by hand.'], w: ['Encouraged', 0.8], b: ['Draining', -0.6], note: 'Biggest lift: the AI drafts the code instead of writing it by hand.' },
   { n: 'Verify Against Acceptance Criteria', c: '#3ba8f5', obj: 'Check the generated code against the acceptance criteria.', a: ['Compare the generated code against the acceptance criteria, line by line.', 'Run local tests / sample data to confirm behavior.', 'Cross-check with a second AI tool or a manual read-through when unsure.'], tp: ['Desktop/Laptop', 'VS Code (or other IDE)', 'AI Chat Interface', 'Local Test Environment'], ac: ['AI Agent', 'Software Developer'], p: ['Output can look correct but still contain wrong logic or syntax errors; it has to be checked line by line.', 'Cross-checking with a second AI tool or a manual read-through takes extra time beyond the first pass.'], g: ['Acceptance criteria give a clear, objective way to catch incorrect or incomplete output early.', 'Running local tests catches issues before anyone else sees the code.'], w: ['Cautious', -0.12], b: ['Assured', 0.17], note: 'Checking by hand felt better here than checking AI output.' },
-  { n: 'Correct & Retest', c: '#b04a5e', obj: 'Fix whatever doesn’t meet criteria, then re-verify it.', a: ['Identify exactly which criterion the output fails to meet.', 'Refine the prompt, add context, or manually correct the code.', 'Re-run tests to confirm the fix actually closes the gap.'], tp: ['Desktop/Laptop', 'VS Code (or other IDE)', 'AI Chat Interface', 'Test Environment'], ac: ['AI Agent', 'Software Developer'], p: ['Pinpointing exactly which criterion failed, then fixing it, costs real debugging and rework time.', 'Re-running tests after every fix adds another cycle before the code is ready again.'], g: ['Catching issues here avoids a failed peer review and a slower rework cycle later.'], w: ['Strained', -1.2], b: ['Frustrated', -1.43], note: 'The lowest point of the journey.' },
+  { n: 'Correct & Retest', c: '#8b5cf6', obj: 'Fix whatever doesn’t meet criteria, then re-verify it.', a: ['Identify exactly which criterion the output fails to meet.', 'Refine the prompt, add context, or manually correct the code.', 'Re-run tests to confirm the fix actually closes the gap.'], tp: ['Desktop/Laptop', 'VS Code (or other IDE)', 'AI Chat Interface', 'Test Environment'], ac: ['AI Agent', 'Software Developer'], p: ['Pinpointing exactly which criterion failed, then fixing it, costs real debugging and rework time.', 'Re-running tests after every fix adds another cycle before the code is ready again.'], g: ['Catching issues here avoids a failed peer review and a slower rework cycle later.'], w: ['Strained', -1.2], b: ['Frustrated', -1.43], note: 'The lowest point of the journey.' },
   { n: 'Send for Peer Review', c: '#ff4fb0', obj: 'Submit verified code for peer review with confidence.', a: ['Confirm the acceptance criteria is addressed.', 'Attach test results / validation evidence to the submission.', 'Open a pull request and send it for peer review.'], tp: ['Desktop/Laptop', 'Jira (or an equivalent)', 'Github'], ac: ['Software Developer', 'Peer Reviewer(s)'], p: ['Uncertainty about whether every criterion was really met can make developers hesitant to submit.'], g: ['Confidence that the code meets requirements before a reviewer ever sees it.', 'Attaching test and validation evidence speeds up the reviewer’s job too.'], w: ['Confident', 0.82], b: ['Relieved', 0.1] },
 ];
 const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
@@ -878,14 +878,14 @@ function addEcoExtras(map) {
   if (map.wedge) return;
   const P = (deg) => [ECX + ECR * Math.cos((deg * Math.PI) / 180), ECY + ECR * Math.sin((deg * Math.PI) / 180)];
   const [x1, y1] = P(-135), [x2, y2] = P(-45);
-  const wedge = s('path', { class: 'wedge', d: `M${ECX} ${ECY} L${x1} ${y1} A${ECR} ${ECR} 0 0 1 ${x2} ${y2} Z`, fill: 'rgba(123,45,59,.10)', stroke: '#7b2d3b', 'stroke-width': 12, 'stroke-dasharray': '40 26' });
+  const wedge = s('path', { class: 'wedge', d: `M${ECX} ${ECY} L${x1} ${y1} A${ECR} ${ECR} 0 0 1 ${x2} ${y2} Z`, fill: 'rgba(107,76,230,.10)', stroke: '#6b4ce6', 'stroke-width': 12, 'stroke-dasharray': '40 26' });
   map.svg.insertBefore(wedge, map.svg.children[3]);
   const A = map.byId['74701'], B = map.byId['74768'];
   const gap = s('g', { class: 'gapl', opacity: 0, 'pointer-events': 'none' });
   const gp = s('path', { d: `M${A.x - 60} ${A.y + 150} C ${A.x - 420} ${A.y + 360} ${B.x - 380} ${B.y - 300} ${B.x - 100} ${B.y - 50}`, fill: 'none', stroke: '#ff8f7e', 'stroke-width': 14, 'stroke-dasharray': '34 22', 'stroke-linecap': 'round' });
   const lx = A.x - 470, ly = (A.y + B.y) / 2 + 10;
   const lab = s('g', {});
-  lab.append(s('rect', { x: lx - 300, y: ly - 64, width: 600, height: 128, rx: 30, fill: '#3e1820' }));
+  lab.append(s('rect', { x: lx - 300, y: ly - 64, width: 600, height: 128, rx: 30, fill: '#15111f' }));
   lab.append(s('text', { x: lx, y: ly - 18, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 34, 'font-weight': 700, fill: '#86d4c2', 'font-family': 'JetBrains Mono, monospace', 'letter-spacing': 2 }, 'MISSING LINK'));
   lab.append(s('text', { x: lx, y: ly + 26, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 34, 'font-weight': 600, fill: '#fff', 'font-family': 'Inter, sans-serif' }, 'SpecSight checks output vs. specs'));
   gap.append(gp, lab);
@@ -1102,9 +1102,9 @@ const flowSvg = (function () {
   svg.append(s('defs', {}, s('marker', { id: 'fa', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 4.5, markerHeight: 4.5, orient: 'auto-start-reverse' }, s('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#4a4558' }))));
   const bg = s('rect', { x: vx, y: vy, width: vw, height: vh, fill: 'transparent' });
   svg.append(bg);
-  svg.append(s('rect', { x: 332, y: 246, width: 3897, height: 144, rx: 40, fill: '#f8e9e6' }), s('text', { x: 2280, y: 318, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 60, 'font-weight': 700, fill: '#1d1a26', 'font-family': 'Bricolage Grotesque, Inter, sans-serif' }, 'User flow: verifying AI-generated code before peer review'));
+  svg.append(s('rect', { x: 332, y: 246, width: 3897, height: 144, rx: 40, fill: '#e9e3ff' }), s('text', { x: 2280, y: 318, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 60, 'font-weight': 700, fill: '#1d1a26', 'font-family': 'Bricolage Grotesque, Inter, sans-serif' }, 'User flow: verifying AI-generated code before peer review'));
   STAGES.forEach(([k, t, r], i) => {
-    svg.append(s('rect', { x: r[0], y: r[1] + 10, width: r[2], height: r[3] - 20, rx: 36, fill: i % 2 ? 'rgba(255,255,255,.55)' : 'rgba(248,233,230,.35)', stroke: '#e6e0f5', 'stroke-width': 3 }));
+    svg.append(s('rect', { x: r[0], y: r[1] + 10, width: r[2], height: r[3] - 20, rx: 36, fill: i % 2 ? 'rgba(255,255,255,.55)' : 'rgba(233,227,255,.35)', stroke: '#e6e0f5', 'stroke-width': 3 }));
     svg.append(s('text', { x: r[0] + r[2] - 40, y: r[1] + 64, 'text-anchor': 'end', 'font-size': 36, 'font-weight': 700, fill: '#1d1a26', 'font-family': 'Inter, sans-serif' }, `${k}: ${t}`));
   });
   const by = {};
@@ -1158,7 +1158,7 @@ const flowSvg = (function () {
       dl.forEach((l, i) => tt.append(s('tspan', { x: X, y: y0 + 24 + i * 31, 'font-size': 25, 'fill-opacity': 0.88 }, l)));
       g.append(tt);
     } else if (n.k === 'dec') {
-      g.append(s('polygon', { class: 'shape', points: `${X},${n.y} ${n.x + n.w},${Y} ${X},${n.y + n.h} ${n.x},${Y}`, fill: '#e9b8b8', stroke: '#d08a95', 'stroke-width': 4 }));
+      g.append(s('polygon', { class: 'shape', points: `${X},${n.y} ${n.x + n.w},${Y} ${X},${n.y + n.h} ${n.x},${Y}`, fill: '#ccb5ff', stroke: '#a88ae8', 'stroke-width': 4 }));
       g.append(textBlock(X, Y, wrap(n.t, 17), 29, { fill: '#1d1a26', 'font-weight': 700, 'font-family': 'Inter, sans-serif' }));
     } else {
       g.append(s('circle', { class: 'shape', cx: X, cy: Y, r: n.w / 2 + 14, fill: '#ffdab7', stroke: '#e9b88a', 'stroke-width': 3 }));
@@ -1168,7 +1168,7 @@ const flowSvg = (function () {
       const bx = n.x + n.w - 18, byy = n.y - 4;
       const b = s('g', { class: 'ssb', transform: `translate(${bx} ${byy})` });
       b.append(s('circle', { r: 46, fill: '#1d1a26', stroke: '#86d4c2', 'stroke-width': 6 }));
-      b.append(s('path', { d: 'M-30 0 C -16 -20 16 -20 30 0 C 16 20 -16 20 -30 0 Z', fill: 'none', stroke: '#e9b8b8', 'stroke-width': 5 }));
+      b.append(s('path', { d: 'M-30 0 C -16 -20 16 -20 30 0 C 16 20 -16 20 -30 0 Z', fill: 'none', stroke: '#c4b5fd', 'stroke-width': 5 }));
       b.append(s('circle', { r: 10, fill: '#86d4c2' }));
       g.append(b);
     }
@@ -1187,7 +1187,7 @@ const flowSvg = (function () {
 $('#flowC').append(flowSvg);
 const flowPZ = new PZ($('#flowVp'), $('#flowC'), FVB[2], FVB[3], { max: 10, pad: 14 });
 const capEl = $('#flowCap');
-const eyeGlyph = '<svg viewBox="0 0 100 64" aria-hidden="true"><path d="M6 32 C 28 4 72 4 94 32 C 72 58 28 58 6 32 Z" fill="none" stroke="#e9b8b8" stroke-width="7"/><circle cx="50" cy="32" r="13" fill="#86d4c2"/></svg>';
+const eyeGlyph = '<svg viewBox="0 0 100 64" aria-hidden="true"><path d="M6 32 C 28 4 72 4 94 32 C 72 58 28 58 6 32 Z" fill="none" stroke="#c4b5fd" stroke-width="7"/><circle cx="50" cy="32" r="13" fill="#86d4c2"/></svg>';
 let ssMode = false;
 function flowCap(id) {
   Object.values(flowNodes).forEach(({ g }) => g.classList.remove('cur'));
@@ -1429,7 +1429,7 @@ const anchor = (c) => {
 };
 const LPOS = { lid: [0, -0.38], iris: [1, -0.3], pupil: [1, 0.34], lower: [0, 0.42] };
 const lpaths = {};
-Object.keys(LABS).forEach((c) => { const g = s('g'); lpaths[c] = { p: s('path', { fill: 'none', stroke: 'rgba(233,184,184,.55)', 'stroke-width': 1.3 }), d: s('circle', { r: 3.4, fill: '#e9b8b8' }), d2: s('circle', { r: 2.4, fill: '#e9b8b8' }) }; g.append(lpaths[c].p, lpaths[c].d, lpaths[c].d2); leaders.append(g); });
+Object.keys(LABS).forEach((c) => { const g = s('g'); lpaths[c] = { p: s('path', { fill: 'none', stroke: 'rgba(196,181,253,.55)', 'stroke-width': 1.3 }), d: s('circle', { r: 3.4, fill: '#c4b5fd' }), d2: s('circle', { r: 2.4, fill: '#c4b5fd' }) }; g.append(lpaths[c].p, lpaths[c].d, lpaths[c].d2); leaders.append(g); });
 function layoutLabels() {
   const host = $('#labEye svg');
   if (!host) return;
