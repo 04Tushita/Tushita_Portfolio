@@ -20,7 +20,7 @@ export const projects = [
     cover: m('cover.webp'),
     type: 'AI · Enterprise UX',
     year: '2026',
-    color: 'plum',
+    color: 'rose',
     meta: {
       Role: 'UX research, UX & UI design',
       Team: '3 designers',
@@ -137,7 +137,9 @@ export const projects = [
     cover: s('shot-intro.webp'),
     type: 'AI · Developer tools',
     year: '2026',
-    color: 'persimmon',
+    color: 'apricot',
+    // The full interactive SpecSight case study lives at /specsight/ (public/specsight), themed to match.
+    external: 'specsight/',
     links: [
       { label: 'Open the interactive case study', href: 'https://specsightresearch.netlify.app/' },
       { label: 'Try the prototype', href: 'https://specsightresearch.netlify.app/demo.html' },
@@ -243,7 +245,7 @@ export const projects = [
     cover: b('cover.webp'),
     type: 'Immersive · Spatial',
     year: '2025',
-    color: 'sage',
+    color: 'butter',
     meta: {
       Role: 'Research, UI design (lead), 3D',
       Team: '2 designers',
@@ -345,7 +347,7 @@ export const projects = [
     cover: l('cover.webp'),
     type: 'UX research',
     year: '2025',
-    color: 'marigold',
+    color: 'nude',
     meta: {
       Role: 'UX research',
       Team: '4 designers',
@@ -412,6 +414,43 @@ export const projects = [
           { t: 'p', text: 'Limits worth naming: one semester, short observation windows, and coding that depends on each researcher’s judgement.' },
         ],
       },
+    ],
+  },
+
+  /* ─────────────────────────── ACCESSIBILITY ─────────────────────────── */
+  {
+    id: 'accessibility',
+    title: 'Designing for Access',
+    hook: 'Three projects. One question: who gets left out?',
+    summary:
+      'A collection of three accessibility projects, each looking at a different barrier and a different group of people. Full write-ups are on the way.',
+    type: 'Accessibility · Inclusive design',
+    year: '2025 – 26',
+    color: 'blush',
+    comingSoon: true,
+    meta: {
+      Role: 'Research & design',
+      Projects: '3',
+      Timeline: '2025 – 2026',
+      Focus: 'Inclusive & accessible design',
+      Tools: 'Figma, screen readers, WCAG',
+    },
+    glance: {
+      'The idea': 'Accessibility isn’t a checklist at the end. Each of these projects starts with the people a typical design leaves out.',
+      'What’s inside': 'Three short case studies, each with the barrier, the people affected, what I designed and what I learned.',
+      Status: 'Being written up now. Ask me about them in the meantime.',
+    },
+    subprojects: [
+      { name: 'Project one', label: 'Coming soon', problem: 'The barrier and who it affects.', approach: 'How I researched it and what I designed.', outcome: 'What changed, and what I learned.' },
+      { name: 'Project two', label: 'Coming soon', problem: 'The barrier and who it affects.', approach: 'How I researched it and what I designed.', outcome: 'What changed, and what I learned.' },
+      { name: 'Project three', label: 'Coming soon', problem: 'The barrier and who it affects.', approach: 'How I researched it and what I designed.', outcome: 'What changed, and what I learned.' },
+    ],
+    sections: [
+      { id: 'why', title: 'Why accessibility', blocks: [
+        { t: 'lead', text: 'Up to one in four adults in the US has a disability, according to the CDC. Designing with them in mind makes things better for everyone.' },
+        { t: 'p', text: 'This page brings together three projects where accessibility was the starting point, not the last step. Each one is summarised below, with the full story to follow.' },
+      ] },
+      { id: 'projects', title: 'The three projects', blocks: [{ t: 'subprojects' }] },
     ],
   },
 ];

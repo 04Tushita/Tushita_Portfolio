@@ -1,7 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { getProject, projects } from '../data/projects';
-import { Arrow, Clip, Img, Reveal } from '../components/ui';
+import { Arrow, Clip, CountUp, Img, Reveal } from '../components/ui';
+import Logo from '../components/Logo';
+import { ProjectLink } from '../components/Layout';
+import { featured } from '../data/profile';
+import { AccessCover } from './Home';
 import { asset } from '../lib/asset';
 
 function Features({ items }) {
@@ -24,6 +28,31 @@ function Features({ items }) {
             </li>
           ))}
         </ol>
+      </div>
+    </div>
+  );
+}
+
+function SubProjects({ items }) {
+  const [active, setActive] = useState(0);
+  const sp = items[active];
+  return (
+    <div className="subp">
+      <div className="subp-tabs" role="tablist">
+        {items.map((it, i) => (
+          <button key={it.name} role="tab" aria-selected={i === active} className={i === active ? 'on' : ''} onClick={() => setActive(i)}>
+            <span className="num">{String(i + 1).padStart(2, '0')}</span>{it.name}
+          </button>
+        ))}
+      </div>
+      <div className="subp-card" key={active}>
+        <span className="subp-label">{sp.label}</span>
+        <h3>{sp.name}</h3>
+        <dl>
+          <div><dt>The barrier</dt><dd>{sp.problem}</dd></div>
+          <div><dt>What I did</dt><dd>{sp.approach}</dd></div>
+          <div><dt>What changed</dt><dd>{sp.outcome}</dd></div>
+        </dl>
       </div>
     </div>
   );
@@ -59,7 +88,7 @@ function Block({ b }) {
     case 'stats':
       return (
         <div className="cs-stats">
-          {b.items.map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}
+          {b.items.map(([n, l]) => <div key={l}><b><CountUp value={n} /></b><span>{l}</span></div>)}
         </div>
       );
     case 'table':
@@ -97,6 +126,7 @@ function Block({ b }) {
         </div>
       );
     case 'features': return <Features items={b.items} />;
+    case 'subprojects': return <SubProjects items={b.project.subprojects} />;
     case 'flow':
       return (
         <div className="cs-flow">
@@ -153,18 +183,47 @@ function useScrollSpy(ids) {
   return active;
 }
 
-function Progress() {
-  const [p, setP] = useState(0);
+/* The case-study bar: always visible, every chapter one click away (like SpecSight's). */
+function CaseBar({ p, active }) {
+  const nav = useRef(null);
+  const [ind, setInd] = useState({ x: 0, w: 0 });
+  const [prog, setProg] = useState(0);
   useEffect(() => {
     const on = () => {
       const h = document.documentElement;
-      setP(h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight));
+      setProg(h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight));
     };
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
-  return <div className="progress" style={{ transform: `scaleX(${p})` }} aria-hidden="true" />;
+  useEffect(() => {
+    const el = nav.current?.querySelector(`[data-id="${active}"]`);
+    if (!el) return;
+    setInd({ x: el.offsetLeft, w: el.offsetWidth });
+    el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }, [active]);
+  return (
+    <header className="cbar">
+      <div className="cbar-in">
+        <Link to="/#work" className="cbar-brand" aria-label="Back to all work">
+          <Logo size={28} /><span className="cbar-back" aria-hidden="true">←</span><span className="cbar-name">{p.title}</span>
+        </Link>
+        <nav className="cbar-nav" ref={nav} aria-label="Chapters">
+          <span className="cbar-ind" style={{ transform: `translateX(${ind.x}px)`, width: ind.w }} />
+          <a href="#top" data-id="top" className={active === 'top' ? 'on' : ''} onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Overview</a>
+          {p.sections.map((s) => (
+            <a key={s.id} href={`#${s.id}`} data-id={s.id} className={active === s.id ? 'on' : ''}
+              onClick={(e) => { e.preventDefault(); document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
+              {s.title}
+            </a>
+          ))}
+        </nav>
+        <Link to="/#work" className="cbar-cta">All work</Link>
+        <div className="cbar-prog" style={{ transform: `scaleX(${prog})` }} />
+      </div>
+    </header>
+  );
 }
 
 function Next({ current }) {
@@ -172,15 +231,15 @@ function Next({ current }) {
   const next = projects[(i + 1) % projects.length];
   return (
     <section className="wrap next">
-      <Link to={`/work/${next.id}`} className={`next-card tone-${next.color}`}>
+      <ProjectLink p={next} className={`next-card tone-${next.color}`}>
         <div>
           <span className="eyebrow">Next project</span>
           <span className="next-title">{next.title}</span>
           <span className="next-hook">{next.hook}</span>
         </div>
-        <img src={asset(next.thumb)} alt="" className="next-img" loading="lazy" />
+        <div className="next-img">{next.thumb ? <img src={asset(next.thumb)} alt="" loading="lazy" /> : <AccessCover />}</div>
         <span className="next-arrow"><Arrow size={22} /></span>
-      </Link>
+      </ProjectLink>
     </section>
   );
 }
@@ -188,40 +247,38 @@ function Next({ current }) {
 export default function CaseStudy() {
   const { id } = useParams();
   const project = getProject(id);
-  const ids = project?.sections.map((s) => s.id) || [];
+  const ids = project?.sections ? ['top', ...project.sections.map((s) => s.id)] : [];
   const active = useScrollSpy(ids);
 
   useEffect(() => {
+    if (project?.external) window.location.replace(asset(project.external));
     if (project) document.title = `${project.title} · Tushita Kaul`;
     return () => { document.title = 'Tushita Kaul · Product & UX Designer'; };
   }, [project]);
 
   if (!project) return <Navigate to="/" replace />;
+  if (project.external) return <div className="redirecting">Opening {project.title}…</div>;
   const p = project;
+  const feature = featured.find((f) => f.project === p.id);
 
   return (
     <article className={`cs tone-${p.color}`}>
-      <Progress />
-      <header className="wrap cs-head">
-        <Reveal><Link to="/#work" className="back"><Arrow dir="left" /> All work</Link></Reveal>
-        <Reveal className="cs-tags" delay={40}>
-          <span className="pill">{p.type}</span>
+      <CaseBar p={p} active={active} />
+      <header className="wrap cs-head" id="top">
+        <Reveal className="cs-tags">
+          <span className="pill tone">{p.type}</span>
           <span className="pill ghost">{p.year}</span>
+          {p.comingSoon && <span className="pill ghost">Write-up in progress</span>}
         </Reveal>
-        <Reveal as="h1" className="cs-title" delay={80}>{p.title}</Reveal>
-        <Reveal as="p" className="cs-hook" delay={130}>{p.hook}</Reveal>
-        <Reveal as="p" className="cs-sum" delay={180}>{p.summary}</Reveal>
-        {p.links && (
-          <Reveal className="cs-links" delay={220}>
-            {p.links.map((l, i) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className={`btn ${i ? 'btn-ghost' : 'btn-accent'}`}>{l.label} <Arrow dir="up-right" /></a>
-            ))}
-          </Reveal>
-        )}
+        <Reveal as="h1" className="cs-title" delay={60}>{p.title}</Reveal>
+        <Reveal as="p" className="cs-hook" delay={120}>{p.hook}</Reveal>
+        <Reveal as="p" className="cs-sum" delay={170}>{p.summary}</Reveal>
       </header>
 
       <Reveal className="wrap cs-cover" delay={120}>
-        <div className="cover-frame"><Img src={p.cover} caption={p.title} /></div>
+        <div className="cover-frame">
+          {p.cover ? <Img src={p.cover} caption={p.title} /> : <AccessCover />}
+        </div>
       </Reveal>
 
       <section className="wrap">
@@ -238,39 +295,29 @@ export default function CaseStudy() {
             ))}
           </div>
         </Reveal>
+        {feature && (
+          <Reveal>
+            <a className="cs-featured" href={feature.href} target="_blank" rel="noreferrer">
+              <span className="cs-featured-badge">Featured</span>
+              <span className="cs-featured-text"><b>{feature.source}</b> wrote about this project: “{feature.title}”</span>
+              <span className="cs-featured-go">Read it <Arrow dir="up-right" /></span>
+            </a>
+          </Reveal>
+        )}
       </section>
 
-      <div className="wrap cs-layout">
-        <aside className="rail" aria-label="Chapters">
-          <span className="rail-label">Chapters</span>
-          <ol>
-            {p.sections.map((s, i) => (
-              <li key={s.id}>
-                <a
-                  href={`#${s.id}`}
-                  className={active === s.id ? 'on' : ''}
-                  onClick={(e) => { e.preventDefault(); document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                >
-                  <span className="num">{String(i + 1).padStart(2, '0')}</span>{s.title}
-                </a>
-              </li>
+      <div className="wrap cs-body">
+        {p.sections.map((s, i) => (
+          <section key={s.id} id={s.id} className="cs-sec">
+            <Reveal className="cs-sec-head">
+              <span className="cs-sec-n">{String(i + 1).padStart(2, '0')}</span>
+              <h2>{s.title}</h2>
+            </Reveal>
+            {s.blocks.map((b, bi) => (
+              <Reveal key={bi} className={`cs-block b-${b.t}`}><Block b={{ ...b, project: p }} /></Reveal>
             ))}
-          </ol>
-        </aside>
-
-        <div className="cs-body">
-          {p.sections.map((s, i) => (
-            <section key={s.id} id={s.id} className="cs-sec">
-              <Reveal className="cs-sec-head">
-                <span className="num big">{String(i + 1).padStart(2, '0')}</span>
-                <h2>{s.title}</h2>
-              </Reveal>
-              {s.blocks.map((b, bi) => (
-                <Reveal key={bi} className={`cs-block b-${b.t}`}><Block b={b} /></Reveal>
-              ))}
-            </section>
-          ))}
-        </div>
+          </section>
+        ))}
       </div>
 
       <Next current={p} />

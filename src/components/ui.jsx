@@ -129,3 +129,29 @@ export function Clip({ src, className = '' }) {
     />
   );
 }
+
+/* Counts up to a number when it scrolls into view. Leaves non-numeric values alone. */
+export function CountUp({ value }) {
+  const ref = useRef(null);
+  const target = parseInt(value, 10);
+  const plain = String(target) !== String(value);
+  const [n, setN] = useState(plain ? value : 0);
+  useEffect(() => {
+    if (plain) return;
+    const el = ref.current;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / 1100);
+        setN(Math.round(target * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <span ref={ref}>{n}</span>;
+}

@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { profile, path, notes, process, photos, experience, toolkit } from '../data/profile';
+import { profile, path, twoSides, workingWithMe, process, photos, experience, toolkit } from '../data/profile';
+import { openBadge } from '../components/Layout';
 import { Arrow, Reveal } from '../components/ui';
 import { asset } from '../lib/asset';
 
-/* ───────── photo carousel ───────── */
+/* ───────── photo carousel in arched frames ───────── */
 function Carousel() {
   const track = useRef(null);
   const [index, setIndex] = useState(0);
@@ -35,15 +36,15 @@ function Carousel() {
         }}
       >
         {photos.map((p, i) => (
-          <figure key={p.caption} className={`polaroid ${i === index ? 'is-active' : ''}`} data-i={i} style={{ '--tilt': `${[-3, 2.5, -1.5, 3, -2.5, 1.5][i % 6]}deg` }}>
-            {p.src ? (
-              <img src={asset(p.src)} alt={p.caption} loading="lazy" />
-            ) : (
-              <div className={`photo-ph ph-${i % 4}`} role="img" aria-label={`Photo to come: ${p.caption}`}>
-                <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="6" fill="none" stroke="currentColor" strokeWidth="2.2" /><circle cx="24" cy="25" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M17 12l3-5h8l3 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" /></svg>
-                <span>Photo coming soon</span>
-              </div>
-            )}
+          <figure key={p.caption} className={`frame ${i === index ? 'is-active' : ''} ${i % 2 ? 'low' : ''}`} data-i={i}>
+            <div className={`frame-img f-${i % 4}`}>
+              {p.src ? <img src={asset(p.src)} alt={p.caption} loading="lazy" /> : (
+                <span className="frame-ph" role="img" aria-label={`Photo to come: ${p.caption}`}>
+                  <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="6" fill="none" stroke="currentColor" strokeWidth="2.2" /><circle cx="24" cy="25" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M17 12l3-5h8l3 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" /></svg>
+                  Photo coming soon
+                </span>
+              )}
+            </div>
             <figcaption>{p.caption}</figcaption>
           </figure>
         ))}
@@ -57,7 +58,48 @@ function Carousel() {
   );
 }
 
-/* ───────── code → design path ───────── */
+/* ───────── engineer / designer: drag the divider ───────── */
+function TwoSides() {
+  const box = useRef(null);
+  const [x, setX] = useState(50);
+  const dragging = useRef(false);
+  const setFrom = (clientX) => {
+    const r = box.current.getBoundingClientRect();
+    setX(Math.max(6, Math.min(94, ((clientX - r.left) / r.width) * 100)));
+  };
+  return (
+    <div className="sides-wrap">
+      <div
+        className="sides"
+        ref={box}
+        onPointerDown={(e) => { dragging.current = true; e.currentTarget.setPointerCapture(e.pointerId); setFrom(e.clientX); }}
+        onPointerMove={(e) => dragging.current && setFrom(e.clientX)}
+        onPointerUp={() => (dragging.current = false)}
+        style={{ '--x': `${x}%` }}
+      >
+        <div className="side side-eng">
+          <span className="side-label">{'<'}The engineer{' />'}</span>
+          <ul>{twoSides.engineer.map((t) => <li key={t}><span className="c-pun">{'//'}</span> {t}</li>)}</ul>
+        </div>
+        <div className="side side-des" aria-hidden="false">
+          <span className="side-label">The designer</span>
+          <ul>{twoSides.designer.map((t) => <li key={t}>{t}</li>)}</ul>
+        </div>
+        <div className="sides-handle" role="slider" tabIndex={0} aria-label="Move between the engineer and the designer" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(x)}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowLeft') setX((v) => Math.max(6, v - 6));
+            if (e.key === 'ArrowRight') setX((v) => Math.min(94, v + 6));
+          }}
+        >
+          <span><Arrow dir="left" size={12} /><Arrow size={12} /></span>
+        </div>
+      </div>
+      <p className="scribble sides-note">drag me. it’s the same person.</p>
+    </div>
+  );
+}
+
+/* ───────── the path from code to design ───────── */
 function Path() {
   const [open, setOpen] = useState(2);
   return (
@@ -74,61 +116,10 @@ function Path() {
         ))}
       </ol>
       <div className="path-card" key={open} role="tabpanel">
-        <span className="eyebrow">{path[open].when} · {path[open].where}</span>
+        <span className="eyebrow">{path[open].when}</span>
         <h3>{path[open].title}</h3>
         <p>{path[open].note}</p>
-        {open === path.length - 1 && (
-          <a href={`mailto:${profile.email}`} className="btn btn-accent">Let’s talk <Arrow /></a>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/* ───────── sticky-note board you can rearrange ───────── */
-const START = [[3, 6], [27, 3], [52, 8], [76, 4], [9, 52], [37, 49], [65, 54]];
-const rand = () => START.map(() => [2 + Math.random() * 74, 2 + Math.random() * 56]);
-
-function Board() {
-  const board = useRef(null);
-  const [pos, setPos] = useState(START);
-  const [order, setOrder] = useState(notes.map((_, i) => i));
-  const drag = useRef(null);
-
-  const down = (i, e) => {
-    if (window.matchMedia('(max-width: 720px)').matches) return;
-    const r = board.current.getBoundingClientRect();
-    drag.current = { i, dx: e.clientX - (r.left + (pos[i][0] / 100) * r.width), dy: e.clientY - (r.top + (pos[i][1] / 100) * r.height) };
-    setOrder((o) => [...o.filter((x) => x !== i), i]);
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-  const move = (e) => {
-    if (!drag.current) return;
-    const r = board.current.getBoundingClientRect();
-    const { i, dx, dy } = drag.current;
-    const x = Math.max(0, Math.min(78, ((e.clientX - dx - r.left) / r.width) * 100));
-    const y = Math.max(0, Math.min(80, ((e.clientY - dy - r.top) / r.height) * 100));
-    setPos((p) => p.map((v, k) => (k === i ? [x, y] : v)));
-  };
-  const up = () => (drag.current = null);
-
-  return (
-    <div className="board-wrap">
-      <div className="board" ref={board} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-        {notes.map((n, i) => (
-          <div
-            key={n.text}
-            className={`sticky note ${n.color}`}
-            style={{ left: `${pos[i][0]}%`, top: `${pos[i][1]}%`, zIndex: order.indexOf(i) + 1, '--r': `${[-4, 3, -2, 4, -3, 2, -1][i]}deg` }}
-            onPointerDown={(e) => down(i, e)}
-          >
-            {n.text}
-          </div>
-        ))}
-      </div>
-      <div className="board-foot">
-        <span className="scribble">go on, move them around</span>
-        <button className="btn btn-ghost sm" onClick={() => setPos(rand())}>Shuffle the board</button>
+        {open === path.length - 1 && <button className="btn btn-dark" onClick={openBadge}>Grab my badge <Arrow /></button>}
       </div>
     </div>
   );
@@ -138,21 +129,23 @@ export default function About() {
   return (
     <div className="about">
       <section className="wrap about-hero">
-        <Reveal className="eyebrow">About me</Reveal>
-        <Reveal as="h1" className="about-title" delay={60}>
-          Hi, I’m Tushita. <span className="hl">Engineer</span> by training, designer by choice.
-        </Reveal>
-        <div className="about-intro">
-          <Reveal as="p" className="lede big" delay={120}>
-            I spent my first job writing software and kept noticing the same thing: the people using it were
-            usually the last ones anyone thought about. So I switched sides.
+        <div className="about-hero-text">
+          <Reveal className="eyebrow">About me</Reveal>
+          <Reveal as="h1" className="about-title" delay={60}>Hi, I’m <em>Tushita</em>.</Reveal>
+          <Reveal as="p" className="about-lead" delay={120}>
+            Engineer turned designer, based in Raleigh. I care about the people at the other end of the screen.
           </Reveal>
-          <Reveal as="p" className="lede" delay={180}>
-            Now I’m doing my Master’s in Graphic &amp; Experience Design at NC State, where I research how people
-            work, design for high-stakes tools, and keep asking how AI can support people’s judgement instead
-            of replacing it. When I’m not designing, I’m probably singing.
+          <Reveal className="about-copy" delay={180}>
+            <p>I studied computer science and spent my first job as a software engineer at Tech Mahindra. I was good at building things. I just kept noticing that nobody had asked the people using them what they actually needed.</p>
+            <p>So I switched to design. At NC State I’ve designed for intelligence analysts, software developers, museum visitors and students, and I’ve learned that the best ideas almost always come from watching people work.</p>
+            <p>Outside the studio I’m a teaching assistant, I used to run our program’s social media, and I sing whenever I get the chance.</p>
           </Reveal>
         </div>
+        <Reveal className="about-portrait" delay={150}>
+          <div className="arch-photo big"><span>Photo coming soon</span></div>
+          <span className="arch-tag a">Raleigh, NC</span>
+          <span className="arch-tag b">{profile.availability}</span>
+        </Reveal>
       </section>
 
       <Reveal as="section" className="carousel-wrap" aria-label="Photos">
@@ -161,41 +154,60 @@ export default function About() {
 
       <section className="wrap sec">
         <Reveal className="sec-head">
+          <span className="eyebrow">Two sides</span>
+          <h2 className="h2">I think like an engineer and <em>design like a designer</em>.</h2>
+        </Reveal>
+        <Reveal><TwoSides /></Reveal>
+      </section>
+
+      <section className="wrap sec">
+        <Reveal className="sec-head">
           <span className="eyebrow">How I got here</span>
-          <h2 className="h2">From writing the code to designing what it does.</h2>
+          <h2 className="h2">From writing the code to <em>designing what it does</em>.</h2>
         </Reveal>
         <Reveal><Path /></Reveal>
       </section>
 
       <section className="wrap sec">
         <Reveal className="sec-head">
-          <span className="eyebrow">Over coffee</span>
-          <h2 className="h2">Things you’d learn about me in the first ten minutes.</h2>
+          <span className="eyebrow">Working with me</span>
+          <h2 className="h2">What my teammates <em>get</em>.</h2>
         </Reveal>
-        <Reveal><Board /></Reveal>
-      </section>
-
-      <section className="wrap sec">
-        <Reveal className="sec-head">
-          <span className="eyebrow">How I work</span>
-          <h2 className="h2">Listen first. Make sense of it. Then make it.</h2>
-        </Reveal>
-        <div className="process">
-          {process.map((p, i) => (
-            <Reveal key={p.step} className="proc" delay={i * 90}>
-              <span className="num">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{p.step}</h3>
-              <p>{p.text}</p>
-              <span className="proc-tools">{p.tools}</span>
-              <Link to={p.proof.to} className="proc-proof">{p.proof.label} <Arrow /></Link>
+        <div className="wwm">
+          {workingWithMe.map((w, i) => (
+            <Reveal key={w.title} className="wwm-item" delay={i * 80}>
+              <span className="wwm-n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
             </Reveal>
           ))}
         </div>
       </section>
 
+      <section className="wrap sec">
+        <Reveal className="sec-head">
+          <span className="eyebrow">How I work</span>
+          <h2 className="h2">Listen. Make sense. <em>Make it.</em> Test.</h2>
+        </Reveal>
+        <ol className="steps">
+          {process.map((p, i) => (
+            <Reveal as="li" key={p.step} className="step" delay={i * 90}>
+              <span className="step-dot">{i + 1}</span>
+              <h3>{p.step}</h3>
+              <p>{p.text}</p>
+              {p.proof.to ? (
+                <Link to={p.proof.to} className="step-proof">{p.proof.label} <Arrow /></Link>
+              ) : (
+                <a href={asset(p.proof.href)} className="step-proof">{p.proof.label} <Arrow /></a>
+              )}
+            </Reveal>
+          ))}
+        </ol>
+      </section>
+
       <section className="wrap sec cols">
         <Reveal>
-          <span className="eyebrow">Experience & education</span>
+          <span className="eyebrow">Experience &amp; education</span>
           <ul className="timeline">
             {experience.map((e) => (
               <li key={e.title}>
@@ -215,6 +227,10 @@ export default function About() {
                 <ul className="chips">{items.map((t) => <li key={t}>{t}</li>)}</ul>
               </div>
             ))}
+          </div>
+          <div className="offscreen">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l11-2v13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="6" cy="18" r="3" stroke="currentColor" strokeWidth="1.6" /><circle cx="17" cy="16" r="3" stroke="currentColor" strokeWidth="1.6" /></svg>
+            <p><b>Off-screen</b> I sing. It’s how I reset after a long studio day.</p>
           </div>
         </Reveal>
       </section>

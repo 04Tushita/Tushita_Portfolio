@@ -2,12 +2,13 @@
 
 export const profile = {
   name: 'Tushita Kaul',
+  first: 'Tushita',
   role: 'Product & UX Designer',
   location: 'Raleigh, NC',
   timezone: 'America/New_York',
   email: 'tushitakaul04@gmail.com',
   resume: 'https://drive.google.com/file/d/1vhreGv1FomimCEWrwvKZPIEP8FFatQdM/view?usp=sharing',
-  availability: 'Open to full-time product & UX design roles',
+  availability: 'Open to full-time roles',
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tushita-kaul-2151a1209/' },
     { label: 'GitHub', href: 'https://github.com/04Tushita' },
@@ -15,56 +16,80 @@ export const profile = {
   ],
 };
 
-// The "30-second version" drawer, written for recruiters who are skimming.
-export const quickView = {
-  lookingFor: 'Full-time product or UX design roles, especially on AI, enterprise or developer tools.',
-  rows: [
-    ['Now', 'Master of Graphic & Experience Design, NC State University'],
+// The badge recruiters can "grab" from the top bar.
+export const badge = {
+  lookingFor: 'Full-time product or UX design roles, ideally on AI, enterprise or developer tools.',
+  facts: [
+    ['Studying', 'MGXD, NC State University'],
     ['Before', 'Associate Software Engineer, Tech Mahindra'],
-    ['Degree', 'B.Tech in Computer Science (AI & ML), VIT Bhopal'],
-    ['Also', 'Teaching Assistant, GD 400 · former Lead Social Media Content Creator, MGXD'],
+    ['Degree', 'B.Tech, Computer Science (AI & ML)'],
+    ['Also', 'Teaching Assistant, GD 400'],
     ['Based in', 'Raleigh, North Carolina'],
   ],
-  strengths: [
-    'Turning messy interviews into clear themes and decisions',
-    'Designing AI features people can check, question and trust',
-    'Handoffs developers can build, because I’ve been the developer',
-  ],
+  strengths: ['User research & synthesis', 'AI & enterprise UX', 'Prototyping, in Figma and in code', 'Clean developer handoff'],
 };
 
-// Places I've designed with or for, shown as a quiet strip on the home page.
-export const partners = [
-  'Laboratory for Analytic Sciences',
-  'Museum of Life and Science',
-  'NC State Design Library',
-  'Tech Mahindra',
+// A slow ribbon of traits on the home page.
+export const traits = [
+  'ex-software engineer',
+  'research first',
+  'asks a lot of whys',
+  'detail-obsessed',
+  'TA at NC State',
+  'visual storyteller',
+  'sings off-screen',
+  'speaks developer',
+];
+
+// Places my work has been featured. Each one also appears in its project page.
+export const featured = [
+  {
+    source: 'Laboratory for Analytic Sciences',
+    date: 'June 2026',
+    title: 'Designing the Future of Intelligence: MGXD Students Take on AI-Assisted Reporting',
+    note: 'Our Merlin prototype, presented to intelligence community stakeholders.',
+    href: 'https://ncsu-las.org/2026/06/designing-the-future-of-intelligence-mgxd-students-take-on-ai-assisted-reporting/',
+    thumb: 'work/merlin/cover.webp',
+    project: 'merlin',
+  },
+  {
+    source: 'NC State College of Design',
+    date: 'GD 571 · Design Research Methods',
+    title: 'Re-envisioning the Design Library',
+    note: 'My research on space and collaboration, featured with the course’s library proposals.',
+    href: 'https://design.ncsu.edu/academics/re-envisioning-the-design-library/gd-571-design-research-methods/',
+    thumb: 'work/design-library/cover.webp',
+    project: 'design-library',
+  },
+];
+
+// About page: the engineer / designer slider.
+export const twoSides = {
+  engineer: ['Thinks in systems and edge cases', 'Knows what’s hard to build, and why', 'Debugs patiently', 'Reads the code behind the screen'],
+  designer: ['Talks to people before sketching', 'Maps the messy middle of a workflow', 'Sketches a lot, keeps a little', 'Cares about every state of a button'],
+};
+
+// About page: what it's like to work with me.
+export const workingWithMe = [
+  { title: 'I ask why. A lot.', text: 'Before I design anything, I want to understand how the work really happens and where it hurts.' },
+  { title: 'I sweat the small stuff.', text: 'Spacing, wording, the error state, the empty state. The details are where trust is won or lost.' },
+  { title: 'I explain things clearly.', text: 'Being a TA taught me to give feedback that’s kind, specific and easy to act on. I bring that to every critique.' },
+  { title: 'I move quickly.', text: 'I like getting a first version in front of people early, then refining it with what I learn.' },
 ];
 
 // About page: the path from code to design. Click a stop to open it.
 export const path = [
-  { when: '2020 – 2024', where: 'Bhopal, India', title: 'B.Tech, Computer Science (AI & ML)', note: 'Four years of algorithms, models and late-night debugging at VIT Bhopal. I loved building things. I just kept wondering who they were for.' },
-  { when: '2024 – 2025', where: 'Tech Mahindra', title: 'Associate Software Engineer', note: 'Real code, real deadlines. I learned how products actually get built, and how easily the people using them get forgotten along the way.' },
-  { when: '2025 – now', where: 'Raleigh, NC', title: 'MGXD, NC State University', note: 'I moved across the world to study design properly: research, systems, interaction. Along the way I became a TA and ran the program’s social media.' },
-  { when: 'Next', where: 'Your team?', title: 'Product & UX Designer', note: 'Somewhere I can design tools for complex, high-stakes work, and still talk shop with the engineers building them.' },
+  { when: '2020 – 2024', where: 'VIT Bhopal', title: 'B.Tech, Computer Science (AI & ML)', note: 'Algorithms, machine learning and a lot of debugging. I loved building things, and slowly got more curious about the people using them.' },
+  { when: '2024 – 2025', where: 'Tech Mahindra', title: 'Associate Software Engineer', note: 'Real code on real deadlines. It taught me how products actually get built, and how easy it is for users to become an afterthought.' },
+  { when: '2025 – now', where: 'NC State', title: 'Master of Graphic & Experience Design', note: 'Research, interaction and systems design, for partners like the Laboratory for Analytic Sciences and the Museum of Life and Science. I’m also a TA, and I ran the program’s social media.' },
+  { when: 'Next', where: 'Your team', title: 'Product & UX Designer', note: 'A team building tools for complex, high-stakes work, where I can talk to users in the morning and to engineers in the afternoon.' },
 ];
 
-// About page: draggable sticky notes. Short, true, a bit playful.
-export const notes = [
-  { text: 'I sing. It’s my favourite way to switch off after a long studio day.', color: 'butter' },
-  { text: 'I can read the code behind a design, so my handoffs come with fewer surprises.', color: 'lilac' },
-  { text: 'Give me a pile of interview notes and a blank wall. I’ll come back with themes.', color: 'rose' },
-  { text: 'As a TA, I give a lot of critique. I try to make it kind and specific.', color: 'sage' },
-  { text: 'I ran MGXD’s social media, so yes, I care how things look on a phone.', color: 'sky' },
-  { text: 'My thesis is about skin: helping people understand it, not selling them products.', color: 'butter' },
-  { text: 'I sweat the small stuff. Spacing, wording, the empty state nobody designed.', color: 'rose' },
-];
-
-// About page: how I work, with a project that shows each step.
 export const process = [
-  { step: 'Listen', text: 'Interviews, observation and a lot of follow-up questions. I want to hear how the work really happens, not how it should.', tools: 'Interviews · Observation · Surveys', proof: { label: 'Seven interviews for SpecSight', to: '/work/specsight' } },
-  { step: 'Make sense', text: 'I code everything into themes, then map it: journeys, ecosystems, workflows. The map usually shows me where the real problem is.', tools: 'Open coding · Thematic analysis · Journey maps', proof: { label: 'Ten methods in the Library study', to: '/work/design-library' } },
-  { step: 'Make it', text: 'Sketches first, lots of them. Then wireframes, prototypes and, when it helps, a working build.', tools: 'Figma · FigJam · React', proof: { label: 'A coded prototype for SpecSight', to: '/work/specsight' } },
-  { step: 'Test & refine', text: 'Usability tests and critique, then I cut what didn’t work. Version two is always calmer than version one.', tools: 'Usability testing · Critique · Iteration', proof: { label: 'Merlin, reworked after expert review', to: '/work/merlin' } },
+  { step: 'Listen', text: 'Interviews and observation, with plenty of follow-up questions.', proof: { label: '7 interviews for SpecSight', href: 'specsight/' } },
+  { step: 'Make sense', text: 'Coding, clustering and mapping until the real problem shows up.', proof: { label: '10 methods in the Library study', to: '/work/design-library' } },
+  { step: 'Make it', text: 'Sketches, then wireframes, then prototypes. Sometimes in code.', proof: { label: 'A coded SpecSight prototype', href: 'specsight/#try' } },
+  { step: 'Test & refine', text: 'Usability tests and critique, then I cut what didn’t work.', proof: { label: 'Merlin, reworked after expert review', to: '/work/merlin' } },
 ];
 
 // About page: photo carousel. Add `src: 'about/photo-1.jpg'` (a file in /public) to replace a placeholder.
@@ -74,7 +99,7 @@ export const photos = [
   { caption: 'Team Merlin' },
   { caption: 'Around Raleigh' },
   { caption: 'Back home' },
-  { caption: 'Me, mid-song' },
+  { caption: 'Mid-song' },
 ];
 
 export const experience = [
