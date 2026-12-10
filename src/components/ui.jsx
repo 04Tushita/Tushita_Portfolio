@@ -155,3 +155,75 @@ export function CountUp({ value }) {
   }, []);
   return <span ref={ref}>{n}</span>;
 }
+
+/* Little sparkles that drift off the cursor as it moves over the page background.
+   Drawn on one canvas behind the content; off for touch screens and reduced motion. */
+const SPARK_COLORS = ['#7b2d3b', '#c97b84', '#e9a57e', '#f0cf7e', '#7f9a83'];
+export function Sparkles() {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = ref.current;
+    const ctx = cv.getContext('2d');
+    let w = 0, h = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const size = () => { w = window.innerWidth; h = window.innerHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size();
+    const ps = [];
+    let last = 0, lx = 0, ly = 0, raf = 0;
+    const add = (x, y, n, burst) => {
+      for (let k = 0; k < n; k++) {
+        const a = Math.random() * Math.PI * 2, sp = burst ? 1.5 + Math.random() * 3.5 : 0.2 + Math.random() * 0.7;
+        ps.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (burst ? 1 : 0.35), r: (burst ? 4 : 2.5) + Math.random() * (burst ? 6 : 4.5), life: 0, max: (burst ? 60 : 46) + Math.random() * 30, rot: Math.random() * 3, c: SPARK_COLORS[(Math.random() * SPARK_COLORS.length) | 0], star: Math.random() < 0.6 });
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const star = (r) => {
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(r * 0.16, -r * 0.16, r, 0);
+      ctx.quadraticCurveTo(r * 0.16, r * 0.16, 0, r);
+      ctx.quadraticCurveTo(-r * 0.16, r * 0.16, -r, 0);
+      ctx.quadraticCurveTo(-r * 0.16, -r * 0.16, 0, -r);
+      ctx.fill();
+    };
+    const tick = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (let k = ps.length - 1; k >= 0; k--) {
+        const p = ps[k];
+        p.life++; p.x += p.vx; p.y += p.vy; p.vy += 0.025; p.vx *= 0.985; p.rot += 0.04;
+        const t = p.life / p.max;
+        if (t >= 1) { ps.splice(k, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = (1 - t) * 0.85;
+        ctx.fillStyle = p.c;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        const r = p.r * (t < 0.2 ? t / 0.2 : 1 - (t - 0.2) * 0.5);
+        if (p.star) star(r); else { ctx.beginPath(); ctx.arc(0, 0, r * 0.45, 0, 7); ctx.fill(); }
+        ctx.restore();
+      }
+      raf = ps.length ? requestAnimationFrame(tick) : 0;
+    };
+    const move = (e) => {
+      const now = performance.now();
+      const d = Math.hypot(e.clientX - lx, e.clientY - ly);
+      if (now - last < 40 || d < 14) return;
+      // only over the background, not over buttons, cards or images
+      const el = e.target;
+      if (el.closest && el.closest('a, button, img, video, input, .wcard, .editor, .cbar, .nav-row, .badge-layer, .lightbox, figure')) return;
+      last = now; lx = e.clientX; ly = e.clientY;
+      add(e.clientX, e.clientY, 1, false);
+    };
+    const burst = (e) => add(e.detail.x, e.detail.y, 26, true);
+    window.addEventListener('mousemove', move, { passive: true });
+    window.addEventListener('resize', size);
+    window.addEventListener('sparkle-burst', burst);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('resize', size);
+      window.removeEventListener('sparkle-burst', burst);
+    };
+  }, []);
+  return <canvas ref={ref} className="sparkles" aria-hidden="true" />;
+}

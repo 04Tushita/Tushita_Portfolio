@@ -1,12 +1,36 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { profile, featured } from '../data/profile';
+import { profile, featured, places } from '../data/profile';
 import { projects } from '../data/projects';
 import { ProjectLink } from '../components/Layout';
 import { Arrow, Reveal } from '../components/ui';
 import { asset } from '../lib/asset';
 
-/* ───────── hero: designer view / developer view ───────── */
+/* ───────── small brand symbols, used until real logo files are added ───────── */
+const ICONS = {
+  code: <path d="M8.5 7L4 12l4.5 5M15.5 7L20 12l-4.5 5M13.5 5l-3 14" />,
+  cap: <><path d="M2.5 9.5L12 5l9.5 4.5L12 14z" /><path d="M6.5 11.5v4c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4v-4M21.5 9.5v5" /></>,
+  nodes: <><circle cx="6" cy="7" r="2.4" /><circle cx="18" cy="7" r="2.4" /><circle cx="12" cy="17.5" r="2.4" /><path d="M8.2 8l2.6 7.4M15.8 8l-2.6 7.4M8.4 7h7.2" /></>,
+  butterfly: <><path d="M12 8v10" /><path d="M12 10c-2-4.5-7.5-6-8.5-3.5-1 2.6 1.6 5.7 5.5 5.7-3 1.2-3.6 4.6-1.4 5.3 2 .6 3.7-2.2 4.4-4.5.7 2.3 2.4 5.1 4.4 4.5 2.2-.7 1.6-4.1-1.4-5.3 3.9 0 6.5-3.1 5.5-5.7-1-2.5-6.5-1-8.5 3.5z" /></>,
+  book: <><path d="M4 5.5c2.8-.8 5.5-.4 8 1.3 2.5-1.7 5.2-2.1 8-1.3v13c-2.8-.8-5.5-.4-8 1.3-2.5-1.7-5.2-2.1-8-1.3z" /><path d="M12 6.8v13" /></>,
+};
 
+function Mark({ it }) {
+  const [logo, setLogo] = useState(true);
+  return (
+    <span className="mark" style={{ '--c': it.color }}>
+      {logo ? (
+        <img className="mark-logo" src={asset(it.logo)} alt="" onError={() => setLogo(false)} />
+      ) : (
+        <span className="mark-sym" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{ICONS[it.icon]}</svg>
+        </span>
+      )}
+      <span className="mark-text"><b>{it.name}</b><i>{it.note}</i></span>
+    </span>
+  );
+}
+
+/* ───────── developer view: the same intro, as code ───────── */
 const CODE = `const tushita = {
   name: "Tushita Kaul",
   role: "Product & UX Designer",
@@ -67,38 +91,60 @@ function Editor({ run, onRun }) {
   );
 }
 
+/* ───────── the arch: her logo shape, in layers that follow the mouse. Click it for sparkles. ───────── */
+const LAYERS = ['var(--maroon)', 'var(--rose)', 'var(--apricot)', 'var(--butter)', 'var(--sage)'];
+function Arch() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    const on = (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--px', ((e.clientX - (r.left + r.width / 2)) / window.innerWidth).toFixed(3));
+      el.style.setProperty('--py', ((e.clientY - (r.top + r.height / 2)) / window.innerHeight).toFixed(3));
+    };
+    window.addEventListener('mousemove', on, { passive: true });
+    return () => window.removeEventListener('mousemove', on);
+  }, []);
+  const burst = (e) => window.dispatchEvent(new CustomEvent('sparkle-burst', { detail: { x: e.clientX, y: e.clientY } }));
+  return (
+    <button className="arch" ref={ref} onClick={burst} aria-label="A little arch. Click it.">
+      {LAYERS.map((c, i) => (
+        <span key={c} className="arch-layer" style={{ '--i': i, background: c }} />
+      ))}
+      <span className="arch-face" aria-hidden="true"><i /><i /><b /></span>
+      {[0, 1, 2, 3].map((i) => <span key={i} className={`arch-spark s${i}`} aria-hidden="true" />)}
+      <span className="arch-hint">psst, click me</span>
+    </button>
+  );
+}
+
 function Hero() {
   const [dev, setDev] = useState(false);
   return (
     <section className={`hero ${dev ? 'is-dev' : ''}`} aria-label="Introduction">
       <div className="wrap hero-in">
-        <Reveal className="hero-top">
-          <span className="pill"><i className="dot" /> {profile.availability}</span>
-          <span className="pill ghost">Product &amp; UX Designer · {profile.location}</span>
-        </Reveal>
-
         <div className="hero-stage">
           <div className="hero-design" aria-hidden={dev}>
             <div className="hero-text">
-            <Reveal as="h1" className="hero-title" delay={80}>
-              Hi, I’m <span className="hero-name">Tushita Kaul</span>, a product designer who speaks both <span className="hl">design</span> and <span className="hl hl2">code</span>.
-            </Reveal>
-            <div className="hero-row">
-              <Reveal as="p" className="intro" delay={160}>
-                I started out as a software engineer at Tech Mahindra. Now, in NC State’s Master of Graphic &amp; Experience
-                Design, I research how people really work and design AI and enterprise tools they can understand, question and trust.
+              <Reveal as="p" className="hero-hi">Glad you’re here! <span aria-hidden="true">✿</span></Reveal>
+              <Reveal as="h1" className="hero-title" delay={60}>I’m <span className="hero-name">Tushita Kaul</span></Reveal>
+              <Reveal as="p" className="intro" delay={120}>
+                Designing AI and enterprise tools that people can <span className="hl">understand</span>, <span className="hl hl2">question</span> and <span className="hl hl3">trust</span>.
+              </Reveal>
+              <Reveal className="places" delay={180}>
+                {places.map((g) => (
+                  <div key={g.label} className="place">
+                    <span className="place-label">{g.label}</span>
+                    <div className="place-items">{g.items.map((it) => <Mark key={it.name} it={it} />)}</div>
+                  </div>
+                ))}
               </Reveal>
               <Reveal className="hero-ctas" delay={240}>
                 <a href="#work" className="btn btn-dark">See my work <Arrow dir="down" /></a>
                 <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-ghost">Resume <Arrow dir="up-right" /></a>
               </Reveal>
             </div>
-            </div>
-            <div className="hero-portrait" aria-hidden="true">
-              <div className="arch-photo"><span>Photo coming soon</span></div>
-              <span className="arch-tag a">Designer</span>
-              <span className="arch-tag b">&amp; developer</span>
-            </div>
+            <Reveal className="hero-art" delay={200}><Arch /></Reveal>
           </div>
           <div className="hero-code" aria-hidden={!dev}>
             <Editor run={dev} onRun={() => setDev(false)} />
@@ -124,8 +170,7 @@ function Hero() {
   );
 }
 
-/* ───────── work: big project cards that stack as you scroll ───────── */
-
+/* ───────── work: big cards with a catchy line, a few tags and the shot ───────── */
 export function AccessCover() {
   return (
     <svg className="access-cover" viewBox="0 0 800 520" role="img" aria-label="Accessibility projects">
@@ -151,90 +196,41 @@ export function AccessCover() {
   );
 }
 
-function Meta({ p }) {
-  return (
-    <dl className="sc-meta">
-      <div><dt>Role</dt><dd>{p.meta.Role}</dd></div>
-      <div><dt>{p.meta.Team ? 'Team' : p.meta.Course ? 'Course' : 'Scope'}</dt><dd>{p.meta.Team || p.meta.Course || `${p.meta.Projects} projects`}</dd></div>
-      <div><dt>When</dt><dd>{p.meta.Duration || p.meta.Timeline}</dd></div>
-    </dl>
-  );
+/* The last sentence of the catchy line gets the accent. */
+function Catchy({ text }) {
+  const m = text.match(/^(.*[.:]\s)(.+)$/);
+  if (!m) return <>{text}</>;
+  return <>{m[1]}<em>{m[2]}</em></>;
 }
 
-const ctaFor = (p) => (p.comingSoon ? 'See the layout' : p.external ? 'Explore the case study' : 'Read the case study');
-
-function Detail({ p, i, total }) {
-  return (
-    <>
-      <div className="sc-top">
-        <span className="num">{String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
-        <span>{p.type}</span>
-      </div>
-      <h3 className="sc-title">{p.title}</h3>
-      <p className="sc-hook">{p.hook}</p>
-      <p className="sc-sum">{p.summary}</p>
-      <Meta p={p} />
-      <div className="sc-ctas">
-        <ProjectLink p={p} className="btn btn-dark">{ctaFor(p)} <Arrow /></ProjectLink>
-        {p.links && <a href={asset('specsight/#try')} className="btn btn-ghost">Try the prototype</a>}
-      </div>
-    </>
-  );
-}
-
-/* One project shot. A little cursor bubble follows the mouse and the image leans toward it. */
-function Shot({ p, i, total }) {
+function Card({ p, i }) {
   const ref = useRef(null);
   const move = (e) => {
     const el = ref.current;
     const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     el.style.setProperty('--mx', `${e.clientX - r.left}px`);
     el.style.setProperty('--my', `${e.clientY - r.top}px`);
-    el.style.setProperty('--rx', `${(0.5 - y) * 5}deg`);
-    el.style.setProperty('--ry', `${(x - 0.5) * 7}deg`);
   };
-  const leave = () => { ['--rx', '--ry'].forEach((k) => ref.current.style.setProperty(k, '0deg')); };
   return (
-    <div className={`sc-item tone-${p.color}`} data-shot={i}>
-      <ProjectLink p={p} className="sc-shot" aria-label={`${p.title}: ${ctaFor(p)}`}>
-        <span className="sc-frame" ref={ref} onMouseMove={move} onMouseLeave={leave}>
-          {p.thumb ? <img src={asset(p.thumb)} alt={`${p.title} preview`} loading={i < 2 ? 'eager' : 'lazy'} /> : <AccessCover />}
-          <span className="sc-cursor" aria-hidden="true">{p.comingSoon ? 'Peek' : 'Open'} <Arrow dir="up-right" size={14} /></span>
-          <span className="sc-tag" aria-hidden="true">{String(i + 1).padStart(2, '0')} · {p.title}</span>
+    <Reveal className={`wcard-wrap ${p.comingSoon ? 'wide' : ''}`} delay={(i % 2) * 90}>
+      <ProjectLink p={p} className={`wcard tone-${p.color}`} aria-label={`${p.title}: ${p.hook}`}>
+        <span className="wcard-in" ref={ref} onMouseMove={move}>
+          <span className="wcard-head">
+            <span className="wcard-name"><i>{String(i + 1).padStart(2, '0')}</i>{p.title}</span>
+            <span className="wcard-line"><Catchy text={p.hook} /></span>
+            <span className="wcard-tags">{p.cardTags.map((t) => <span key={t}>{t}</span>)}</span>
+          </span>
+          <span className="wcard-shot">
+            {p.thumb ? <img src={asset(p.thumb)} alt="" loading={i < 2 ? 'eager' : 'lazy'} /> : <AccessCover />}
+          </span>
+          <span className="wcard-cursor" aria-hidden="true">{p.comingSoon ? 'Peek' : 'Enter'} <Arrow dir="up-right" size={14} /></span>
         </span>
       </ProjectLink>
-      <div className="sc-mobile"><Detail p={p} i={i} total={total} /></div>
-    </div>
+    </Reveal>
   );
 }
 
 function Work() {
-  const ref = useRef(null);
-  const [active, setActive] = useState(0);
-  useEffect(() => {
-    let raf = 0;
-    const on = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const items = ref.current?.querySelectorAll('[data-shot]') || [];
-        const mid = window.innerHeight * 0.5;
-        let best = 0, d = 1e9;
-        items.forEach((el, k) => {
-          const r = el.getBoundingClientRect();
-          const dd = Math.abs(r.top + r.height / 2 - mid);
-          if (dd < d) { d = dd; best = k; }
-        });
-        setActive(best);
-      });
-    };
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
-  }, []);
-  const go = (k) => ref.current.querySelector(`[data-shot="${k}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  const p = projects[active];
   return (
     <section id="work" className="wrap sec work" aria-labelledby="work-title">
       <Reveal className="sec-head row">
@@ -242,26 +238,9 @@ function Work() {
           <span className="eyebrow">My work</span>
           <h2 id="work-title" className="h2">Five projects, five very different <span className="s">groups of people</span>.</h2>
         </div>
-        <p className="lede">Intelligence analysts, developers, museum visitors, students and people a typical design leaves out.</p>
       </Reveal>
-      <div className="showcase" ref={ref}>
-        <aside className="sc-info">
-          <ol className="sc-index" aria-label="Projects">
-            {projects.map((x, k) => (
-              <li key={x.id}>
-                <button className={k === active ? 'on' : ''} onClick={() => go(k)}>
-                  <i>{String(k + 1).padStart(2, '0')}</i><span>{x.title}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-          <div className={`sc-detail tone-${p.color}`} key={p.id}>
-            <Detail p={p} i={active} total={projects.length} />
-          </div>
-        </aside>
-        <div className="sc-media">
-          {projects.map((x, k) => <Shot key={x.id} p={x} i={k} total={projects.length} />)}
-        </div>
+      <div className="wgrid">
+        {projects.map((p, i) => <Card key={p.id} p={p} i={i} />)}
       </div>
     </section>
   );

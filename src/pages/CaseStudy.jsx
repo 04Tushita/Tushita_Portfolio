@@ -8,28 +8,64 @@ import { featured } from '../data/profile';
 import { AccessCover } from './Home';
 import { asset } from '../lib/asset';
 
+/* Features: the screen stays pinned while each feature scrolls past and takes its turn. */
 function Features({ items }) {
   const [active, setActive] = useState(0);
+  const refs = useRef([]);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && setActive(Number(e.target.dataset.k))),
+      { rootMargin: '-45% 0px -45% 0px' }
+    );
+    refs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, []);
   const f = items[active];
   return (
-    <div className="features">
-      <div className="feat-stage">
-        {f.video && <Clip key={f.video} src={f.video} />}
+    <div className="story">
+      <div className="story-steps">
+        {items.map((it, i) => (
+          <div key={it.title} className={`story-step ${i === active ? 'on' : ''}`} data-k={i} ref={(el) => (refs.current[i] = el)}>
+            <span className="story-n">Feature {String(i + 1).padStart(2, '0')}</span>
+            <h3>{it.title}</h3>
+            <p>{it.text}</p>
+            <div className="story-inline">{it.video && <div className="vid"><Clip src={it.video} /></div>}</div>
+          </div>
+        ))}
       </div>
-      <div className="feat-side">
-        <ol className="feat-list" role="tablist" aria-label="Features">
-          {items.map((it, i) => (
-            <li key={it.title}>
-              <button role="tab" aria-selected={i === active} className={i === active ? 'on' : ''} onClick={() => setActive(i)}>
-                <span className="num">{String(i + 1).padStart(2, '0')}</span>
-                <span className="feat-t">{it.title}</span>
-              </button>
-              {i === active && <p className="feat-text">{it.text}</p>}
-            </li>
-          ))}
-        </ol>
+      <div className="story-stage" aria-hidden="true">
+        <div className="device">
+          <div className="device-screen">{f.video && <Clip key={f.video} src={f.video} />}</div>
+          <div className="device-base" />
+        </div>
+        <div className="story-dots">{items.map((it, i) => <span key={it.title} className={i === active ? 'on' : i < active ? 'past' : ''} />)}</div>
       </div>
     </div>
+  );
+}
+
+/* Numbered points that light up one at a time as you scroll past them. */
+function Points({ items }) {
+  const [active, setActive] = useState(0);
+  const refs = useRef([]);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && setActive(Number(e.target.dataset.k))),
+      { rootMargin: '-40% 0px -45% 0px' }
+    );
+    refs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return (
+    <ol className="points">
+      {items.map((it, i) => (
+        <li key={i} data-k={i} ref={(el) => (refs.current[i] = el)} className={i === active ? 'on' : ''} onMouseEnter={() => setActive(i)}>
+          <span className="pt-n">[{i + 1}]</span>
+          {it.title && <b>{it.title}</b>}
+          <span className="pt-t">{it.text}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -252,10 +288,12 @@ function Block({ b }) {
         </ol>
       );
     case 'list': {
+      if (b.ordered) return <Points items={b.items.map((text) => ({ text }))} />;
       const L = b.ordered ? 'ol' : 'ul';
       return <L className={`cs-list ${b.ordered ? 'ordered' : ''}`}>{b.items.map((it) => <li key={it}>{it}</li>)}</L>;
     }
     case 'cards':
+      if (!b.items.some((c) => c.kicker)) return <Points items={b.items} />;
       return (
         <div className="cs-cards">
           {b.items.map((c, k) => (
@@ -352,27 +390,60 @@ function Block({ b }) {
   }
 }
 
+const BAR = 132; // height of the fixed case bar + chapter strip
+
+/* Which chapter is on screen: the last one whose top has passed under the bar. Paused while jumping. */
 function useScrollSpy(ids) {
-  const [active, setActive] = useState(ids[0]);
+  const [active, setActive] = useState('top');
+  const lock = useRef(0);
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: '-30% 0px -65% 0px' }
-    );
-    ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
-    return () => io.disconnect();
+    let raf = 0;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        if (Date.now() < lock.current) return;
+        let cur = 'top';
+        ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && id !== 'top' && el.getBoundingClientRect().top < BAR + 80) cur = id;
+        });
+        setActive(cur);
+      });
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
   }, [ids.join('|')]);
-  return active;
+  // Jump straight to a chapter. Images above it can still be loading and push it down,
+  // so the position is corrected a few times unless the reader starts scrolling.
+  const jump = (id) => {
+    setActive(id);
+    lock.current = Date.now() + 1300;
+    let cancelled = false;
+    const stop = () => { cancelled = true; };
+    window.addEventListener('wheel', stop, { once: true, passive: true });
+    window.addEventListener('touchstart', stop, { once: true, passive: true });
+    const go = () => {
+      if (cancelled) return;
+      const el = id === 'top' ? null : document.getElementById(id);
+      const y = el ? el.getBoundingClientRect().top + window.scrollY - BAR + 4 : 0;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+    };
+    go();
+    [120, 400, 900].forEach((t) => setTimeout(go, t));
+    const sec = document.getElementById(id);
+    if (sec) { sec.classList.remove('just-jumped'); void sec.offsetWidth; sec.classList.add('just-jumped'); }
+  };
+  return [active, jump];
 }
 
-/* The case-study bar: stays on screen, shows where you are, every chapter one click away. */
-function CaseBar({ p, active }) {
+/* The case bar: project on top, every chapter visible underneath, one click away. */
+function CaseBar({ p, active, jump }) {
+  const strip = useRef(null);
+  const [ind, setInd] = useState({ x: 0, w: 0 });
   const [prog, setProg] = useState(0);
-  const [menu, setMenu] = useState(null); // 'chapters' | 'work' | null
-  const ids = p.sections.map((s) => s.id);
-  const idx = Math.max(0, ids.indexOf(active));
-  const atTop = active === 'top';
-  const cur = p.sections[idx];
+  const [menu, setMenu] = useState(false);
+  const items = [{ id: 'top', nav: 'Intro' }, ...p.sections];
   useEffect(() => {
     const on = () => {
       const h = document.documentElement;
@@ -380,55 +451,40 @@ function CaseBar({ p, active }) {
     };
     on();
     window.addEventListener('scroll', on, { passive: true });
-    const close = (e) => { if (!e.target.closest('.cbar')) setMenu(null); };
+    const close = (e) => { if (!e.target.closest('.cbar-more')) setMenu(false); };
     document.addEventListener('click', close);
     return () => { window.removeEventListener('scroll', on); document.removeEventListener('click', close); };
   }, []);
-  const jump = (id) => {
-    setMenu(null);
-    if (id === 'top') return window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  useEffect(() => {
+    const place = () => {
+      const el = strip.current?.querySelector(`[data-id="${active}"]`);
+      if (!el) return;
+      setInd({ x: el.offsetLeft, w: el.offsetWidth });
+      const n = strip.current;
+      if (n.scrollWidth > n.clientWidth) n.scrollTo({ left: el.offsetLeft - n.clientWidth / 2 + el.offsetWidth / 2, behavior: 'smooth' });
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [active]);
+  const ai = items.findIndex((x) => x.id === active);
   return (
     <header className="cbar">
-      <div className="cbar-in">
+      <div className="cbar-top">
         <Link to="/#work" className="cbar-brand" aria-label="Back to all work">
           <span className="cbar-back" aria-hidden="true"><Arrow dir="left" size={15} /></span>
-          <Logo size={34} />
+          <Logo size={30} />
+          <span className="cbar-name">{p.title}</span>
         </Link>
-        <div className="cbar-mid">
-          <button className="cbar-now" onClick={() => setMenu(menu === 'chapters' ? null : 'chapters')} aria-expanded={menu === 'chapters'}>
-            <span className="cbar-count">{atTop ? 'Intro' : `${String(idx + 1).padStart(2, '0')} / ${String(ids.length).padStart(2, '0')}`}</span>
-            <span className="cbar-title" key={active}>{atTop ? p.caseTitle || p.title : cur.title}</span>
-            <span className="cbar-caret" aria-hidden="true">▾</span>
-          </button>
-          <ol className="cbar-segs" aria-label="Chapters">
-            {p.sections.map((s, k) => (
-              <li key={s.id}>
-                <button className={`${k < idx || (!atTop && k === idx) ? 'past' : ''} ${!atTop && k === idx ? 'on' : ''}`} onClick={() => jump(s.id)} aria-label={s.title}>
-                  <span className="seg-tip">{String(k + 1).padStart(2, '0')} · {s.title}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-          {menu === 'chapters' && (
-            <ol className="cbar-menu chapters">
-              <li><button className={atTop ? 'on' : ''} onClick={() => jump('top')}><i>00</i>Introduction</button></li>
-              {p.sections.map((s, k) => (
-                <li key={s.id}><button className={!atTop && k === idx ? 'on' : ''} onClick={() => jump(s.id)}><i>{String(k + 1).padStart(2, '0')}</i>{s.title}</button></li>
-              ))}
-            </ol>
-          )}
-        </div>
         <div className="cbar-more">
-          <button className="cbar-cta" onClick={() => setMenu(menu === 'work' ? null : 'work')} aria-expanded={menu === 'work'}>
-            <span className="hide-sm">More </span>work <span aria-hidden="true">▾</span>
+          <button className="cbar-cta" onClick={() => setMenu((m) => !m)} aria-expanded={menu}>
+            More work <span aria-hidden="true">▾</span>
           </button>
-          {menu === 'work' && (
+          {menu && (
             <ul className="cbar-menu work">
               {projects.filter((x) => x.id !== p.id).map((x) => (
                 <li key={x.id}>
-                  <ProjectLink p={x} onClick={() => setMenu(null)}>
+                  <ProjectLink p={x} onClick={() => setMenu(false)}>
                     {x.thumb ? <img src={asset(x.thumb)} alt="" /> : <span className="cbar-menu-ph" />}
                     <span><b>{x.title}</b><i>{x.type}</i></span>
                   </ProjectLink>
@@ -437,8 +493,17 @@ function CaseBar({ p, active }) {
             </ul>
           )}
         </div>
-        <div className="cbar-prog" style={{ transform: `scaleX(${prog})` }} />
       </div>
+      <nav className="cbar-strip" ref={strip} aria-label="Chapters">
+        <span className="strip-ind" style={{ transform: `translateX(${ind.x}px)`, width: ind.w }} aria-hidden="true" />
+        {items.map((s, k) => (
+          <a key={s.id} href={`#${s.id}`} data-id={s.id} className={`${s.id === active ? 'on' : ''} ${k < ai ? 'past' : ''}`}
+            onClick={(e) => { e.preventDefault(); jump(s.id); }} title={s.title || 'Introduction'}>
+            {s.nav}
+          </a>
+        ))}
+      </nav>
+      <div className="cbar-prog" style={{ transform: `scaleX(${prog})` }} />
     </header>
   );
 }
@@ -461,11 +526,51 @@ function Next({ current }) {
   );
 }
 
+const WIDE = new Set(['img', 'video', 'gallery', 'carousel', 'features', 'method', 'findingsviz', 'themes', 'embed', 'subprojects', 'table', 'priority', 'persona', 'goals', 'flow', 'credit']);
+const isWide = (b) => WIDE.has(b.t) || (b.t === 'cards' && b.items.some((c) => c.kicker));
+
+/* A chapter: the heading sits beside the writing; pictures and interactive pieces get the full width. */
+function Chapter({ s, i, p }) {
+  const groups = [];
+  s.blocks.forEach((b) => {
+    const wide = isWide(b);
+    const last = groups[groups.length - 1];
+    if (!wide && last && !last.wide) last.blocks.push(b);
+    else groups.push({ wide, blocks: [b] });
+  });
+  const head = (
+    <Reveal className="cs-sec-head">
+      <span className="cs-sec-n">{String(i + 1).padStart(2, '0')} · {s.nav}</span>
+      <h2>{s.title}</h2>
+    </Reveal>
+  );
+  const firstNarrow = groups.length && !groups[0].wide;
+  return (
+    <section id={s.id} className="cs-sec">
+      {!firstNarrow && <div className="cs-row solo">{head}</div>}
+      {groups.map((g, gi) =>
+        g.wide ? (
+          <div key={gi} className="cs-wide">
+            {g.blocks.map((b, bi) => <Reveal key={bi} className={`cs-block b-${b.t}`}><Block b={{ ...b, project: p }} /></Reveal>)}
+          </div>
+        ) : (
+          <div key={gi} className="cs-row">
+            <div className="cs-row-l">{gi === 0 && head}</div>
+            <div className="cs-row-r">
+              {g.blocks.map((b, bi) => <Reveal key={bi} className={`cs-block b-${b.t}`}><Block b={{ ...b, project: p }} /></Reveal>)}
+            </div>
+          </div>
+        )
+      )}
+    </section>
+  );
+}
+
 export default function CaseStudy() {
   const { id } = useParams();
   const project = getProject(id);
   const ids = project?.sections ? ['top', ...project.sections.map((sec) => sec.id)] : [];
-  const active = useScrollSpy(ids);
+  const [active, jump] = useScrollSpy(ids);
 
   useEffect(() => {
     if (project?.external) window.location.replace(asset(project.external));
@@ -480,37 +585,29 @@ export default function CaseStudy() {
 
   return (
     <article className={`cs tone-${p.color}`}>
-      <CaseBar p={p} active={active} />
-      <header className="wrap cs-head" id="top">
-        <Reveal className="cs-tags">
-          {(p.tags || [p.type]).map((t, k) => <span key={t} className={`pill ${k === 0 ? 'tone' : 'ghost'}`}>{t}</span>)}
-          {p.comingSoon && <span className="pill ghost">Write-up in progress</span>}
-        </Reveal>
-        <Reveal as="h1" className="cs-title" delay={60}>{p.caseTitle || p.title}</Reveal>
-        <Reveal as="p" className="cs-hook" delay={120}>{p.subtitle || p.hook}</Reveal>
-        {!p.subtitle && <Reveal as="p" className="cs-sum" delay={170}>{p.summary}</Reveal>}
-      </header>
-
-      <Reveal className="wrap cs-cover" delay={120}>
-        <div className="cover-frame">
-          {p.cover ? <Img src={p.cover} caption={p.title} /> : <AccessCover />}
-        </div>
-      </Reveal>
-
-      <section className="wrap">
-        <Reveal className="cs-meta">
-          {Object.entries(p.meta).map(([k, v]) => (
-            <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-          ))}
-        </Reveal>
-        {p.glance && <Reveal className="glance">
-          <span className="eyebrow light">At a glance</span>
-          <div className="glance-grid">
-            {Object.entries(p.glance).map(([k, v]) => (
-              <div key={k}><h3>{k}</h3><p>{v}</p></div>
-            ))}
+      <CaseBar p={p} active={active} jump={jump} />
+      <header className="wrap cs-hero" id="top">
+        <Reveal className="cs-hero-card">
+          <div className="cs-hero-text">
+            <h1 className="cs-title">{p.caseTitle || p.title}</h1>
+            <p className="cs-hook">{p.subtitle || p.hook}</p>
+            <div className="cs-tags">
+              {(p.tags || [p.type]).map((t) => <span key={t} className="pill">{t}</span>)}
+              {p.comingSoon && <span className="pill">Write-up in progress</span>}
+            </div>
           </div>
-        </Reveal>}
+          <div className="cs-hero-shot">
+            {p.cover ? <Img src={p.cover} caption={p.title} /> : <AccessCover />}
+          </div>
+        </Reveal>
+        <div className="cs-intro">
+          <Reveal as="p" className="cs-sum">{p.summary}</Reveal>
+          <Reveal as="dl" className="cs-meta">
+            {Object.entries(p.meta).map(([k, v]) => (
+              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </Reveal>
+        </div>
         {feature && (
           <Reveal>
             <a className="cs-featured" href={feature.href} target="_blank" rel="noreferrer">
@@ -521,20 +618,10 @@ export default function CaseStudy() {
             </a>
           </Reveal>
         )}
-      </section>
+      </header>
 
       <div className="wrap cs-body">
-        {p.sections.map((s, i) => (
-          <section key={s.id} id={s.id} className="cs-sec">
-            <Reveal className="cs-sec-head">
-              <span className="cs-sec-n">{String(i + 1).padStart(2, '0')}</span>
-              <h2>{s.title}</h2>
-            </Reveal>
-            {s.blocks.map((b, bi) => (
-              <Reveal key={bi} className={`cs-block b-${b.t}`}><Block b={{ ...b, project: p }} /></Reveal>
-            ))}
-          </section>
-        ))}
+        {p.sections.map((s, i) => <Chapter key={s.id} s={s} i={i} p={p} />)}
       </div>
 
       <Next current={p} />

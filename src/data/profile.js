@@ -16,6 +16,18 @@ export const profile = {
   ],
 };
 
+// Where she has worked and studied, shown on the home page. To use an official logo, put the file
+// in public/logos/ with the name below; until then a small symbol in the brand colour is shown.
+export const places = [
+  { label: 'Previously engineering at', items: [{ name: 'Tech Mahindra', note: 'Associate Software Engineer', icon: 'code', color: '#c8102e', logo: 'logos/tech-mahindra.svg' }] },
+  { label: 'Currently designing at', items: [{ name: 'NC State University', note: 'Master of Graphic & Experience Design', icon: 'cap', color: '#cc0000', logo: 'logos/nc-state.svg' }] },
+  { label: 'Designed with', items: [
+    { name: 'LAS', note: 'Laboratory for Analytic Sciences', icon: 'nodes', color: '#24406b', logo: 'logos/las.svg' },
+    { name: 'Museum of Life and Science', note: 'Durham', icon: 'butterfly', color: '#3d7a5a', logo: 'logos/museum.svg' },
+    { name: 'NC State Design Library', note: 'NCSU Libraries', icon: 'book', color: '#8a4b2a', logo: 'logos/ncsu-libraries.svg' },
+  ] },
+];
+
 // The badge recruiters can "grab" from the top bar.
 export const badge = {
   pitch: 'A product designer who used to be a software engineer. I research how people really work, then design AI and enterprise tools they can understand and trust.',

@@ -4,7 +4,7 @@ import Home from './pages/Home';
 import CaseStudy from './pages/CaseStudy';
 import About from './pages/About';
 import { Nav, Footer } from './components/Layout';
-import { LightboxProvider } from './components/ui';
+import { LightboxProvider, Sparkles } from './components/ui';
 
 // Old URLs (/project/...) keep working after the redesign.
 const legacy = { merlin: 'merlin', 'butterfly-project': 'silent-wings', 'library-project': 'design-library' };
@@ -48,6 +48,7 @@ export default function App() {
     <BrowserRouter>
       <LightboxProvider>
         <ScrollManager />
+        <Sparkles />
         <a href="#work" className="skip">Skip to work</a>
         <Nav />
         <Page />

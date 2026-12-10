@@ -26,6 +26,7 @@ export const projects = [
     type: 'AI · Enterprise UX',
     year: '2026',
     color: 'rose',
+    cardTags: ['AI', 'Enterprise UX', 'with LAS'],
     meta: {
       Role: 'UX Research • UX Design • UI Design',
       Team: '3 Designers',
@@ -36,7 +37,7 @@ export const projects = [
     },
     sections: [
       {
-        id: 'overview', title: 'Overview',
+        id: 'overview', title: 'Overview', nav: 'Overview',
         blocks: [
           { t: 'p', text: 'Intelligence analysts work in environments where every reporting decision has operational consequences. A single report may need to be rewritten multiple times for different audiences, each with its own security clearance, mission requirements, and level of technical detail. This process, known as tiered reporting, requires analysts to preserve analytical intent while ensuring that sensitive information is appropriately sanitized before dissemination.' },
           { t: 'p', text: 'Our studio partnered with the Laboratory for Analytic Sciences (LAS) to explore how AI could support this highly collaborative workflow without replacing human judgement.' },
@@ -44,7 +45,7 @@ export const projects = [
         ],
       },
       {
-        id: 'challenge', title: 'The Challenge',
+        id: 'challenge', title: 'The Challenge', nav: 'Challenge',
         blocks: [
           { t: 'quote', label: 'Research question', text: 'How might the design of an interface automate the tiered reporting process, so that reporters might more efficiently and knowledgeably team with AI to sanitize and deliver sensitive information across appropriate tiers?' },
           { t: 'h3', text: 'Problem Space' },
@@ -52,13 +53,13 @@ export const projects = [
         ],
       },
       {
-        id: 'persona', title: 'User Persona',
+        id: 'persona', title: 'User Persona', nav: 'Persona',
         blocks: [
           { t: 'persona', name: 'Meet Aisha – Senior Report Releaser', text: 'Drawing on eight years of intelligence experience including three as a releaser, Aisha makes final determinations on report dissemination, ensuring proper classification and setting appropriate distribution channels. She excels under pressure while balancing security concerns against customer information needs.' },
         ],
       },
       {
-        id: 'interviews', title: 'Interview Insights',
+        id: 'interviews', title: 'Interview Insights', nav: 'Interviews',
         blocks: [
           { t: 'p', text: 'We conducted an interview with the reporter analysts, with three goals:' },
           { t: 'goals', items: [
@@ -77,7 +78,7 @@ export const projects = [
         ],
       },
       {
-        id: 'mapping', title: 'Mapping Aisha’s Workflow',
+        id: 'mapping', title: 'Mapping Aisha’s Workflow', nav: 'Journey',
         blocks: [
           { t: 'p', text: 'Before designing any interface concepts, we mapped her responsibilities throughout the reporting lifecycle to understand where she gathered information, where decisions were made, and where uncertainty entered the process.' },
           { t: 'p', text: 'The journey map helped us identify recurring pain points, emotional highs and lows, coordination challenges, and opportunities for AI-assisted support throughout Aisha’s workflow.' },
@@ -91,7 +92,7 @@ export const projects = [
         ],
       },
       {
-        id: 'exploring', title: 'Exploring Ideas',
+        id: 'exploring', title: 'Exploring Ideas', nav: 'Ideas',
         blocks: [
           { t: 'p', text: 'Here, we began exploring multiple interface concepts through rapid sketching. Rather than committing to a single solution, each team member independently generated concepts.' },
           { t: 'h3', text: 'Designing Through Critique' },
@@ -104,7 +105,7 @@ export const projects = [
         ],
       },
       {
-        id: 'refining', title: 'Refining the Workflow',
+        id: 'refining', title: 'Refining the Workflow', nav: 'Workflow',
         blocks: [
           { t: 'p', text: 'As our understanding of Aisha’s responsibilities evolved, we realized that her work extended across three distinct but interconnected activities. Rather than designing one large interface, we reorganized the workflow into focused segments that reflected how she actually approached report dissemination.' },
           { t: 'flow', items: ['Customer Management', 'Aisha’s understanding of the Report', 'Team’s understanding of Aisha’s Feedback'] },
@@ -112,7 +113,7 @@ export const projects = [
         ],
       },
       {
-        id: 'experts', title: 'Bringing Ideas Back to the Experts',
+        id: 'experts', title: 'Bringing Ideas Back to the Experts', nav: 'Experts',
         blocks: [
           { t: 'p', text: 'Rather than treating our first prototypes as finished solutions, we presented them to intelligence analysts for another round of evaluation. This session allowed us to validate whether our concepts aligned with real reporting practices and identify areas that required further refinement.' },
           { t: 'p', text: 'One of the strongest themes from this feedback was the importance of reducing visual complexity. Analysts explained that their work already involved extensive reading and careful attention to detail, so any interface that introduced unnecessary visual noise would increase rather than reduce cognitive effort.' },
@@ -120,21 +121,21 @@ export const projects = [
         ],
       },
       {
-        id: 'introducing', title: 'Introducing Merlin',
+        id: 'introducing', title: 'Introducing Merlin', nav: 'Merlin',
         blocks: [
           { t: 'lead', text: 'Aligned Intelligence, Trusted Dissemination.' },
           { t: 'p', text: 'Merlin is a digital platform that helps intelligence reporters manage the controlled review and dissemination of tiered reports. It surfaces analytical drift, contextual insights, and customer impact across multiple tiers. It supports streamlined tier comparison through a highlighting and querying interaction, alongside full report dependency mapping and AI task suggestions.' },
         ],
       },
       {
-        id: 'design-system', title: 'Design System',
+        id: 'design-system', title: 'Design System', nav: 'System',
         blocks: [
           { t: 'p', text: 'Since analysts spend long periods reading, reviewing, and comparing intelligence reports, the interface needed to remain visually calm while supporting large amounts of complex information.' },
           { t: 'p', text: 'We developed a lightweight design system that emphasized readability, hierarchy, consistency, and accessibility. Every component—from typography and spacing to status indicators and color usage—was intentionally designed to reduce cognitive effort and help analysts focus on decision-making rather than interface navigation.' },
         ],
       },
       {
-        id: 'final-workflow', title: 'Designing the Final Workflow',
+        id: 'final-workflow', title: 'Designing the Final Workflow', nav: 'Final flow',
         blocks: [
           { t: 'p', text: 'Throughout the design process, two interaction models consistently emerged during concept exploration. One emphasized a familiar document-based reporting workspace, while the other introduced a node-based visualization that exposed relationships between reports, decisions, and workflow dependencies.' },
           { t: 'p', text: 'Rather than choosing one over the other, we combined the strengths of both approaches.' },
@@ -142,14 +143,14 @@ export const projects = [
         ],
       },
       {
-        id: 'scenario', title: 'Final Scenario Video',
+        id: 'scenario', title: 'Final Scenario Video', nav: 'Video',
         blocks: [
           { t: 'p', text: 'In this scenario, Aisha, a senior report releaser, uses an AI-augmented workspace to manage and disseminate intelligence ahead of the peace talks between Behrainabad and Zendia. The system surfaces relevant reports, flags policy and alignment issues, and supports her in comparing tiered narratives. With AI assistance, she resolves framing conflicts and ensures intelligence is accurate, compliant, and delivered to the right customers.' },
           { t: 'embed', src: 'https://drive.google.com/file/d/1yyUjp0x5rsI3npByHh5uFrBGNIkM1Qhg/preview', href: 'https://drive.google.com/file/d/1yyUjp0x5rsI3npByHh5uFrBGNIkM1Qhg/view', poster: m('cover.webp'), title: 'Final Scenario Video' },
         ],
       },
       {
-        id: 'features', title: 'Features',
+        id: 'features', title: 'Features', nav: 'Features',
         blocks: [
           { t: 'features', items: [
             { title: 'Node-Based Traceability', video: m('node.mp4'), text: 'Aisha can view a full node map of each report, showing its history of revisions and external decisions across tiers. The nodes also connect related reports and preserve AI-human interactions, giving Aisha full transparency into how decisions and edits were made.' },
@@ -161,7 +162,7 @@ export const projects = [
         ],
       },
       {
-        id: 'impact', title: 'Impact',
+        id: 'impact', title: 'Impact', nav: 'Impact',
         blocks: [
           { t: 'cards', items: [
             { title: 'Improved Transparency', text: 'Visualizes report evolution, AI recommendations, and workflow dependencies.' },
@@ -185,7 +186,8 @@ export const projects = [
     cover: s('shot-intro.webp'),
     type: 'AI · Developer tools',
     year: '2026',
-    color: 'apricot',
+    color: 'plum',
+    cardTags: ['AI', 'Developer tools', 'Solo project'],
     // The full interactive SpecSight case study lives at /specsight/ (public/specsight), themed to match.
     external: 'specsight/',
     links: [
@@ -206,14 +208,14 @@ export const projects = [
     },
     sections: [
       {
-        id: 'problem', title: 'The code looks right. Is it right?',
+        id: 'problem', title: 'The code looks right. Is it right?', nav: 'Problem',
         blocks: [
           { t: 'p', text: 'AI agents write a lot of code now, and developers are expected to check it before anyone else sees it. They do, carefully. But how confident they feel depends on things they don’t control: how clearly the story was written, how much context the AI had, and how much of their testing they can actually show afterwards.' },
           { t: 'quote', label: 'How might we', text: 'How might we help developers confidently verify that AI-generated code meets the acceptance criteria of their task before sending it for peer review?' },
         ],
       },
       {
-        id: 'listen', title: 'Listen, then find the patterns',
+        id: 'listen', title: 'Listen, then find the patterns', nav: 'Research',
         blocks: [
           { t: 'stats', items: [['7', 'interviews'], ['3', 'roles'], ['8', 'themes'], ['5', 'maps']] },
           { t: 'p', text: 'I talked to the people who write, review and plan AI-assisted code: four engineers, a QA tester and product owners. I coded every interview, clustered the codes into eight themes, and mapped who and what surrounds the developer.' },
@@ -224,14 +226,14 @@ export const projects = [
         ],
       },
       {
-        id: 'narrow', title: 'Narrowing it to one moment',
+        id: 'narrow', title: 'Narrowing it to one moment', nav: 'Focus',
         blocks: [
           { t: 'p', text: 'The journey map showed where things break: the minute the agent says “done” and the developer has to decide whether to trust it. That became the one moment SpecSight would own.' },
           { t: 'img', src: s('journey.webp'), caption: 'The verify-before-review developer’s journey, with the moment SpecSight steps in.' },
         ],
       },
       {
-        id: 'iterate', title: 'From sketch to screen, twice',
+        id: 'iterate', title: 'From sketch to screen, twice', nav: 'Iterate',
         blocks: [
           { t: 'p', text: 'Three participants worked through the first prototype, and my instructor reviewed it. Their notes added up to 34 problems, most of them about the flow as a whole. People got lost in the steps.' },
           { t: 'stats', items: [['34', 'problems noted'], ['28 → 17', 'screens'], ['1', 'click to verify']] },
@@ -244,7 +246,7 @@ export const projects = [
         ],
       },
       {
-        id: 'eye', title: 'Why an eye?',
+        id: 'eye', title: 'Why an eye?', nav: 'The eye',
         blocks: [
           { t: 'p', text: 'Developers told me they want the AI to show its evidence before they approve anything. So SpecSight’s mark is an eye that looks at each spec, tests it, and reports what it sees. Each spec owns a slice of the iris, so you can read progress without reading a word.' },
           { t: 'gallery', cols: 3, items: [
@@ -256,7 +258,7 @@ export const projects = [
         ],
       },
       {
-        id: 'features', title: 'What SpecSight does',
+        id: 'features', title: 'What SpecSight does', nav: 'Features',
         blocks: [
           { t: 'features', items: [
             { title: 'Verify in one click', video: s('verify.mp4'), text: 'When the agent says it’s done, SpecSight offers to check its work against the task’s specs. One click reads them, opens the lens and starts testing.' },
@@ -270,7 +272,7 @@ export const projects = [
         ],
       },
       {
-        id: 'next', title: 'What comes next',
+        id: 'next', title: 'What comes next', nav: 'Next',
         blocks: [
           { t: 'cards', items: [
             { title: 'Test with working engineers', text: 'On their own sprint tickets, with their own agents and codebases.' },
@@ -295,7 +297,8 @@ export const projects = [
     cover: b('cover.webp'),
     type: 'Immersive · Spatial',
     year: '2025',
-    color: 'butter',
+    color: 'sage',
+    cardTags: ['Immersive', 'Spatial', 'Museum'],
     meta: {
       Role: 'Research • UI Design • 3D Design',
       Team: '2 Designers',
@@ -306,34 +309,34 @@ export const projects = [
     },
     sections: [
       {
-        id: 'overview', title: 'Overview',
+        id: 'overview', title: 'Overview', nav: 'Overview',
         blocks: [
           { t: 'p', text: 'Museums are filled with remarkable stories, yet many exhibits still rely on static displays and information panels that visitors often glance at for only a few moments. During a visit to the Durham Museum of Life & Science Butterfly Conservatory, we observed visitors pausing briefly at preserved butterfly specimens before continuing toward the conservatory itself. Although children frequently pointed at the butterflies and asked questions, the interaction rarely extended beyond reading a small information label. This observation inspired us to rethink the transition space leading into the conservatory.' },
           { t: 'p', text: 'The final idea is an immersive spatial experience that combines projection mapping, gesture interaction, motion tracking, and interactive digital interfaces to transform passive observation into active exploration.' },
         ],
       },
       {
-        id: 'challenge', title: 'The Challenge',
+        id: 'challenge', title: 'The Challenge', nav: 'Challenge',
         blocks: [
           { t: 'p', text: 'Our challenge was not to redesign the conservatory itself, but to transform this overlooked transition space into an experience that would spark curiosity before visitors entered the living butterfly habitat.' },
           { t: 'carousel', items: [1, 2, 3, 4, 5, 6, 7].map((i) => ({ src: b(`space-${i}.webp`) })), caption: '“The entrance corridor contained preserved butterfly specimens displayed inside glass cases with static information labels.”' },
         ],
       },
       {
-        id: 'question', title: 'Question Pondered!',
+        id: 'question', title: 'Question Pondered!', nav: 'Question',
         blocks: [
           { t: 'quote', label: 'How might we', text: 'How might we transform preserved butterfly specimens into an interactive experience that inspires curiosity while encouraging visitors to understand the importance of butterfly conservation?' },
         ],
       },
       {
-        id: 'research', title: 'Research & Inspiration',
+        id: 'research', title: 'Research & Inspiration', nav: 'Inspiration',
         blocks: [
           { t: 'p', text: 'We independently collected references before combining our ideas into a shared design direction.' },
           { t: 'carousel', wide: true, items: [1, 2, 3, 4].map((i) => ({ src: b(`mood-${i}.webp`), caption: `Moodboard ${i}` })) },
         ],
       },
       {
-        id: 'space', title: 'Understanding the Space',
+        id: 'space', title: 'Understanding the Space', nav: 'Space',
         blocks: [
           { t: 'h3', text: 'Why this space?' },
           { t: 'p', text: 'We focused on the entrance corridor because it naturally functions as a transition between the outside world and the living habitat.' },
@@ -347,14 +350,14 @@ export const projects = [
         ],
       },
       {
-        id: 'vision', title: 'Design Vision',
+        id: 'vision', title: 'Design Vision', nav: 'Storyboard',
         blocks: [
           { t: 'p', text: 'Here is a storyboard of sketches showing how our interactive concept will unfold and look in practice:' },
           { t: 'gallery', cols: 3, items: [1, 2, 3, 4, 5, 6].map((i) => ({ src: b(`story-${i}.webp`), caption: `Scene 0${i}` })) },
         ],
       },
       {
-        id: 'interface', title: 'Designing the Interface',
+        id: 'interface', title: 'Designing the Interface', nav: 'Interface',
         blocks: [
           { t: 'p', text: 'I led the design of the interactive interface that accompanies each preserved butterfly specimen. My goal was to create an interface that felt immersive and futuristic without distracting from the specimen itself.' },
           { t: 'p', text: 'After exploring visual references from museums, science exhibits, and futuristic interfaces, I developed a visual language that balanced scientific information with engaging interactions. The interface uses subtle motion, layered information, and clear navigation to encourage exploration while maintaining focus on the butterfly.' },
@@ -367,7 +370,7 @@ export const projects = [
         ],
       },
       {
-        id: 'beyond', title: 'Beyond the Screen',
+        id: 'beyond', title: 'Beyond the Screen', nav: 'Beyond',
         blocks: [
           { t: 'h3', text: 'Projection Mapping' },
           { t: 'p', text: 'Projection mapping transforms the walls into an ambient visual landscape, extending the experience beyond the digital interface and surrounding visitors with subtle butterfly movement and atmospheric visuals.' },
@@ -384,21 +387,21 @@ export const projects = [
         ],
       },
       {
-        id: 'model', title: 'Bringing the Space to Life',
+        id: 'model', title: 'Bringing the Space to Life', nav: '3D model',
         blocks: [
           { t: 'video', src: b('model-walkthrough.mp4') },
           { t: 'gallery', cols: 3, items: [1, 2, 3, 4, 5].map((i) => ({ src: b(`model-${i}.webp`) })), caption: 'Corridor 3D Model' },
         ],
       },
       {
-        id: 'prototype', title: 'Prototype of Screens',
+        id: 'prototype', title: 'Prototype of Screens', nav: 'Prototype',
         blocks: [
           { t: 'video', src: b('prototype-screens.mp4') },
           { t: 'p', text: 'As the butterfly responds to the visitor’s pointing gesture, the adjacent interactive display activates, presenting species-specific information and conservation stories through an immersive digital interface.' },
         ],
       },
       {
-        id: 'alternative', title: 'Exploring an Alternative Narrative Experience',
+        id: 'alternative', title: 'Exploring an Alternative Narrative Experience', nav: 'Alternative',
         blocks: [
           { t: 'p', text: 'Before arriving at the final ambient projection, I explored a more narrative-driven concept for the corridor. Rather than using the opposite wall as a decorative projection surface, I envisioned it as an evolving ecosystem that slowly awakened as visitors walked through the space.' },
           { t: 'p', text: 'The animation would begin with subtle glowing trails weaving through the corridor before gradually revealing butterflies, illuminated flowers, and vibrant foliage. As the experience unfolded, visitors would witness symbolic moments in the butterfly’s lifecycle—from a glowing chrysalis emerging among the branches to butterflies taking flight and filling the surrounding environment.' },
@@ -427,7 +430,8 @@ export const projects = [
     cover: l('cover.webp'),
     type: 'UX research',
     year: '2025',
-    color: 'nude',
+    color: 'ochre',
+    cardTags: ['UX research', '10 methods'],
     meta: {
       Role: 'UX Research',
       Team: '4 Designers',
@@ -438,7 +442,7 @@ export const projects = [
     },
     sections: [
       {
-        id: 'summary', title: 'Executive Summary',
+        id: 'summary', title: 'Executive Summary', nav: 'Summary',
         blocks: [
           { t: 'h3', text: 'Research Purpose' },
           { t: 'p', text: 'To investigate how the study lounge in the NC State Design Library can support students who need flexible, comfortable and collaborative seating options for group work.' },
@@ -461,7 +465,7 @@ export const projects = [
         ],
       },
       {
-        id: 'introduction', title: 'Introduction',
+        id: 'introduction', title: 'Introduction', nav: 'Context',
         blocks: [
           { t: 'h3', text: 'Project Context' },
           { t: 'p', text: 'This project was conducted in collaboration with the NC State Design Library. The library is a central study space for design students but currently experiences uneven crowd flow and low engagement. The library committee collected student responses through online surveys and pop-up interviews to seek insights into what changes can be made in the space. The project focuses on analyzing the student feedback in detail and identifying opportunities to enhance the Design Library experience for students.' },
@@ -480,7 +484,7 @@ export const projects = [
         ],
       },
       {
-        id: 'discovery', title: 'Phase 01: Discovery',
+        id: 'discovery', title: 'Phase 01: Discovery', nav: 'Discovery',
         blocks: [
           { t: 'lead', text: 'Research foundation and early findings: how we analyzed the survey responses and derived themes and user behavior.' },
           { t: 'method', n: 1, title: 'Open Coding & Affinity Clustering',
@@ -547,7 +551,7 @@ export const projects = [
         ],
       },
       {
-        id: 'definition', title: 'Phase 02: Definition',
+        id: 'definition', title: 'Phase 02: Definition', nav: 'Definition',
         blocks: [
           { t: 'lead', text: 'User modeling methods: analyzing user behavior and core problems through structured modeling methods.' },
           { t: 'method', n: 1, title: 'Poke Mapping',
@@ -601,11 +605,11 @@ export const projects = [
         ],
       },
       {
-        id: 'timeframe', title: 'Research Timeframe',
+        id: 'timeframe', title: 'Research Timeframe', nav: 'Timeline',
         blocks: [{ t: 'img', src: l('timeline.webp'), caption: 'Research timeframe' }],
       },
       {
-        id: 'limitations', title: 'Overall Research Limitations',
+        id: 'limitations', title: 'Overall Research Limitations', nav: 'Limits',
         blocks: [
           { t: 'cards', items: [
             { kicker: 'Short Timeline', title: 'Research Time Constraints', text: 'Different research methods had to be interpreted and completed quickly due to academic semester constraints, limiting deeper iterative analysis.' },
@@ -615,11 +619,11 @@ export const projects = [
         ],
       },
       {
-        id: 'findings', title: 'Findings & Insights',
+        id: 'findings', title: 'Findings & Insights', nav: 'Findings',
         blocks: [{ t: 'findingsviz', src: l('findings.webp') }],
       },
       {
-        id: 'recommendations', title: 'Design Recommendations',
+        id: 'recommendations', title: 'Design Recommendations', nav: 'Recommend',
         blocks: [
           { t: 'priority', items: [
             { level: 'High', items: ['Designation of specific areas for collaborative work with multi-sized table setups.', 'Provide diverse seating types (Ergonomic Chairs, Soft seating, etc.) to encourage students to stay longer.'] },
@@ -641,6 +645,7 @@ export const projects = [
     type: 'Accessibility · Inclusive design',
     year: '2025 – 26',
     color: 'blush',
+    cardTags: ['Accessibility', 'Coming soon'],
     comingSoon: true,
     meta: {
       Role: 'Research & design',
@@ -660,11 +665,11 @@ export const projects = [
       { name: 'Project three', label: 'Coming soon', problem: 'The barrier and who it affects.', approach: 'How I researched it and what I designed.', outcome: 'What changed, and what I learned.' },
     ],
     sections: [
-      { id: 'why', title: 'Why accessibility', blocks: [
+      { id: 'why', title: 'Why accessibility', nav: 'Why', blocks: [
         { t: 'lead', text: 'Up to one in four adults in the US has a disability, according to the CDC. Designing with them in mind makes things better for everyone.' },
         { t: 'p', text: 'This page brings together three projects where accessibility was the starting point, not the last step. Each one is summarised below, with the full story to follow.' },
       ] },
-      { id: 'projects', title: 'The three projects', blocks: [{ t: 'subprojects' }] },
+      { id: 'projects', title: 'The three projects', nav: 'Projects', blocks: [{ t: 'subprojects' }] },
     ],
   },
 ];
