@@ -635,6 +635,25 @@ svg .fn.walk .shape { stroke: var(--ac); stroke-width: 10; }
 html { scroll-padding-top: 120px !important; }
 html, body { overflow-x: clip; }
 @media (max-width: 720px) { .hdr.sh .nav a { flex: none; } .sh-name { font-size: 15px; } .sh-back { display: none; } }
+
+/* next project, matching the other case studies */
+.nextp { padding: 20px 0 10px; }
+.nextp-card { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 30px; padding: clamp(24px, 3vw, 40px); border-radius: 30px; background: #1c3029; color: #f8eee8; text-decoration: none; overflow: hidden; transition: transform .5s var(--ease), box-shadow .5s var(--ease); box-shadow: 0 30px 60px -40px rgba(40,14,20,.6); }
+.nextp-card:hover { transform: translateY(-5px); box-shadow: 0 50px 80px -46px rgba(40,14,20,.75); }
+.nextp-k { display: block; font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #e9a24e; }
+.nextp-title { display: block; margin-top: 12px; font: 800 clamp(32px, 4vw, 54px)/1.02 var(--display); letter-spacing: -.035em; }
+.nextp-hook { display: block; margin-top: 10px; font: 600 clamp(17px, 1.6vw, 21px)/1.3 var(--display); color: #d9e4d6; }
+.nextp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.nextp-tags span { padding: 5px 11px; border-radius: 99px; font-size: 12.5px; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+.nextp-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; height: 48px; padding: 0 20px; border-radius: 14px; background: #f8eee8; color: #1c3029; font: 700 15px var(--sans); transition: transform .35s var(--ease); }
+.nextp-card:hover .nextp-go { transform: translateX(4px); }
+.nextp-img { border-radius: 20px; overflow: hidden; }
+.nextp-img img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .9s var(--ease); }
+.nextp-card:hover .nextp-img img { transform: scale(1.04); }
+.nextp-back { margin-top: 18px; text-align: center; }
+.nextp-back a { color: #7b2d3b; font: 600 15px var(--sans); text-decoration: none; }
+.nextp-back a:hover { text-decoration: underline; }
+@media (max-width: 800px) { .nextp-card { grid-template-columns: 1fr; } }
 </style>
 
 </head>
@@ -907,6 +926,21 @@ html, body { overflow-x: clip; }
       <article><div class="art"><svg viewBox="0 0 300 140" aria-hidden="true"><rect x="40" y="18" width="150" height="104" rx="12" fill="none" stroke="#4a4266" stroke-width="3"/><rect x="56" y="36" width="90" height="8" rx="4" fill="#c4b5fd"/><rect x="56" y="54" width="118" height="6" rx="3" fill="#4a4266"/><rect x="56" y="68" width="100" height="6" rx="3" fill="#4a4266"/><rect x="56" y="88" width="64" height="18" rx="9" fill="#86d4c2"/><path d="M196 70 h26" stroke="#c4b5fd" stroke-width="3" stroke-dasharray="6 5"/><circle cx="248" cy="70" r="24" fill="none" stroke="#c4b5fd" stroke-width="3"/><circle cx="248" cy="63" r="8" fill="#c4b5fd"/><path d="M234 86 q14 -14 28 0" fill="#c4b5fd"/></svg></div><div class="tx"><i>02</i><h3>Design the reviewer’s side</h3><p>Reviewers and QA asked how the code was tested. A reviewer view of the Proof Capsule would answer that inside the pull request, spec by spec.</p></div></article>
       <article><div class="art"><svg viewBox="0 0 300 140" aria-hidden="true"><path d="M30 70 C 55 40 105 40 130 70 C 105 100 55 100 30 70 Z" fill="#0d0b14" stroke="#c4b5fd" stroke-width="3"/><circle cx="80" cy="70" r="16" fill="#8b5cf6"/><circle cx="80" cy="70" r="7" fill="#050507"/><path d="M170 70 C 195 40 245 40 270 70 C 245 100 195 100 170 70 Z" fill="#0d0b14" stroke="#c4b5fd" stroke-width="3"/><circle cx="220" cy="70" r="16" fill="#8b5cf6"/><circle cx="220" cy="70" r="7" fill="#050507"/><path d="M132 70 H168" stroke="#86d4c2" stroke-width="3" stroke-dasharray="6 5"/><rect x="128" y="104" width="44" height="16" rx="8" fill="#f6c177"/></svg></div><div class="tx"><i>03</i><h3>Two related tasks at once</h3><p>Developers often carry two tickets that touch the same code. SpecSight could check both tasks’ specs in one run, flag when a fix for one breaks a spec of the other, and send one Proof Capsule for both to review.</p></div></article>
     </div>
+  </div>
+</section>
+<section class="nextp" aria-label="Next project">
+  <div class="wrap">
+    <a class="nextp-card" href="../work/silent-wings">
+      <div class="nextp-text">
+        <span class="nextp-k">Next project</span>
+        <span class="nextp-title">Reviving the Silent Wings</span>
+        <span class="nextp-hook">A museum corridor worth slowing down for.</span>
+        <span class="nextp-tags"><span>Immersive</span><span>Spatial</span><span>Museum</span></span>
+        <span class="nextp-go">Open project <span aria-hidden="true">→</span></span>
+      </div>
+      <div class="nextp-img"><img src="../work/silent-wings/thumb.webp" alt="" loading="lazy"></div>
+    </a>
+    <p class="nextp-back"><a href="../#work">← Back to all work</a></p>
   </div>
 </section>
 <div class="endpad"></div>

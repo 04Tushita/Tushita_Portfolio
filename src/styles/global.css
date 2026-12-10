@@ -1156,3 +1156,18 @@ a:hover .tk-spark { transform: rotate(90deg) scale(1.3); }
 @media (max-width: 1000px) {
   .hero .hero-design { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* next project card: same dark card on every case study, SpecSight included */
+.next-card { background: var(--tone-dark); color: var(--ntx); box-shadow: 0 30px 60px -40px rgba(40, 14, 20, 0.6); }
+.next-card .eyebrow { color: var(--tone-glow); }
+.next-card .eyebrow::before { background: var(--tone-glow); box-shadow: none; }
+.next-card .next-title { color: var(--ntx); }
+.next-card .next-hook { color: var(--ntx); opacity: 0.8; }
+.next-card .next-arrow { background: var(--ntx); color: var(--tone-dark); }
+.tone-blush.next-card { background: linear-gradient(150deg, #f6e1dd, #f0d0ca); color: var(--ink); }
+.tone-blush.next-card .next-title { color: var(--ink); }
+.tone-blush.next-card .next-hook { color: var(--maroon); }
+.tone-blush.next-card .next-arrow { background: var(--maroon); color: var(--ntx); }
+.tone-blush.next-card .eyebrow { color: var(--maroon); }
+.tone-blush.next-card .eyebrow::before { background: var(--maroon); }
+.next-card > div:first-child { padding-bottom: 72px; }
