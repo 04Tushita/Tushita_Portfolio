@@ -1393,3 +1393,16 @@ a:active .tk-body { transform: scale(0.88, 0.92) rotate(-4deg); }
 .cbar-more { z-index: 4; }
 .cbar-menu { z-index: 5; }
 .cbar-strip { z-index: 1; }
+
+/* v7c: once the page scrolls, the three nav pieces sit on one frosted-glass bar */
+.nav-row { position: relative; padding: 0; border-radius: 24px; transition: padding 0.45s var(--ease), background-color 0.45s, box-shadow 0.45s var(--ease), backdrop-filter 0.45s; }
+.nav.is-glass .nav-row {
+  padding: 6px;
+  background-color: rgba(250, 243, 236, 0.5);
+  backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 40px -24px rgba(58, 29, 35, 0.45);
+}
+.nav-id, .nav-links { transition: background-color 0.45s, box-shadow 0.45s; }
+.nav.is-glass .nav-id, .nav.is-glass .nav-links { background-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+.nav.is-glass .nav-links { background-color: rgba(253, 248, 243, 0.45); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nav.is-glass .nav-row { background-color: rgba(250, 243, 236, 0.94); } }

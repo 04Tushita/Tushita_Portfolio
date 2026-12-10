@@ -96,6 +96,7 @@ function Badge({ open, onClose }) {
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [glass, setGlass] = useState(false);
   const [prog, setProg] = useState(0);
   const [sec, setSec] = useState('');
   const [ind, setInd] = useState(null);
@@ -116,6 +117,7 @@ export function Nav() {
       const y = window.scrollY;
       const h = document.documentElement;
       last = y;
+      setGlass(y > 24);
       setProg(y / Math.max(1, h.scrollHeight - h.clientHeight));
       if (pathname === '/') {
         const mid = window.innerHeight * 0.4;
@@ -142,7 +144,7 @@ export function Nav() {
   return (
     <>
       {!onCase && (
-        <header className={`nav ${hidden && !open ? 'is-hidden' : ''}`}>
+        <header className={`nav ${hidden && !open ? 'is-hidden' : ''} ${glass ? 'is-glass' : ''}`}>
           <div className="nav-row">
             <Link to="/" className="nav-id" aria-label="Tushita Kaul, home">
               <Logo size={36} />
