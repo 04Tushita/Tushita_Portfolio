@@ -161,7 +161,7 @@ export function CountUp({ value }) {
    A nod to my love of singing. Off for touch screens and for reduced motion. */
 const NOTE_COLORS = ['#7b2d3b', '#c97b84', '#e9a57e', '#c98a2e', '#6d8f74'];
 const GLYPHS = ['♪', '♫', '♩', '♬'];
-const NOT_BACKGROUND = 'a, button, input, textarea, select, img, video, svg, canvas, figure, p, h1, h2, h3, h4, li, dt, dd, blockquote, label, .pill, .wcard, .player, .editor, .cbar, .nav-row, .note-layer, .lightbox, .foot-card, .thing, .pola, .jcard, .sides, .cs-hero-card, .zoomable, .vid, .toggle, .cs-viz, .cs-themes, .story-stage';
+const NOT_BACKGROUND = 'a, button, input, textarea, select, img, video, svg, canvas, figure, p, h1, h2, h3, h4, li, dt, dd, blockquote, label, .pill, .wcard, .player, .editor, .cbar, .nav-row, .note-layer, .lightbox, .foot-card, .footer, .thing, .pola, .jcard, .sides, .cs-hero-card, .zoomable, .vid, .toggle, .cs-viz, .cs-themes, .story-stage';
 export function Sparkles() {
   const ref = useRef(null);
   useEffect(() => {

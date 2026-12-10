@@ -1412,3 +1412,28 @@ a:active .tk-body { transform: scale(0.88, 0.92) rotate(-4deg); }
 .fc-slide.t1 { background: #f1f4ee; box-shadow: inset 0 0 0 1px #dfe6da; }
 .fc-slide.t2 { background: #fcf4e6; box-shadow: inset 0 0 0 1px #f0e2c7; }
 .fc-n { -webkit-text-stroke: 1.6px rgba(123, 45, 59, 0.5); }
+
+/* ───────── v7e: footer runs the full width of the site, not a box ───────── */
+.footer {
+  margin-top: clamp(110px, 12vw, 170px);
+  padding: 0 0 26px;
+  background: linear-gradient(120deg, #f8e0cb 0%, #f4cfb2 40%, #f2d9a0 100%);
+  border-radius: clamp(28px, 4vw, 52px) clamp(28px, 4vw, 52px) 0 0;
+  overflow: visible;
+}
+.footer::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(620px circle at 88% 0%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(520px circle at 4% 100%, rgba(201, 123, 132, 0.2), transparent 62%);
+}
+.footer .foot-card { padding: clamp(72px, 9vw, 120px) 0 0; border-radius: 0; background: none; box-shadow: none; }
+.footer .foot-card::before { content: none; }
+.footer .foot-peek { top: -60px; }
+.footer .footer-bottom {
+  margin-top: clamp(64px, 8vw, 104px);
+  padding-top: 22px;
+  border-top: 1px solid rgba(94, 31, 44, 0.16);
+  color: var(--sub);
+}
+.footer .footer-meta { color: var(--sub); }
