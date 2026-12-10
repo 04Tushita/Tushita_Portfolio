@@ -175,10 +175,10 @@ export function Footer() {
     <footer className="footer" id="contact">
       <div className="wrap">
         <div className="foot-card">
-          <span className="foot-peek foot-peek-logo" aria-hidden="true"><Logo size={84} /></span>
+          <span className="foot-peek" aria-hidden="true"><span className="fp-arch" /><span className="fp-face"><i /><i /><b /></span><span className="fp-hand" /></span>
           <Reveal className="foot-top">
             <p className="scribble light">say hi!</p>
-            <h2 className="footer-title">Have a role in mind? <span className="s">Let’s talk.</span></h2>
+            <h2 className="footer-title">Have a project or idea in mind? <span className="s">Let’s talk.</span></h2>
             <p className="footer-lede">I’m looking for my first full-time product design role. If your team builds tools for complex work, I’d love to chat.</p>
             <div className="footer-actions">
               <a href={`mailto:${profile.email}`} className="btn btn-light">Email me <Arrow /></a>

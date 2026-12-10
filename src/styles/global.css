@@ -1252,8 +1252,3 @@ a:active .tk-body { transform: scale(0.88, 0.92) rotate(-4deg); }
   .trail-what { font-size: 15.5px; }
 }
 
-/* v6b: footer peek uses the new logo instead of the smiley */
-.foot-peek.foot-peek-logo { width: 96px; height: 64px; top: -58px; overflow: hidden; }
-.foot-peek-logo .tk-logo { display: block; margin: 4px auto 0; transform: translateY(14px); transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
-.foot-card:hover .foot-peek-logo .tk-logo { transform: translateY(2px) rotate(-6deg); }
-@media (prefers-reduced-motion: reduce) { .foot-peek-logo .tk-logo { transition: none; } }
