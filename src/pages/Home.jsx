@@ -1,35 +1,38 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { profile, featured } from '../data/profile';
 import { projects } from '../data/projects';
-import { openBadge, ProjectLink } from '../components/Layout';
+import { ProjectLink } from '../components/Layout';
 import { Arrow, Reveal } from '../components/ui';
 import { asset } from '../lib/asset';
 
 /* ───────── hero: designer view / developer view ───────── */
 
 const CODE = `const tushita = {
+  name: "Tushita Kaul",
   role: "Product & UX Designer",
   before: "Software Engineer @ Tech Mahindra",
   now: "MGXD @ NC State",
-  loves: ["research", "AI that explains itself", "clean handoffs"],
-  offScreen: "singing",
+  designs: ["AI tools", "enterprise UX", "research"],
+  prototypes: ["Figma", "HTML/CSS/JS", "React"],
   status: "open to full-time roles",
-};`;
+};
+
+export default <Portfolio {...tushita} />;`;
 
 function highlight(src) {
-  return src.split(/("[^"]*"|\b(?:const)\b|\b\w+(?=:)|[{}[\],;=])/g).map((part, i) => {
+  return src.split(/("[^"]*"|\b(?:const|export|default)\b|<\/?\w+|\/>|\b\w+(?=:)|[{}[\],;=.])/g).map((part, i) => {
     if (!part) return null;
     let c = '';
     if (part.startsWith('"')) c = 'c-str';
-    else if (part === 'const') c = 'c-kw';
+    else if (/^(const|export|default)$/.test(part)) c = 'c-kw';
+    else if (part.startsWith('<') || part === '/>') c = 'c-tag';
     else if (/^\w+$/.test(part) && src.includes(part + ':')) c = 'c-key';
-    else if (/^[{}[\],;=]$/.test(part)) c = 'c-pun';
+    else if (/^[{}[\],;=.]$/.test(part)) c = 'c-pun';
     return c ? <span key={i} className={c}>{part}</span> : part;
   });
 }
 
-function TypedCode({ run }) {
+function Editor({ run, onRun }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!run) return setN(0);
@@ -39,41 +42,67 @@ function TypedCode({ run }) {
       i += 3;
       setN(Math.min(i, CODE.length));
       if (i >= CODE.length) clearInterval(id);
-    }, 16);
+    }, 14);
     return () => clearInterval(id);
   }, [run]);
+  const lines = CODE.slice(0, n).split('\n');
   return (
-    <pre className="code" aria-label="My introduction, written as code">
-      <span className="code-bar"><i /><i /><i /><b>tushita.js</b></span>
-      <code>{highlight(CODE.slice(0, n))}<span className="caret" aria-hidden="true" /></code>
-    </pre>
+    <div className="editor" aria-label="My introduction, written as code">
+      <div className="ed-bar">
+        <span className="ed-dots"><i /><i /><i /></span>
+        <span className="ed-tab">tushita.jsx</span>
+        <button className="ed-run" onClick={onRun}>▶ Run it</button>
+      </div>
+      <pre className="ed-code">
+        <code>
+          {lines.map((ln, k) => (
+            <span className="ed-line" key={k}>
+              <i>{k + 1}</i>
+              <span>{highlight(ln)}{k === lines.length - 1 && <span className="caret" aria-hidden="true" />}</span>
+            </span>
+          ))}
+        </code>
+      </pre>
+    </div>
   );
 }
 
 function Hero() {
   const [dev, setDev] = useState(false);
   return (
-    <section className={`hero ${dev ? 'inspect' : ''}`} aria-label="Introduction">
-      <div className="hero-grid-bg" aria-hidden="true" />
+    <section className={`hero ${dev ? 'is-dev' : ''}`} aria-label="Introduction">
       <div className="wrap hero-in">
-        <Reveal className="hero-top" data-spec="nav · flex · gap 10">
+        <Reveal className="hero-top">
           <span className="pill"><i className="dot" /> {profile.availability}</span>
           <span className="pill ghost">Product &amp; UX Designer · {profile.location}</span>
         </Reveal>
 
-        <Reveal as="h1" className="hero-title" delay={80} data-spec="h1 · Bricolage Grotesque 700 · 76px / 1.02 · #3A1D23">
-          Hi, I’m Tushita. A product designer who started out <span className="hl">writing code</span>.
-        </Reveal>
-
-        <div className="hero-row">
-          <Reveal as="p" className="intro" delay={160} data-spec="p · Inter 400 · 21px / 1.55 · max 46ch">
-            Now I research how people really work, and design tools, especially AI tools, that they can
-            understand, question and trust. Currently at NC State; before that, a software engineer at Tech Mahindra.
-          </Reveal>
-          <Reveal className="hero-ctas" delay={240} data-spec="div · flex · gap 10">
-            <a href="#work" className="btn btn-dark">See my work <Arrow dir="down" /></a>
-            <button className="btn btn-ghost" onClick={openBadge}>The 30-second version</button>
-          </Reveal>
+        <div className="hero-stage">
+          <div className="hero-design" aria-hidden={dev}>
+            <div className="hero-text">
+            <Reveal as="h1" className="hero-title" delay={80}>
+              Hi, I’m <span className="hero-name">Tushita Kaul</span>, a product designer who speaks both <span className="hl">design</span> and <span className="hl hl2">code</span>.
+            </Reveal>
+            <div className="hero-row">
+              <Reveal as="p" className="intro" delay={160}>
+                I started out as a software engineer at Tech Mahindra. Now, in NC State’s Master of Graphic &amp; Experience
+                Design, I research how people really work and design AI and enterprise tools they can understand, question and trust.
+              </Reveal>
+              <Reveal className="hero-ctas" delay={240}>
+                <a href="#work" className="btn btn-dark">See my work <Arrow dir="down" /></a>
+                <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-ghost">Resume <Arrow dir="up-right" /></a>
+              </Reveal>
+            </div>
+            </div>
+            <div className="hero-portrait" aria-hidden="true">
+              <div className="arch-photo"><span>Photo coming soon</span></div>
+              <span className="arch-tag a">Designer</span>
+              <span className="arch-tag b">&amp; developer</span>
+            </div>
+          </div>
+          <div className="hero-code" aria-hidden={!dev}>
+            <Editor run={dev} onRun={() => setDev(false)} />
+          </div>
         </div>
 
         <Reveal className="hero-controls" delay={320}>
@@ -88,13 +117,8 @@ function Hero() {
               Developer view
             </button>
           </div>
-          <span className="hint">{dev ? '↳ Same page, now with redlines and specs.' : '↳ Flip it. I speak both.'}</span>
+          <span className="hint">{dev ? '↳ Same intro, compiled differently.' : '↳ Flip it. I speak both.'}</span>
         </Reveal>
-
-        <div className="dev-panel" aria-hidden={!dev}>
-          <TypedCode run={dev} />
-          <p className="dev-note">This is how I think about handoff: every size, space and colour named, so nothing gets lost between Figma and the build.</p>
-        </div>
       </div>
     </section>
   );
@@ -127,74 +151,117 @@ export function AccessCover() {
   );
 }
 
-function ProjectCard({ p, i, total }) {
-  const cta = p.comingSoon ? 'See the layout' : p.external ? 'Explore the case study' : 'Read the case study';
+function Meta({ p }) {
   return (
-    <article className={`pcard tone-${p.color}`} style={{ '--i': i, top: `calc(92px + ${i * 16}px)` }} data-pcard>
-      <ProjectLink p={p} className="pcard-media" aria-label={`${p.title}: ${cta}`}>
-        {p.thumb ? <img src={asset(p.thumb)} alt={`${p.title} preview`} loading={i < 2 ? 'eager' : 'lazy'} /> : <AccessCover />}
-        <span className="pcard-go">{cta} <Arrow /></span>
-      </ProjectLink>
-      <div className="pcard-text">
-        <div className="pcard-top">
-          <span className="num">{String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
-          <span>{p.type}</span>
-        </div>
-        <h3>{p.title}</h3>
-        <p className="pcard-hook">{p.hook}</p>
-        <p className="pcard-sum">{p.summary}</p>
-        <dl className="pcard-meta">
-          <div><dt>Role</dt><dd>{p.meta.Role}</dd></div>
-          <div><dt>{p.meta.Team ? 'Team' : p.meta.Course ? 'Course' : 'Scope'}</dt><dd>{p.meta.Team || p.meta.Course || `${p.meta.Projects} projects`}</dd></div>
-          <div><dt>When</dt><dd>{p.meta.Timeline}</dd></div>
-        </dl>
-        <div className="pcard-ctas">
-          <ProjectLink p={p} className="btn btn-dark">{cta} <Arrow /></ProjectLink>
-          {p.links && <a href={asset('specsight/#try')} className="btn btn-ghost">Try the prototype</a>}
-        </div>
+    <dl className="sc-meta">
+      <div><dt>Role</dt><dd>{p.meta.Role}</dd></div>
+      <div><dt>{p.meta.Team ? 'Team' : p.meta.Course ? 'Course' : 'Scope'}</dt><dd>{p.meta.Team || p.meta.Course || `${p.meta.Projects} projects`}</dd></div>
+      <div><dt>When</dt><dd>{p.meta.Duration || p.meta.Timeline}</dd></div>
+    </dl>
+  );
+}
+
+const ctaFor = (p) => (p.comingSoon ? 'See the layout' : p.external ? 'Explore the case study' : 'Read the case study');
+
+function Detail({ p, i, total }) {
+  return (
+    <>
+      <div className="sc-top">
+        <span className="num">{String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
+        <span>{p.type}</span>
       </div>
-    </article>
+      <h3 className="sc-title">{p.title}</h3>
+      <p className="sc-hook">{p.hook}</p>
+      <p className="sc-sum">{p.summary}</p>
+      <Meta p={p} />
+      <div className="sc-ctas">
+        <ProjectLink p={p} className="btn btn-dark">{ctaFor(p)} <Arrow /></ProjectLink>
+        {p.links && <a href={asset('specsight/#try')} className="btn btn-ghost">Try the prototype</a>}
+      </div>
+    </>
+  );
+}
+
+/* One project shot. A little cursor bubble follows the mouse and the image leans toward it. */
+function Shot({ p, i, total }) {
+  const ref = useRef(null);
+  const move = (e) => {
+    const el = ref.current;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    el.style.setProperty('--rx', `${(0.5 - y) * 5}deg`);
+    el.style.setProperty('--ry', `${(x - 0.5) * 7}deg`);
+  };
+  const leave = () => { ['--rx', '--ry'].forEach((k) => ref.current.style.setProperty(k, '0deg')); };
+  return (
+    <div className={`sc-item tone-${p.color}`} data-shot={i}>
+      <ProjectLink p={p} className="sc-shot" aria-label={`${p.title}: ${ctaFor(p)}`}>
+        <span className="sc-frame" ref={ref} onMouseMove={move} onMouseLeave={leave}>
+          {p.thumb ? <img src={asset(p.thumb)} alt={`${p.title} preview`} loading={i < 2 ? 'eager' : 'lazy'} /> : <AccessCover />}
+          <span className="sc-cursor" aria-hidden="true">{p.comingSoon ? 'Peek' : 'Open'} <Arrow dir="up-right" size={14} /></span>
+          <span className="sc-tag" aria-hidden="true">{String(i + 1).padStart(2, '0')} · {p.title}</span>
+        </span>
+      </ProjectLink>
+      <div className="sc-mobile"><Detail p={p} i={i} total={total} /></div>
+    </div>
   );
 }
 
 function Work() {
   const ref = useRef(null);
-  // As the next card slides over, the one underneath eases back a little.
+  const [active, setActive] = useState(0);
   useEffect(() => {
-    const cards = Array.from(ref.current.querySelectorAll('[data-pcard]'));
     let raf = 0;
     const on = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        cards.forEach((c, i) => {
-          const next = cards[i + 1];
-          if (!next) return c.style.setProperty('--k', 0);
-          const a = c.getBoundingClientRect();
-          const b = next.getBoundingClientRect();
-          const k = Math.max(0, Math.min(1, 1 - (b.top - a.top) / a.height));
-          c.style.setProperty('--k', k.toFixed(3));
+        const items = ref.current?.querySelectorAll('[data-shot]') || [];
+        const mid = window.innerHeight * 0.5;
+        let best = 0, d = 1e9;
+        items.forEach((el, k) => {
+          const r = el.getBoundingClientRect();
+          const dd = Math.abs(r.top + r.height / 2 - mid);
+          if (dd < d) { d = dd; best = k; }
         });
+        setActive(best);
       });
     };
     on();
     window.addEventListener('scroll', on, { passive: true });
     window.addEventListener('resize', on);
-    return () => {
-      window.removeEventListener('scroll', on);
-      window.removeEventListener('resize', on);
-    };
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
   }, []);
+  const go = (k) => ref.current.querySelector(`[data-shot="${k}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const p = projects[active];
   return (
     <section id="work" className="wrap sec work" aria-labelledby="work-title">
       <Reveal className="sec-head row">
         <div>
-          <span className="eyebrow">Selected work</span>
+          <span className="eyebrow">My work</span>
           <h2 id="work-title" className="h2">Five projects, five very different <span className="s">groups of people</span>.</h2>
         </div>
         <p className="lede">Intelligence analysts, developers, museum visitors, students and people a typical design leaves out.</p>
       </Reveal>
-      <div className="stack" ref={ref}>
-        {projects.map((p, i) => <ProjectCard key={p.id} p={p} i={i} total={projects.length} />)}
+      <div className="showcase" ref={ref}>
+        <aside className="sc-info">
+          <ol className="sc-index" aria-label="Projects">
+            {projects.map((x, k) => (
+              <li key={x.id}>
+                <button className={k === active ? 'on' : ''} onClick={() => go(k)}>
+                  <i>{String(k + 1).padStart(2, '0')}</i><span>{x.title}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className={`sc-detail tone-${p.color}`} key={p.id}>
+            <Detail p={p} i={active} total={projects.length} />
+          </div>
+        </aside>
+        <div className="sc-media">
+          {projects.map((x, k) => <Shot key={x.id} p={x} i={k} total={projects.length} />)}
+        </div>
       </div>
     </section>
   );
@@ -202,7 +269,7 @@ function Work() {
 
 function Featured() {
   return (
-    <section className="wrap sec" aria-labelledby="feat-title">
+    <section id="featured" className="wrap sec" aria-labelledby="feat-title">
       <Reveal className="sec-head row">
         <div>
           <span className="eyebrow">Featured</span>
@@ -227,29 +294,12 @@ function Featured() {
   );
 }
 
-function AboutTeaser() {
-  return (
-    <section className="wrap sec">
-      <Reveal className="teaser">
-        <div className="teaser-photo" aria-hidden="true"><span>Photo coming soon</span></div>
-        <div className="teaser-text">
-          <span className="eyebrow">Off the case studies</span>
-          <h2 className="h2">There’s a bit more to me than <span className="s">case studies</span>.</h2>
-          <p>I swapped code for design and moved across the world to study it. I teach, I ran our program’s social media, and I sing whenever I get the chance.</p>
-          <Link to="/about" className="btn btn-dark">Get to know me <Arrow /></Link>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
 export default function Home() {
   return (
     <>
       <Hero />
       <Work />
       <Featured />
-      <AboutTeaser />
     </>
   );
 }

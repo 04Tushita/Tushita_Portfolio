@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { profile, badge, featured } from '../data/profile';
 import { projects } from '../data/projects';
@@ -111,41 +111,68 @@ function Badge({ open, onClose }) {
 
 export function Nav() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [prog, setProg] = useState(0);
+  const [sec, setSec] = useState('');
+  const [ind, setInd] = useState(null);
+  const links = useRef(null);
   const { pathname } = useLocation();
   const onCase = pathname.startsWith('/work/');
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      const h = document.documentElement;
+      last = y;
+      setProg(y / Math.max(1, h.scrollHeight - h.clientHeight));
+      if (pathname === '/') {
+        const mid = window.innerHeight * 0.4;
+        const f = document.getElementById('featured')?.getBoundingClientRect();
+        const w = document.getElementById('work')?.getBoundingClientRect();
+        setSec(f && f.top < mid && f.bottom > 0 ? 'featured' : w && w.top < mid && w.bottom > mid ? 'work' : '');
+      } else setSec(pathname === '/about' ? 'about' : '');
+    };
     const o = () => setOpen(true);
+    on();
     window.addEventListener('scroll', on, { passive: true });
     window.addEventListener('open-badge', o);
     return () => {
       window.removeEventListener('scroll', on);
       window.removeEventListener('open-badge', o);
     };
-  }, []);
+  }, [pathname]);
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const el = links.current?.querySelector(`[data-k="${sec}"]`);
+    setInd(el ? { x: el.offsetLeft, w: el.offsetWidth } : null);
+  }, [sec]);
 
   return (
     <>
       {!onCase && (
-        <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
-          <div className="nav-bar">
-            <Link to="/" className="nav-logo" aria-label="Tushita Kaul, home">
-              <Logo size={38} />
-              <span className="nav-name">Tushita Kaul</span>
+        <header className={`nav ${hidden && !open ? 'is-hidden' : ''}`}>
+          <div className="nav-row">
+            <Link to="/" className="nav-id" aria-label="Tushita Kaul, home">
+              <Logo size={36} />
+              <span className="nav-id-text"><b>Tushita Kaul</b><small>Product &amp; UX Designer</small></span>
             </Link>
-            <nav className="nav-links" aria-label="Primary">
-              <Link to="/#work" className={pathname === '/' ? 'active' : ''}>Work</Link>
-              <Link to="/about" className={pathname === '/about' ? 'active' : ''}>About</Link>
-              <a href={profile.resume} target="_blank" rel="noreferrer" className="hide-sm">Resume</a>
+            <nav className="nav-links" aria-label="Primary" ref={links}>
+              <span className="nav-ind" style={ind ? { transform: `translateX(${ind.x}px)`, width: ind.w, opacity: 1 } : { opacity: 0 }} />
+              <Link to="/#work" data-k="work" className={`${sec === 'work' ? 'on' : ''}`}>Work</Link>
+              <Link to="/#featured" data-k="featured" className={`${sec === 'featured' ? 'on' : ''} hide-sm`}>Featured</Link>
+              <Link to="/about" data-k="about" className={`${sec === 'about' ? 'on' : ''}`}>About</Link>
+              <a href={profile.resume} target="_blank" rel="noreferrer" className="hide-sm">Resume <Arrow dir="up-right" size={12} /></a>
             </nav>
-            <button className="nav-cta" onClick={() => setOpen(true)}>
-              <span className="nav-cta-ic" aria-hidden="true" />
-              <span><span className="hide-sm">Hiring? </span>Grab my badge</span>
-            </button>
+            <div className="nav-right">
+              <span className="nav-clock"><i className="dot" /> Raleigh · <LocalTime timeZone={profile.timezone} /></span>
+              <button className="nav-cta" onClick={() => setOpen(true)}>
+                <span className="nav-cta-ic" aria-hidden="true" />
+                <span>Grab my badge</span>
+              </button>
+            </div>
           </div>
+          <div className="nav-prog" style={{ transform: `scaleX(${prog})` }} />
         </header>
       )}
       <Badge open={open} onClose={() => setOpen(false)} />
