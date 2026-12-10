@@ -283,12 +283,20 @@ class Eye {
 /* ======================================================= Navigation */
 // [section id, nav label, phase-link?] ; sections without a label light up the closest earlier link
 const SECS = [
-  ['top'], ['problem', 'Problem'], ['phase1', 'Phase 1', 1], ['interviews', 'Interviews'], ['findings', 'Themes'], ['maps', 'Maps'],
-  ['phase2', 'Phase 2', 1], ['process', 'Design'], ['testing', 'Testing'], ['solution', 'Solution', 1], ['eye', 'The eye'], ['features', 'Features'], ['try'], ['next', 'Next'],
+  ['top', 'Intro'], ['problem', 'Problem'], ['phase1', 'Phase 1', 1], ['interviews', 'Interviews'], ['findings', 'Themes'], ['maps', 'Maps'],
+  ['phase2', 'Phase 2', 1], ['process', 'Design'], ['testing', 'Testing'], ['solution', 'Solution', 1], ['eye', 'The eye'], ['features', 'Features'], ['try', 'Try it'], ['next', 'Next'],
 ];
-const nav = $('#nav'), navInd = $('#navInd'), tryBtn = $('.bar .btn');
+const nav = $('#nav'), navInd = $('#navInd'), tryBtn = $('.sh-cta');
 const linkOf = {};
 SECS.forEach(([id, t, ph]) => { if (t) linkOf[id] = nav.appendChild(h('a', { href: '#' + id, class: ph ? 'ph' : '' }, t)); });
+// Jump straight to a chapter (no slow scroll), and correct once more in case images above it were still loading.
+nav.addEventListener('click', (e) => {
+  const a = e.target.closest('a'); if (!a) return;
+  e.preventDefault();
+  const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
+  const go = () => scrollTo({ top: el.id === 'top' ? 0 : el.getBoundingClientRect().top + scrollY - 112, behavior: 'instant' });
+  go(); setTimeout(go, 150); setTimeout(go, 500);
+});
 const secEls = SECS.map(([id]) => document.getElementById(id));
 let curSec = -1;
 const prog = $('#prog');

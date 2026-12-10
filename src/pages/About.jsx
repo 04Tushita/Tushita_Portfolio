@@ -1,15 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { profile, path, twoSides, workingWithMe, process, photos, experience, toolkit } from '../data/profile';
+import { profile, path, twoSides, photos, experience, toolkit, littleThings } from '../data/profile';
 import { openBadge } from '../components/Layout';
 import { Arrow, Reveal } from '../components/ui';
 import { asset } from '../lib/asset';
 
-/* ───────── photo carousel in arched frames ───────── */
-function Carousel() {
+/* ───────── polaroids: a little strip of photos ───────── */
+function Polaroids() {
   const track = useRef(null);
   const [index, setIndex] = useState(0);
-  // the active photo is whichever frame sits closest to the middle of the strip
   const sync = () => {
     const el = track.current;
     const mid = el.scrollLeft + el.clientWidth / 2;
@@ -22,9 +20,8 @@ function Carousel() {
   };
   const go = (dir) => {
     const el = track.current;
-    const items = el.children;
-    const next = Math.max(0, Math.min(items.length - 1, index + dir));
-    const c = items[next];
+    const next = Math.max(0, Math.min(el.children.length - 1, index + dir));
+    const c = el.children[next];
     el.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - el.clientWidth / 2, behavior: 'smooth' });
     setIndex(next);
   };
@@ -36,24 +33,20 @@ function Carousel() {
     return () => el.removeEventListener('scroll', on);
   }, []);
   return (
-    <div className="carousel">
-      <div
-        className="carousel-track"
-        ref={track}
-        tabIndex={0}
-        aria-label="Photos of me. Use the arrow keys to move."
+    <div className="polas">
+      <div className="pola-track" ref={track} tabIndex={0} aria-label="Photos of me. Use the arrow keys to move."
         onKeyDown={(e) => {
           if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
           if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-        }}
-      >
+        }}>
         {photos.map((p, i) => (
-          <figure key={p.caption} className={`frame ${i === index ? 'is-active' : ''} ${i % 2 ? 'low' : ''}`} data-i={i}>
-            <div className={`frame-img f-${i % 4}`}>
+          <figure key={p.caption} className={`pola ${i === index ? 'on' : ''}`} style={{ '--r': `${[-3, 2, -1.5, 3, -2.5, 1.5][i % 6]}deg` }}>
+            <span className="pola-tape" aria-hidden="true" />
+            <div className={`pola-img f-${i % 4}`}>
               {p.src ? <img src={asset(p.src)} alt={p.caption} loading="lazy" /> : (
                 <span className="frame-ph" role="img" aria-label={`Photo to come: ${p.caption}`}>
-                  <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="6" fill="none" stroke="currentColor" strokeWidth="2.2" /><circle cx="24" cy="25" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M17 12l3-5h8l3 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" /></svg>
-                  Photo coming soon
+                  <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="6" fill="none" stroke="currentColor" strokeWidth="2.2" /><circle cx="24" cy="25" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M17 12l3-5h8l3 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" /></svg>
+                  photo soon
                 </span>
               )}
             </div>
@@ -67,6 +60,27 @@ function Carousel() {
         <button className="round-btn" onClick={() => go(1)} disabled={index === photos.length - 1} aria-label="Next photo"><Arrow /></button>
       </div>
     </div>
+  );
+}
+
+/* ───────── little things: cards that flip ───────── */
+function LittleThings() {
+  const [open, setOpen] = useState(-1);
+  return (
+    <ul className="things">
+      {littleThings.map((t, i) => (
+        <Reveal as="li" key={t.front} delay={(i % 3) * 80}>
+          <button className={`thing c${i % 5} ${open === i ? 'flipped' : ''}`} onClick={() => setOpen(open === i ? -1 : i)} aria-pressed={open === i}>
+            <span className="thing-face thing-front" aria-hidden={open === i}>
+              <span className="thing-ic" aria-hidden="true">{t.icon}</span>
+              <b>{t.front}</b>
+              <span className="thing-tap">tap to flip ↻</span>
+            </span>
+            <span className="thing-face thing-back" aria-hidden={open !== i}>{t.back}</span>
+          </button>
+        </Reveal>
+      ))}
+    </ul>
   );
 }
 
@@ -93,7 +107,7 @@ function TwoSides() {
           <span className="side-label">{'<'}The engineer{' />'}</span>
           <ul>{twoSides.engineer.map((t) => <li key={t}><span className="c-pun">{'//'}</span> {t}</li>)}</ul>
         </div>
-        <div className="side side-des" aria-hidden="false">
+        <div className="side side-des">
           <span className="side-label">The designer</span>
           <ul>{twoSides.designer.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
@@ -131,7 +145,7 @@ function Path() {
         <span className="eyebrow">{path[open].when}</span>
         <h3>{path[open].title}</h3>
         <p>{path[open].note}</p>
-        {open === path.length - 1 && <button className="btn btn-dark" onClick={openBadge}>Grab my badge <Arrow /></button>}
+        {open === path.length - 1 && <button className="btn btn-dark" onClick={openBadge}>Open my note <Arrow /></button>}
       </div>
     </div>
   );
@@ -142,84 +156,55 @@ export default function About() {
     <div className="about">
       <section className="wrap about-hero">
         <div className="about-hero-text">
-          <Reveal className="eyebrow">About me</Reveal>
-          <Reveal as="h1" className="about-title" delay={60}>Hi, I’m <span className="s">Tushita</span>.</Reveal>
+          <Reveal as="p" className="scribble">hey there!</Reveal>
+          <Reveal as="h1" className="about-title" delay={60}>I’m <span className="s">Tushita</span>.</Reveal>
           <Reveal as="p" className="about-lead" delay={120}>
-            Engineer turned designer, based in Raleigh. I care about the people at the other end of the screen.
+            Engineer turned designer, living in Raleigh, North Carolina.
           </Reveal>
-          <Reveal className="about-copy" delay={180}>
-            <p>I studied computer science and spent my first job as a software engineer at Tech Mahindra. I was good at building things. I just kept noticing that nobody had asked the people using them what they actually needed.</p>
-            <p>So I switched to design. At NC State I’ve designed for intelligence analysts, software developers, museum visitors and students, and I’ve learned that the best ideas almost always come from watching people work.</p>
-            <p>Outside the studio I’m a teaching assistant, I used to run our program’s social media, and I sing whenever I get the chance.</p>
+          <Reveal as="p" className="about-short" delay={180}>
+            I spent my first job writing code at Tech Mahindra, then moved across the world to study design at NC State.
+            Now I design for the people at the other end of the screen, and I still love a good bug hunt.
           </Reveal>
         </div>
         <Reveal className="about-portrait" delay={150}>
-          <div className="arch-photo big"><span>Photo coming soon</span></div>
+          <div className="arch-photo big"><span>Photo soon</span></div>
           <span className="arch-tag a">Raleigh, NC</span>
           <span className="arch-tag b">{profile.availability}</span>
+          <span className="arch-doodle" aria-hidden="true">✿</span>
         </Reveal>
       </section>
 
-      <Reveal as="section" className="carousel-wrap" aria-label="Photos">
-        <Carousel />
+      <Reveal as="section" className="wrap sec-tight" aria-label="Photos">
+        <Polaroids />
       </Reveal>
 
       <section className="wrap sec">
         <Reveal className="sec-head">
-          <span className="eyebrow">Two sides</span>
-          <h2 className="h2">I think like an engineer and <span className="s">design like a designer</span>.</h2>
+          <p className="scribble">a few</p>
+          <h2 className="h2">Little things <span className="s">about me</span></h2>
+        </Reveal>
+        <LittleThings />
+      </section>
+
+      <section className="wrap sec">
+        <Reveal className="sec-head">
+          <p className="scribble">both, really</p>
+          <h2 className="h2">The engineer and <span className="s">the designer</span></h2>
         </Reveal>
         <Reveal><TwoSides /></Reveal>
       </section>
 
       <section className="wrap sec">
         <Reveal className="sec-head">
-          <span className="eyebrow">How I got here</span>
-          <h2 className="h2">From writing the code to <span className="s">designing what it does</span>.</h2>
+          <p className="scribble">so far</p>
+          <h2 className="h2">How I <span className="s">got here</span></h2>
         </Reveal>
         <Reveal><Path /></Reveal>
       </section>
 
-      <section className="wrap sec">
-        <Reveal className="sec-head">
-          <span className="eyebrow">Working with me</span>
-          <h2 className="h2">What my teammates <span className="s">get</span>.</h2>
-        </Reveal>
-        <div className="wwm">
-          {workingWithMe.map((w, i) => (
-            <Reveal key={w.title} className="wwm-item" delay={i * 80}>
-              <span className="wwm-n">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{w.title}</h3>
-              <p>{w.text}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap sec">
-        <Reveal className="sec-head">
-          <span className="eyebrow">How I work</span>
-          <h2 className="h2">Listen. Make sense. <span className="s">Make it.</span> Test.</h2>
-        </Reveal>
-        <ol className="steps">
-          {process.map((p, i) => (
-            <Reveal as="li" key={p.step} className="step" delay={i * 90}>
-              <span className="step-dot">{i + 1}</span>
-              <h3>{p.step}</h3>
-              <p>{p.text}</p>
-              {p.proof.to ? (
-                <Link to={p.proof.to} className="step-proof">{p.proof.label} <Arrow /></Link>
-              ) : (
-                <a href={asset(p.proof.href)} className="step-proof">{p.proof.label} <Arrow /></a>
-              )}
-            </Reveal>
-          ))}
-        </ol>
-      </section>
-
       <section className="wrap sec cols">
         <Reveal>
-          <span className="eyebrow">Experience &amp; education</span>
+          <h2 className="h3x">Experience</h2>
           <ul className="timeline">
             {experience.map((e) => (
               <li key={e.title}>
@@ -231,7 +216,7 @@ export default function About() {
           <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-dark">Full resume <Arrow dir="up-right" /></a>
         </Reveal>
         <Reveal delay={100}>
-          <span className="eyebrow">Toolkit</span>
+          <h2 className="h3x">Toolkit</h2>
           <div className="toolkit">
             {Object.entries(toolkit).map(([g, items]) => (
               <div key={g}>
@@ -239,10 +224,6 @@ export default function About() {
                 <ul className="chips">{items.map((t) => <li key={t}>{t}</li>)}</ul>
               </div>
             ))}
-          </div>
-          <div className="offscreen">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l11-2v13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="6" cy="18" r="3" stroke="currentColor" strokeWidth="1.6" /><circle cx="17" cy="16" r="3" stroke="currentColor" strokeWidth="1.6" /></svg>
-            <p><b>Off-screen</b> I sing. It’s how I reset after a long studio day.</p>
           </div>
         </Reveal>
       </section>

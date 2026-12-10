@@ -30,7 +30,7 @@ export const places = [
 
 // The badge recruiters can "grab" from the top bar.
 export const badge = {
-  pitch: 'A product designer who used to be a software engineer. I research how people really work, then design AI and enterprise tools they can understand and trust.',
+  pitch: 'I’m a product designer who used to be a software engineer. I research how people really work, then design AI and enterprise tools that make complicated work feel simpler.',
   lookingFor: 'Full-time product or UX design roles, ideally on AI, enterprise or developer tools.',
   facts: [
     ['Studying', 'MGXD, NC State University'],
@@ -88,6 +88,16 @@ export const workingWithMe = [
   { title: 'I sweat the small stuff.', text: 'Spacing, wording, the error state, the empty state. The details are where trust is won or lost.' },
   { title: 'I explain things clearly.', text: 'Being a TA taught me to give feedback that’s kind, specific and easy to act on. I bring that to every critique.' },
   { title: 'I move quickly.', text: 'I like getting a first version in front of people early, then refining it with what I learn.' },
+];
+
+// About page: little things about me (flip cards). Front: a word and a doodle; back: one line.
+export const littleThings = [
+  { icon: '</>', front: 'Ex-software engineer', back: 'I wrote production code at Tech Mahindra before switching to design, so I still read the code behind the screen.' },
+  { icon: '✈', front: 'Moved across the world', back: 'From India to Raleigh, North Carolina, to study design at NC State.' },
+  { icon: '✎', front: 'Teaching assistant', back: 'I’m a TA for GD 400, Advanced Graphic Design Studio, at NC State.' },
+  { icon: '◎', front: 'Social media lead', back: 'I was the lead social media content creator for our MGXD program.' },
+  { icon: '♪', front: 'Always singing', back: 'Music is my reset button. I sing whenever I get the chance.' },
+  { icon: '∑', front: 'B.Tech in CS (AI & ML)', back: 'Algorithms, machine learning and a lot of debugging at VIT Bhopal.' },
 ];
 
 // About page: the path from code to design. Click a stop to open it.

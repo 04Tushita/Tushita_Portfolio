@@ -14,19 +14,46 @@ const ICONS = {
   book: <><path d="M4 5.5c2.8-.8 5.5-.4 8 1.3 2.5-1.7 5.2-2.1 8-1.3v13c-2.8-.8-5.5-.4-8 1.3-2.5-1.7-5.2-2.1-8-1.3z" /><path d="M12 6.8v13" /></>,
 };
 
-function Mark({ it }) {
+/* A logo if the file exists in public/logos, otherwise the brand-coloured symbol. */
+function Logo2({ it, size = 22 }) {
   const [logo, setLogo] = useState(true);
+  return logo ? (
+    <img className="j-logo" src={asset(it.logo)} alt="" onError={() => setLogo(false)} />
+  ) : (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[it.icon]}</svg>
+  );
+}
+
+/* Then → now → next: a little path with a dot travelling along it. */
+function Journey() {
+  const then = places[0].items[0], now = places[1].items[0], partners = places[2].items;
   return (
-    <span className="mark" style={{ '--c': it.color }}>
-      {logo ? (
-        <img className="mark-logo" src={asset(it.logo)} alt="" onError={() => setLogo(false)} />
-      ) : (
-        <span className="mark-sym" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{ICONS[it.icon]}</svg>
-        </span>
-      )}
-      <span className="mark-text"><b>{it.name}</b><i>{it.note}</i></span>
-    </span>
+    <div className="journey-wrap">
+      <ol className="journey" aria-label="My path so far">
+        <li className="jstop" style={{ '--c': then.color }}>
+          <span className="jic"><Logo2 it={then} /></span>
+          <span className="jtx"><i>Then</i><b>Software Engineer</b><em>{then.name}</em></span>
+        </li>
+        <li className="jline" aria-hidden="true"><span /></li>
+        <li className="jstop" style={{ '--c': now.color }}>
+          <span className="jic"><Logo2 it={now} /></span>
+          <span className="jtx"><i>Now</i><b>Design grad student</b><em>{now.name}</em></span>
+        </li>
+        <li className="jline" aria-hidden="true"><span /></li>
+        <li className="jstop next">
+          <span className="jic">✦</span>
+          <span className="jtx"><i>Next</i><b>Product Designer</b><em>on your team?</em></span>
+        </li>
+      </ol>
+      <p className="partners">
+        <span className="partners-k">Designed with</span>
+        {partners.map((it) => (
+          <span key={it.name} className="partner" style={{ '--c': it.color }} title={it.note}>
+            <span className="partner-ic"><Logo2 it={it} size={15} /></span>{it.name === 'LAS' ? 'Laboratory for Analytic Sciences' : it.name}
+          </span>
+        ))}
+      </p>
+    </div>
   );
 }
 
@@ -126,19 +153,12 @@ function Hero() {
         <div className="hero-stage">
           <div className="hero-design" aria-hidden={dev}>
             <div className="hero-text">
-              <Reveal as="p" className="hero-hi">Glad you’re here! <span aria-hidden="true">✿</span></Reveal>
+              <Reveal as="p" className="hero-hi scribble">glad you’re here! <span aria-hidden="true">✿</span></Reveal>
               <Reveal as="h1" className="hero-title" delay={60}>I’m <span className="hero-name">Tushita Kaul</span></Reveal>
               <Reveal as="p" className="intro" delay={120}>
-                Designing AI and enterprise tools that people can <span className="hl">understand</span>, <span className="hl hl2">question</span> and <span className="hl hl3">trust</span>.
+                A product designer with an engineer’s brain, making <span className="hl">AI</span> and <span className="hl hl2">enterprise tools</span> feel <span className="hl hl3">simple</span>.
               </Reveal>
-              <Reveal className="places" delay={180}>
-                {places.map((g) => (
-                  <div key={g.label} className="place">
-                    <span className="place-label">{g.label}</span>
-                    <div className="place-items">{g.items.map((it) => <Mark key={it.name} it={it} />)}</div>
-                  </div>
-                ))}
-              </Reveal>
+              <Reveal delay={180}><Journey /></Reveal>
               <Reveal className="hero-ctas" delay={240}>
                 <a href="#work" className="btn btn-dark">See my work <Arrow dir="down" /></a>
                 <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-ghost">Resume <Arrow dir="up-right" /></a>
@@ -212,7 +232,7 @@ function Card({ p, i }) {
     el.style.setProperty('--my', `${e.clientY - r.top}px`);
   };
   return (
-    <Reveal className={`wcard-wrap ${p.comingSoon ? 'wide' : ''}`} delay={(i % 2) * 90}>
+    <Reveal className={`wcard-wrap ${i % 2 ? 'flip' : ''}`}>
       <ProjectLink p={p} className={`wcard tone-${p.color}`} aria-label={`${p.title}: ${p.hook}`}>
         <span className="wcard-in" ref={ref} onMouseMove={move}>
           <span className="wcard-head">
@@ -223,7 +243,7 @@ function Card({ p, i }) {
           <span className="wcard-shot">
             {p.thumb ? <img src={asset(p.thumb)} alt="" loading={i < 2 ? 'eager' : 'lazy'} /> : <AccessCover />}
           </span>
-          <span className="wcard-cursor" aria-hidden="true">{p.comingSoon ? 'Peek' : 'Enter'} <Arrow dir="up-right" size={14} /></span>
+          <span className="wcard-cursor" aria-hidden="true">{p.comingSoon ? 'Peek' : 'Open'} <Arrow dir="up-right" size={14} /></span>
         </span>
       </ProjectLink>
     </Reveal>
@@ -233,11 +253,9 @@ function Card({ p, i }) {
 function Work() {
   return (
     <section id="work" className="wrap sec work" aria-labelledby="work-title">
-      <Reveal className="sec-head row">
-        <div>
-          <span className="eyebrow">My work</span>
-          <h2 id="work-title" className="h2">Five projects, five very different <span className="s">groups of people</span>.</h2>
-        </div>
+      <Reveal className="sec-head work-head">
+        <p className="scribble">a few things I’ve made</p>
+        <h2 id="work-title" className="h2">My work</h2>
       </Reveal>
       <div className="wgrid">
         {projects.map((p, i) => <Card key={p.id} p={p} i={i} />)}
@@ -251,7 +269,7 @@ function Featured() {
     <section id="featured" className="wrap sec" aria-labelledby="feat-title">
       <Reveal className="sec-head row">
         <div>
-          <span className="eyebrow">Featured</span>
+          <p className="scribble">in the news-ish</p>
           <h2 id="feat-title" className="h2">Where my work has <span className="s">shown up</span>.</h2>
         </div>
         <p className="lede">NC State has written about two of these projects.</p>

@@ -605,18 +605,64 @@ svg .fn.walk .shape { stroke: var(--ac); stroke-width: 10; }
 @media (max-width: 700px) { .map-vp, .flow-vp, .jv-vp { height: 460px; } }
 .focus-card .nav3 button { white-space: nowrap; }
 @media (max-width: 1100px) { .split { grid-template-columns: 1fr; } .side { border-left: 0; border-top: 1px solid var(--line); max-height: none; } }
+
+/* ── header matched to the other case studies: project on top, every chapter visible below ── */
+.hdr.sh { position: sticky; top: 0; z-index: 50; margin: 0; padding: 0; background: rgba(245,237,228,.92); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); box-shadow: 0 1px 0 rgba(58,29,35,.11), 0 12px 30px -24px rgba(58,29,35,.5); }
+.sh-top { max-width: 1240px; margin: 0 auto; height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(14px, 3vw, 28px); }
+.sh-brand { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 12px 0 6px; border-radius: 13px; text-decoration: none; color: #3a1d23; transition: background .3s; }
+.sh-brand:hover { background: #fdf8f3; }
+.sh-brand svg.tk { width: 28px; height: 30px; }
+.sh-back { color: #6a4e54; transition: transform .3s var(--ease); }
+.sh-brand:hover .sh-back { transform: translateX(-3px); color: #7b2d3b; }
+.sh-name { font: 700 17px var(--display); letter-spacing: -.02em; }
+.sh-more { position: relative; }
+.sh-cta { height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; border: 0; border-radius: 12px; background: #7b2d3b; color: #f8eee8; font: 600 14px var(--sans); cursor: pointer; transition: background .3s; }
+.sh-cta:hover { background: #5e1f2c; }
+.sh-menu { position: absolute; top: calc(100% + 10px); right: 0; width: 330px; margin: 0; padding: 8px; list-style: none; border-radius: 18px; background: #fdf8f3; box-shadow: 0 34px 70px -30px rgba(94,31,44,.42), inset 0 0 0 1px rgba(58,29,35,.11); }
+.sh-menu a { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; text-decoration: none; color: #3a1d23; transition: background .3s; }
+.sh-menu a:hover { background: #dfe8db; }
+.sh-menu img, .sh-menu .ph-img { width: 76px; height: 48px; border-radius: 8px; object-fit: cover; background: #f2d4d1; flex: none; }
+.sh-menu b { display: block; font: 700 15px var(--display); }
+.sh-menu i { font-style: normal; font-size: 12.5px; color: #9a7f84; }
+.hdr.sh .nav { max-width: 1240px; margin: 0 auto; height: 44px; display: flex; gap: 0; justify-content: flex-start; border-top: 1px solid rgba(58,29,35,.11); overflow-x: auto; scrollbar-width: none; position: relative; }
+.hdr.sh .nav a { flex: 1 0 auto; display: grid; place-items: center; padding: 0 12px; border-radius: 0; font: 600 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #9a7f84; }
+.hdr.sh .nav a::before { display: none; }
+.hdr.sh .nav a:hover { color: #7b2d3b; }
+.hdr.sh .nav a.on { color: #f8eee8; }
+.hdr.sh .nav-ind { top: 0; height: 100%; border-radius: 0; background: #2e1630; box-shadow: none; }
+.hdr.sh .prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, #8fa98f, #e9a57e); transform-origin: left; }
+html { scroll-padding-top: 120px !important; }
+.hdr.sh .nav { margin: 0 auto !important; padding: 0 !important; }
+html, body { overflow-x: clip; }
+@media (max-width: 720px) { .hdr.sh .nav a { flex: none; } .sh-name { font-size: 15px; } .sh-back { display: none; } }
 </style>
 
 </head>
 <body>
-<header class="hdr">
-  <div class="bar">
-    <a class="brand" href="../#work" aria-label="Back to Tushita Kaul’s portfolio"><span class="bk" aria-hidden="true">←</span><svg class="tk" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#7b2d3b"/><text x="7.5" y="29.5" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="800" font-size="21" letter-spacing="-1" fill="#f8eee8">tk</text><rect class="tk-cur" x="31" y="26.5" width="7" height="3" rx="1.5" fill="#e9a57e"/></svg>Tushita Kaul</a>
-    <nav class="nav" aria-label="Chapters" id="nav"><span class="nav-ind" id="navInd"></span></nav>
-    <a class="btn btn-a" href="#try">Try it <span class="ar" aria-hidden="true">→</span></a>
-    <div class="prog" id="prog"></div>
+<header class="hdr sh">
+  <div class="sh-top">
+    <a class="sh-brand" href="../#work" aria-label="Back to all of Tushita Kaul’s work"><span class="sh-back" aria-hidden="true">←</span><svg class="tk" viewBox="0 0 44 47.5" aria-hidden="true"><path fill="#7b2d3b" d="M3 44.5V21.5C3 11 11.5 3 22 3s19 8 19 18.5v23a1.5 1.5 0 0 1-1.5 1.5h-35A1.5 1.5 0 0 1 3 44.5z"/><text x="22" y="37.5" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="800" font-size="15.5" letter-spacing="-0.6" fill="#f8eee8">TK</text><path fill="#e9a57e" d="M36.5 1.5c.5 3.2 1.3 4 4.5 4.5-3.2.5-4 1.3-4.5 4.5-.5-3.2-1.3-4-4.5-4.5 3.2-.5 4-1.3 4.5-4.5z"/></svg><span class="sh-name">SpecSight</span></a>
+    <div class="sh-more">
+      <button class="sh-cta" type="button" aria-expanded="false" aria-controls="shMenu">More work <span aria-hidden="true">▾</span></button>
+      <ul class="sh-menu" id="shMenu" hidden>
+        <li><a href="../work/merlin" data-route="merlin"><img src="../work/merlin/thumb.webp" alt=""><span><b>Merlin</b><i>AI · Enterprise UX</i></span></a></li>
+        <li><a href="../work/silent-wings" data-route="silent-wings"><img src="../work/silent-wings/thumb.webp" alt=""><span><b>Reviving the Silent Wings</b><i>Immersive · Spatial</i></span></a></li>
+        <li><a href="../work/design-library" data-route="design-library"><img src="../work/design-library/thumb.webp" alt=""><span><b>Design Library Research</b><i>UX research</i></span></a></li>
+        <li><a href="../work/accessibility" data-route="accessibility"><span class="ph-img"></span><span><b>Designing for Access</b><i>Accessibility · Inclusive design</i></span></a></li>
+      </ul>
+    </div>
   </div>
+  <nav class="nav" aria-label="Chapters" id="nav"><span class="nav-ind" id="navInd"></span></nav>
+  <div class="prog" id="prog"></div>
 </header>
+<script>
+(function () {
+  var b = document.querySelector('.sh-cta'), m = document.getElementById('shMenu');
+  b.addEventListener('click', function (e) { e.stopPropagation(); var o = m.hidden; m.hidden = !o; b.setAttribute('aria-expanded', String(o)); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.sh-more')) { m.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { m.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
+})();
+</script>
 
 <main>
 <section class="hero" id="top">

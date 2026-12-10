@@ -156,72 +156,102 @@ export function CountUp({ value }) {
   return <span ref={ref}>{n}</span>;
 }
 
-/* Little sparkles that drift off the cursor as it moves over the page background.
-   Drawn on one canvas behind the content; off for touch screens and reduced motion. */
-const SPARK_COLORS = ['#7b2d3b', '#c97b84', '#e9a57e', '#f0cf7e', '#7f9a83'];
+/* A field of tiny doodles (flowers, stars, hearts, little arches) scattered behind the page.
+   They sit quietly at low opacity; when the mouse comes near they bloom, turn and lean away,
+   then settle back. Clicking the arch on the home page makes the ones nearby pop.
+   Static for touch screens and for people who prefer reduced motion. */
+const DOODLE_COLORS = ['#7b2d3b', '#c97b84', '#e9a57e', '#d9a93e', '#7f9a83'];
+const KINDS = ['flower', 'star', 'heart', 'arch', 'flower', 'star', 'dot'];
 export function Sparkles() {
   const ref = useRef(null);
   useEffect(() => {
-    if (!window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const cv = ref.current;
     const ctx = cv.getContext('2d');
-    let w = 0, h = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
-    const size = () => { w = window.innerWidth; h = window.innerHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    size();
-    const ps = [];
-    let last = 0, lx = 0, ly = 0, raf = 0;
-    const add = (x, y, n, burst) => {
-      for (let k = 0; k < n; k++) {
-        const a = Math.random() * Math.PI * 2, sp = burst ? 1.5 + Math.random() * 3.5 : 0.2 + Math.random() * 0.7;
-        ps.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (burst ? 1 : 0.35), r: (burst ? 4 : 2.5) + Math.random() * (burst ? 6 : 4.5), life: 0, max: (burst ? 60 : 46) + Math.random() * 30, rot: Math.random() * 3, c: SPARK_COLORS[(Math.random() * SPARK_COLORS.length) | 0], star: Math.random() < 0.6 });
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hover = window.matchMedia('(hover: hover)').matches;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const CELL = 118, R = 150;
+    let w = 0, h = 0, ds = [], raf = 0, mx = -999, my = -999, t0 = performance.now();
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const build = () => {
+      w = window.innerWidth; h = window.innerHeight;
+      cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ds = [];
+      const cols = Math.ceil(w / CELL) + 1, rows = Math.ceil(h / CELL) + 2;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        if (Math.random() < 0.18) continue;
+        ds.push({ x: c * CELL + rnd(14, CELL - 14), y: r * CELL + rnd(14, CELL - 14), s: rnd(5, 9), rot: rnd(0, 6.28), ph: rnd(0, 6.28),
+          kind: KINDS[(Math.random() * KINDS.length) | 0], c: DOODLE_COLORS[(Math.random() * DOODLE_COLORS.length) | 0], k: 0, boost: 0 });
       }
-      if (!raf) raf = requestAnimationFrame(tick);
     };
-    const star = (r) => {
+    const shape = (d, size) => {
       ctx.beginPath();
-      ctx.moveTo(0, -r);
-      ctx.quadraticCurveTo(r * 0.16, -r * 0.16, r, 0);
-      ctx.quadraticCurveTo(r * 0.16, r * 0.16, 0, r);
-      ctx.quadraticCurveTo(-r * 0.16, r * 0.16, -r, 0);
-      ctx.quadraticCurveTo(-r * 0.16, -r * 0.16, 0, -r);
-      ctx.fill();
+      if (d.kind === 'flower') {
+        for (let i = 0; i < 5; i++) { const a = (i / 5) * 6.283; ctx.moveTo(Math.cos(a) * size * 0.62 + size * 0.42, Math.sin(a) * size * 0.62); ctx.arc(Math.cos(a) * size * 0.62, Math.sin(a) * size * 0.62, size * 0.42, 0, 6.283); }
+        ctx.fill();
+        ctx.beginPath(); ctx.fillStyle = '#f5ede4'; ctx.arc(0, 0, size * 0.3, 0, 6.283); ctx.fill();
+      } else if (d.kind === 'star') {
+        const r = size * 1.15;
+        ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * 0.15, -r * 0.15, r, 0); ctx.quadraticCurveTo(r * 0.15, r * 0.15, 0, r);
+        ctx.quadraticCurveTo(-r * 0.15, r * 0.15, -r, 0); ctx.quadraticCurveTo(-r * 0.15, -r * 0.15, 0, -r); ctx.fill();
+      } else if (d.kind === 'heart') {
+        const r = size * 0.95;
+        ctx.moveTo(0, r * 0.9); ctx.bezierCurveTo(-r * 1.3, 0, -r * 0.7, -r * 1.05, 0, -r * 0.35); ctx.bezierCurveTo(r * 0.7, -r * 1.05, r * 1.3, 0, 0, r * 0.9); ctx.fill();
+      } else if (d.kind === 'arch') {
+        const r = size * 0.85;
+        ctx.moveTo(-r, r); ctx.lineTo(-r, 0); ctx.arc(0, 0, r, Math.PI, 0); ctx.lineTo(r, r); ctx.closePath(); ctx.fill();
+      } else {
+        ctx.arc(0, 0, size * 0.35, 0, 6.283); ctx.arc(size * 0.9, -size * 0.5, size * 0.22, 0, 6.283); ctx.fill();
+      }
     };
-    const tick = () => {
+    const draw = (now) => {
+      const time = (now - t0) / 1000;
       ctx.clearRect(0, 0, w, h);
-      for (let k = ps.length - 1; k >= 0; k--) {
-        const p = ps[k];
-        p.life++; p.x += p.vx; p.y += p.vy; p.vy += 0.025; p.vx *= 0.985; p.rot += 0.04;
-        const t = p.life / p.max;
-        if (t >= 1) { ps.splice(k, 1); continue; }
+      const off = (window.scrollY * 0.22) % CELL;
+      let busy = false;
+      for (const d of ds) {
+        const y = d.y - off - CELL;
+        const dx = d.x - mx, dy = y - my, dist = Math.hypot(dx, dy);
+        const target = hover && dist < R ? 1 - dist / R : 0;
+        d.k += (target - d.k) * 0.12;
+        d.boost *= 0.94;
+        const k = Math.min(1, d.k + d.boost);
+        if (k > 0.01 || d.boost > 0.01) busy = true;
+        const push = k * 16 / Math.max(dist, 1);
+        const bob = still ? 0 : Math.sin(time * 0.8 + d.ph) * 2.5;
         ctx.save();
-        ctx.globalAlpha = (1 - t) * 0.85;
-        ctx.fillStyle = p.c;
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        const r = p.r * (t < 0.2 ? t / 0.2 : 1 - (t - 0.2) * 0.5);
-        if (p.star) star(r); else { ctx.beginPath(); ctx.arc(0, 0, r * 0.45, 0, 7); ctx.fill(); }
+        ctx.translate(d.x + dx * push, y + dy * push + bob);
+        ctx.rotate(d.rot + k * 1.6 + (still ? 0 : Math.sin(time * 0.4 + d.ph) * 0.15));
+        ctx.globalAlpha = 0.17 + k * 0.75;
+        ctx.fillStyle = d.c;
+        shape(d, d.s * (1 + k * 1.3));
         ctx.restore();
       }
-      raf = ps.length ? requestAnimationFrame(tick) : 0;
+      return busy;
     };
-    const move = (e) => {
-      const now = performance.now();
-      const d = Math.hypot(e.clientX - lx, e.clientY - ly);
-      if (now - last < 40 || d < 14) return;
-      // only over the background, not over buttons, cards or images
-      const el = e.target;
-      if (el.closest && el.closest('a, button, img, video, input, .wcard, .editor, .cbar, .nav-row, .badge-layer, .lightbox, figure')) return;
-      last = now; lx = e.clientX; ly = e.clientY;
-      add(e.clientX, e.clientY, 1, false);
-    };
-    const burst = (e) => add(e.detail.x, e.detail.y, 26, true);
+    const loop = (now) => { draw(now); raf = requestAnimationFrame(loop); };
+    build();
+    if (still) draw(performance.now()); else raf = requestAnimationFrame(loop);
+    const move = (e) => { mx = e.clientX; my = e.clientY; };
+    const leave = () => { mx = -999; my = -999; };
+    const burst = (e) => ds.forEach((d) => {
+      const off = (window.scrollY * 0.22) % CELL;
+      const dd = Math.hypot(d.x - e.detail.x, d.y - off - CELL - e.detail.y);
+      if (dd < 320) d.boost = 1 - dd / 320;
+    });
+    const onScroll = () => { if (still) draw(performance.now()); };
     window.addEventListener('mousemove', move, { passive: true });
-    window.addEventListener('resize', size);
+    document.addEventListener('mouseleave', leave);
+    window.addEventListener('resize', build);
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('sparkle-burst', burst);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('mousemove', move);
-      window.removeEventListener('resize', size);
+      document.removeEventListener('mouseleave', leave);
+      window.removeEventListener('resize', build);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('sparkle-burst', burst);
     };
   }, []);
