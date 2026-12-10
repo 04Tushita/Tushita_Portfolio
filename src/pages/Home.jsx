@@ -198,10 +198,20 @@ function Work() {
         });
       });
     };
-    on();
+    // Every card matches the tallest one, so a card with a shorter headline isn't smaller.
+    const inner = cards.map((c) => c.querySelector('.wcard-in'));
+    const level = () => {
+      inner.forEach((el) => { el.style.minHeight = ''; });
+      const h = Math.max(...inner.map((el) => el.offsetHeight));
+      inner.forEach((el) => { el.style.minHeight = `${Math.ceil(h)}px`; });
+      on();
+    };
+    level();
+    const ro = new ResizeObserver(() => level());
+    ro.observe(ref.current.parentElement);
+    if (document.fonts) document.fonts.ready.then(level);
     window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
+    return () => { window.removeEventListener('scroll', on); ro.disconnect(); };
   }, []);
   return (
     <section id="work" className="wrap sec work" aria-labelledby="work-title">
