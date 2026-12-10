@@ -1252,3 +1252,7 @@ a:active .tk-body { transform: scale(0.88, 0.92) rotate(-4deg); }
   .trail-what { font-size: 15.5px; }
 }
 
+
+/* v6c: the Hiring button stands on its own, no glass box behind it */
+.nav-right { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
+.nav-right .nav-cta { box-shadow: 0 10px 24px -14px rgba(58, 29, 35, 0.55); }
