@@ -315,7 +315,7 @@ function Featured() {
                   <span className="feat-src">{f.source} · {f.date}</span>
                   <h3>{f.title}</h3>
                   <p>{f.note}</p>
-                  <span className="fc-go">{f.square ? 'See the post' : 'Read the feature'} <Arrow dir="up-right" /></span>
+                  <span className="fc-go">{f.square ? 'See the post' : 'Read the article'} <Arrow dir="up-right" /></span>
                 </div>
               </a>
             ))}
