@@ -633,6 +633,15 @@ svg .fn.walk .shape { stroke: var(--ac); stroke-width: 10; }
 .hdr.sh .nav-ind { top: 4px; height: calc(100% - 8px); border-radius: 11px; background: #2e1630; box-shadow: 0 6px 14px -8px rgba(30,10,16,.6); }
 .hdr.sh .prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, #8fa98f, #e9a57e); transform-origin: left; }
 html { scroll-padding-top: 120px !important; }
+/* the More work menu sits above the chapter bar, and its button matches the site's hover */
+.sh-top { position: relative; z-index: 3; }
+.sh-more { z-index: 4; }
+.sh-menu { z-index: 5; }
+.hdr.sh .nav { position: relative; z-index: 1; }
+.sh-cta { background-image: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.38) 50%, transparent 62%); background-size: 260% 100%; background-position: 130% 0; background-repeat: no-repeat; transition: transform .35s var(--ease), box-shadow .35s var(--ease), background-color .3s, background-position .75s var(--ease); }
+.sh-cta:hover, .sh-cta:focus-visible { background-color: #5e1f2c; background-position: -30% 0; transform: translateY(-3px); box-shadow: 0 14px 24px -14px rgba(94,31,44,.8); }
+.sh-cta:active { transform: scale(.97); transition-duration: .1s; }
+@media (prefers-reduced-motion: reduce) { .sh-cta { background-image: none; } .sh-cta:hover { transform: none; } }
 html, body { overflow-x: clip; }
 @media (max-width: 720px) { .hdr.sh .nav a { flex: none; } .sh-name { font-size: 15px; } .sh-back { display: none; } }
 

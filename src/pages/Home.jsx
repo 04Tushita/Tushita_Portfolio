@@ -49,7 +49,7 @@ function Journey() {
         </li>
       </ol>
       <div className="partners">
-        <span className="partners-k">Designed with</span>
+        <span className="partners-k">Designed for</span>
         <ul className="partner-logos">
           {partners.map((it) => <li key={it.name} title={it.note}><OrgLogo it={it} /></li>)}
         </ul>
@@ -226,13 +226,13 @@ function Work() {
   );
 }
 
-const FEAT_MS = 6000;
+const FEAT_MS = 4500;
 
 function Featured() {
   const n = featured.length;
   const track = useRef(null);
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);   // the person pressed pause
+  const [paused, setPaused] = useState(false);   // reduced motion: stays put, dots still work
   const [held, setHeld] = useState(false);       // hovered or focused, so it waits
   const [seen, setSeen] = useState(false);       // only runs while on screen
   const [cycle, setCycle] = useState(0);         // restarts the timer after a manual move
@@ -338,15 +338,6 @@ function Featured() {
               ))}
             </div>
             <span className="fc-count" aria-hidden="true">{String(active + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span>
-            <div className="fc-ctrls">
-              <button className="round-btn fc-play" onClick={() => setPaused((v) => !v)} aria-label={paused ? 'Play the slideshow' : 'Pause the slideshow'}>
-                {paused
-                  ? <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor" /></svg>
-                  : <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3.2" width="2.6" height="9.6" rx="1" fill="currentColor" /><rect x="9.4" y="3.2" width="2.6" height="9.6" rx="1" fill="currentColor" /></svg>}
-              </button>
-              <button className="round-btn" onClick={() => go(active - 1)} aria-label="Previous story"><Arrow dir="left" /></button>
-              <button className="round-btn" onClick={() => go(active + 1)} aria-label="Next story"><Arrow /></button>
-            </div>
           </div>
         </div>
       </Reveal>

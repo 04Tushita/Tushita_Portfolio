@@ -1376,3 +1376,20 @@ a:active .tk-body { transform: scale(0.88, 0.92) rotate(-4deg); }
   .btn-dark:hover, .btn-light:hover, .nav-cta:hover, .cbar-cta:hover, .btn-ghost:hover, .round-btn:hover:not(:disabled), .note-close:hover, .lb-close:hover { transform: none; }
 }
 .btn:hover .arrow:has(path[d^="M8 2.5"]), .btn:focus-visible .arrow:has(path[d^="M8 2.5"]) { transform: translateY(3px); }
+
+/* v7b: carousel dots sit centred under the slide now that the arrows are gone */
+.fc-bar { justify-content: center; gap: 16px; margin-top: 20px; }
+.fc-dot { width: 12px; height: 12px; }
+.fc-dot.on { width: 64px; }
+
+/* v7b: "Open project" has its own hover, on top of the card's */
+.wcard-open { position: relative; }
+.wcard-open:hover, .wcard-open:focus-visible { background-color: var(--tone-glow); color: var(--tone-dark); transform: translateY(-3px) scale(1.04); box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone-glow) 28%, transparent), 0 18px 34px -16px color-mix(in srgb, var(--tone-glow) 70%, black); }
+.wcard-open:hover .arrow, .wcard-open:focus-visible .arrow { transform: translateX(7px); }
+.tone-blush .wcard-open:hover, .tone-blush .wcard-open:focus-visible { background-color: var(--maroon-d); color: var(--ntx); box-shadow: 0 0 0 4px rgba(123, 45, 59, 0.15), 0 18px 34px -16px rgba(94, 31, 44, 0.8); }
+
+/* v7b: the More work menu sits above the chapter bar instead of behind it */
+.cbar-top { position: relative; z-index: 3; }
+.cbar-more { z-index: 4; }
+.cbar-menu { z-index: 5; }
+.cbar-strip { z-index: 1; }
