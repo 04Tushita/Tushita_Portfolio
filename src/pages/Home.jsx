@@ -252,7 +252,8 @@ function Featured() {
     const on = () => {
       clearTimeout(t);
       t = setTimeout(() => {
-        const i = Math.round(el.scrollLeft / el.clientWidth);
+        let i = Math.round(el.scrollLeft / el.clientWidth);
+        if (i >= n) { el.scrollTo({ left: 0, behavior: 'instant' }); i = 0; }
         if (i !== act.current) { act.current = i; setActive(i); setCycle((c) => c + 1); }
       }, 90);
     };
@@ -261,9 +262,11 @@ function Featured() {
   }, []);
 
   const go = (i) => {
-    const k = (i + n) % n;
     const el = track.current;
-    el.scrollTo({ left: k * el.clientWidth, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const behavior = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    // From the last story, keep moving forward onto a copy of the first, then quietly reset.
+    const k = i === n ? 0 : (i + n) % n;
+    el.scrollTo({ left: (i === n ? n : k) * el.clientWidth, behavior });
     act.current = k;
     setActive(k);
     setCycle((c) => c + 1);
@@ -290,16 +293,16 @@ function Featured() {
           onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); } }}
         >
           <div className="fc-track" ref={track} aria-live={running ? 'off' : 'polite'}>
-            {featured.map((f, i) => (
+            {[...featured, featured[0]].map((f, i) => (
               <a
-                key={f.href}
-                className={`fc-slide ${i === active ? 'on' : ''}`}
+                key={i === n ? 'loop' : f.href}
+                className={`fc-slide t${i % n} ${i === active || (i === n && active === 0) ? 'on' : ''}`}
                 href={f.href}
                 target="_blank"
                 rel="noreferrer"
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${i + 1} of ${n}: ${f.title}`}
+                aria-label={`${(i % n) + 1} of ${n}: ${f.title}`}
                 aria-hidden={i !== active}
                 tabIndex={i === active ? 0 : -1}
               >
@@ -308,7 +311,7 @@ function Featured() {
                   <img src={asset(f.thumb)} alt="" loading="lazy" draggable="false" />
                 </div>
                 <div className="fc-text">
-                  <span className="fc-n">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="fc-n">{String((i % n) + 1).padStart(2, '0')}</span>
                   <span className="feat-src">{f.source} · {f.date}</span>
                   <h3>{f.title}</h3>
                   <p>{f.note}</p>
