@@ -14,45 +14,49 @@ const ICONS = {
   book: <><path d="M4 5.5c2.8-.8 5.5-.4 8 1.3 2.5-1.7 5.2-2.1 8-1.3v13c-2.8-.8-5.5-.4-8 1.3-2.5-1.7-5.2-2.1-8-1.3z" /><path d="M12 6.8v13" /></>,
 };
 
-/* A logo if the file exists in public/logos, otherwise the brand-coloured symbol. */
-function Logo2({ it, size = 22 }) {
-  const [logo, setLogo] = useState(true);
-  return logo ? (
-    <img className="j-logo" src={asset(it.logo)} alt="" onError={() => setLogo(false)} />
+/* An official logo, with the brand-coloured symbol as a fallback if the file is missing. */
+function OrgLogo({ it, className = '' }) {
+  const [ok, setOk] = useState(true);
+  return ok ? (
+    <img className={`org-logo ${className}`} src={asset(it.logo)} alt={it.name} onError={() => setOk(false)} />
   ) : (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[it.icon]}</svg>
+    <span className={`org-sym ${className}`} style={{ background: it.color }} role="img" aria-label={it.name}>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[it.icon]}</svg>
+    </span>
   );
 }
 
-/* Then → now → next: a little path with a dot travelling along it. */
+/* My journey so far: where I was, where I am, where I'm headed. */
 function Journey() {
   const then = places[0].items[0], now = places[1].items[0], partners = places[2].items;
   return (
     <div className="journey-wrap">
-      <ol className="journey" aria-label="My path so far">
-        <li className="jstop" style={{ '--c': then.color }}>
-          <span className="jic"><Logo2 it={then} /></span>
-          <span className="jtx"><i>Then</i><b>Software Engineer</b><em>{then.name}</em></span>
+      <p className="journey-k">My journey so far</p>
+      <ol className="journey">
+        <li className="jcard">
+          <span className="jcard-logo"><OrgLogo it={then} /></span>
+          <span className="jcard-when">2024 – 2025 · Before</span>
+          <b>Associate Software Engineer</b>
         </li>
-        <li className="jline" aria-hidden="true"><span /></li>
-        <li className="jstop" style={{ '--c': now.color }}>
-          <span className="jic"><Logo2 it={now} /></span>
-          <span className="jtx"><i>Now</i><b>Design grad student</b><em>{now.name}</em></span>
+        <li className="jarrow" aria-hidden="true">→</li>
+        <li className="jcard">
+          <span className="jcard-logo"><OrgLogo it={now} /></span>
+          <span className="jcard-when">2025 – now · Now</span>
+          <b>Master’s in Graphic &amp; Experience Design</b>
         </li>
-        <li className="jline" aria-hidden="true"><span /></li>
-        <li className="jstop next">
-          <span className="jic">✦</span>
-          <span className="jtx"><i>Next</i><b>Product Designer</b><em>on your team?</em></span>
+        <li className="jarrow" aria-hidden="true">→</li>
+        <li className="jcard next">
+          <span className="jcard-logo"><span className="jnext">✦ Next</span></span>
+          <span className="jcard-when">Looking for</span>
+          <b>A full-time Product Designer role</b>
         </li>
       </ol>
-      <p className="partners">
+      <div className="partners">
         <span className="partners-k">Designed with</span>
-        {partners.map((it) => (
-          <span key={it.name} className="partner" style={{ '--c': it.color }} title={it.note}>
-            <span className="partner-ic"><Logo2 it={it} size={15} /></span>{it.name === 'LAS' ? 'Laboratory for Analytic Sciences' : it.name}
-          </span>
-        ))}
-      </p>
+        <ul className="partner-logos">
+          {partners.map((it) => <li key={it.name} title={it.note}><OrgLogo it={it} /></li>)}
+        </ul>
+      </div>
     </div>
   );
 }
@@ -118,30 +122,51 @@ function Editor({ run, onRun }) {
   );
 }
 
-/* ───────── the arch: her logo shape, in layers that follow the mouse. Click it for sparkles. ───────── */
-const LAYERS = ['var(--maroon)', 'var(--rose)', 'var(--apricot)', 'var(--butter)', 'var(--sage)'];
-function Arch() {
-  const ref = useRef(null);
+/* ───────── "now playing": my projects as a little playlist (I love music) ───────── */
+function Player() {
+  const list = projects.filter((p) => p.thumb);
+  const [i, setI] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [t, setT] = useState(0);
+  const DUR = 6000;
   useEffect(() => {
-    const el = ref.current;
-    const on = (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--px', ((e.clientX - (r.left + r.width / 2)) / window.innerWidth).toFixed(3));
-      el.style.setProperty('--py', ((e.clientY - (r.top + r.height / 2)) / window.innerHeight).toFixed(3));
+    if (!playing || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const start = performance.now() - t * DUR;
+    let raf = 0;
+    const tick = (now) => {
+      const k = (now - start) / DUR;
+      if (k >= 1) { setT(0); setI((v) => (v + 1) % list.length); return; }
+      setT(k);
+      raf = requestAnimationFrame(tick);
     };
-    window.addEventListener('mousemove', on, { passive: true });
-    return () => window.removeEventListener('mousemove', on);
-  }, []);
-  const burst = (e) => window.dispatchEvent(new CustomEvent('sparkle-burst', { detail: { x: e.clientX, y: e.clientY } }));
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing, i]);
+  const go = (d) => { setT(0); setI((v) => (v + d + list.length) % list.length); };
+  const p = list[i];
+  const secs = (x) => `0:${String(Math.round(x)).padStart(2, '0')}`;
   return (
-    <button className="arch" ref={ref} onClick={burst} aria-label="A little arch. Click it.">
-      {LAYERS.map((c, i) => (
-        <span key={c} className="arch-layer" style={{ '--i': i, background: c }} />
-      ))}
-      <span className="arch-face" aria-hidden="true"><i /><i /><b /></span>
-      {[0, 1, 2, 3].map((i) => <span key={i} className={`arch-spark s${i}`} aria-hidden="true" />)}
-      <span className="arch-hint">psst, click me</span>
-    </button>
+    <div className="player" aria-label="My projects, as a playlist">
+      <div className="pl-top"><span className="pl-eq" aria-hidden="true"><i /><i /><i /></span> Now playing · My work</div>
+      <ProjectLink p={p} className="pl-art" key={p.id} aria-label={`Open ${p.title}`}>
+        <img src={asset(p.thumb)} alt="" />
+      </ProjectLink>
+      <div className="pl-meta">
+        <b>{p.title}</b>
+        <span>{p.hook}</span>
+      </div>
+      <div className="pl-bar" aria-hidden="true"><span style={{ width: `${t * 100}%` }} /></div>
+      <div className="pl-time" aria-hidden="true"><span>{secs(t * 6)}</span><span>0:06</span></div>
+      <div className="pl-ctrl">
+        <button onClick={() => go(-1)} aria-label="Previous project"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor" /></svg></button>
+        <button className="pl-play" onClick={() => setPlaying((v) => !v)} aria-label={playing ? 'Pause' : 'Play'}>
+          {playing ? <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" /></svg>
+            : <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>}
+        </button>
+        <button onClick={() => go(1)} aria-label="Next project"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor" /></svg></button>
+      </div>
+      <ProjectLink p={p} className="pl-open">Open this project <Arrow /></ProjectLink>
+    </div>
   );
 }
 
@@ -164,7 +189,7 @@ function Hero() {
                 <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-ghost">Resume <Arrow dir="up-right" /></a>
               </Reveal>
             </div>
-            <Reveal className="hero-art" delay={200}><Arch /></Reveal>
+            <Reveal className="hero-art" delay={200}><Player /></Reveal>
           </div>
           <div className="hero-code" aria-hidden={!dev}>
             <Editor run={dev} onRun={() => setDev(false)} />
@@ -224,40 +249,54 @@ function Catchy({ text }) {
 }
 
 function Card({ p, i }) {
-  const ref = useRef(null);
-  const move = (e) => {
-    const el = ref.current;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    el.style.setProperty('--my', `${e.clientY - r.top}px`);
-  };
   return (
-    <Reveal className={`wcard-wrap ${i % 2 ? 'flip' : ''}`}>
+    <div className={`wcard-wrap ${i % 2 ? 'flip' : ''}`} style={{ top: `calc(110px + ${i * 18}px)` }} data-wcard>
       <ProjectLink p={p} className={`wcard tone-${p.color}`} aria-label={`${p.title}: ${p.hook}`}>
-        <span className="wcard-in" ref={ref} onMouseMove={move}>
+        <span className="wcard-in">
           <span className="wcard-head">
             <span className="wcard-name"><i>{String(i + 1).padStart(2, '0')}</i>{p.title}</span>
             <span className="wcard-line"><Catchy text={p.hook} /></span>
             <span className="wcard-tags">{p.cardTags.map((t) => <span key={t}>{t}</span>)}</span>
+            <span className="wcard-open">{p.comingSoon ? 'Take a peek' : 'Open project'} <Arrow /></span>
           </span>
           <span className="wcard-shot">
             {p.thumb ? <img src={asset(p.thumb)} alt="" loading={i < 2 ? 'eager' : 'lazy'} /> : <AccessCover />}
           </span>
-          <span className="wcard-cursor" aria-hidden="true">{p.comingSoon ? 'Peek' : 'Open'} <Arrow dir="up-right" size={14} /></span>
         </span>
       </ProjectLink>
-    </Reveal>
+    </div>
   );
 }
 
 function Work() {
+  const ref = useRef(null);
+  // As the next card slides up over this one, this one eases back a little.
+  useEffect(() => {
+    const cards = Array.from(ref.current.querySelectorAll('[data-wcard]'));
+    let raf = 0;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        cards.forEach((c, k) => {
+          const next = cards[k + 1];
+          if (!next) return c.style.setProperty('--k', 0);
+          const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
+          c.style.setProperty('--k', Math.max(0, Math.min(1, 1 - (b.top - a.top) / a.height)).toFixed(3));
+        });
+      });
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
+  }, []);
   return (
     <section id="work" className="wrap sec work" aria-labelledby="work-title">
       <Reveal className="sec-head work-head">
         <p className="scribble">a few things I’ve made</p>
         <h2 id="work-title" className="h2">My work</h2>
       </Reveal>
-      <div className="wgrid">
+      <div className="wgrid" ref={ref}>
         {projects.map((p, i) => <Card key={p.id} p={p} i={i} />)}
       </div>
     </section>

@@ -19,12 +19,12 @@ export const profile = {
 // Where she has worked and studied, shown on the home page. To use an official logo, put the file
 // in public/logos/ with the name below; until then a small symbol in the brand colour is shown.
 export const places = [
-  { label: 'Previously engineering at', items: [{ name: 'Tech Mahindra', note: 'Associate Software Engineer', icon: 'code', color: '#c8102e', logo: 'logos/tech-mahindra.svg' }] },
-  { label: 'Currently designing at', items: [{ name: 'NC State University', note: 'Master of Graphic & Experience Design', icon: 'cap', color: '#cc0000', logo: 'logos/nc-state.svg' }] },
+  { label: 'Previously engineering at', items: [{ name: 'Tech Mahindra', note: 'Associate Software Engineer', icon: 'code', color: '#c8102e', logo: 'logos/tech-mahindra.png' }] },
+  { label: 'Currently designing at', items: [{ name: 'NC State University', note: 'Master of Graphic & Experience Design', icon: 'cap', color: '#cc0000', logo: 'logos/nc-state.png' }] },
   { label: 'Designed with', items: [
-    { name: 'LAS', note: 'Laboratory for Analytic Sciences', icon: 'nodes', color: '#24406b', logo: 'logos/las.svg' },
-    { name: 'Museum of Life and Science', note: 'Durham', icon: 'butterfly', color: '#3d7a5a', logo: 'logos/museum.svg' },
-    { name: 'NC State Design Library', note: 'NCSU Libraries', icon: 'book', color: '#8a4b2a', logo: 'logos/ncsu-libraries.svg' },
+    { name: 'LAS', note: 'Laboratory for Analytic Sciences', icon: 'nodes', color: '#24406b', logo: 'logos/las.png' },
+    { name: 'Museum of Life and Science', note: 'Durham', icon: 'butterfly', color: '#3d7a5a', logo: 'logos/museum.png' },
+    { name: 'NC State Design Library', note: 'NCSU Libraries', icon: 'book', color: '#8a4b2a', logo: 'logos/ncsu-libraries.png' },
   ] },
 ];
 
@@ -96,7 +96,7 @@ export const littleThings = [
   { icon: '✈', front: 'Moved across the world', back: 'From India to Raleigh, North Carolina, to study design at NC State.' },
   { icon: '✎', front: 'Teaching assistant', back: 'I’m a TA for GD 400, Advanced Graphic Design Studio, at NC State.' },
   { icon: '◎', front: 'Social media lead', back: 'I was the lead social media content creator for our MGXD program.' },
-  { icon: '♪', front: 'Always singing', back: 'Music is my reset button. I sing whenever I get the chance.' },
+  { icon: '♪', front: 'Always singing', back: 'Music is my reset button. I sing whenever I get the chance, which is why little music notes follow your cursor around this site.' },
   { icon: '∑', front: 'B.Tech in CS (AI & ML)', back: 'Algorithms, machine learning and a lot of debugging at VIT Bhopal.' },
 ];
 

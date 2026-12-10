@@ -40,7 +40,7 @@ function Polaroids() {
           if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
         }}>
         {photos.map((p, i) => (
-          <figure key={p.caption} className={`pola ${i === index ? 'on' : ''}`} style={{ '--r': `${[-3, 2, -1.5, 3, -2.5, 1.5][i % 6]}deg` }}>
+          <figure key={p.caption} aria-label={p.caption} className={`pola ${i === index ? 'on' : ''}`} style={{ '--r': `${[-3, 2, -1.5, 3, -2.5, 1.5][i % 6]}deg` }}>
             <span className="pola-tape" aria-hidden="true" />
             <div className={`pola-img f-${i % 4}`}>
               {p.src ? <img src={asset(p.src)} alt={p.caption} loading="lazy" /> : (
@@ -50,7 +50,6 @@ function Polaroids() {
                 </span>
               )}
             </div>
-            <figcaption>{p.caption}</figcaption>
           </figure>
         ))}
       </div>

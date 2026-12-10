@@ -156,103 +156,65 @@ export function CountUp({ value }) {
   return <span ref={ref}>{n}</span>;
 }
 
-/* A field of tiny doodles (flowers, stars, hearts, little arches) scattered behind the page.
-   They sit quietly at low opacity; when the mouse comes near they bloom, turn and lean away,
-   then settle back. Clicking the arch on the home page makes the ones nearby pop.
-   Static for touch screens and for people who prefer reduced motion. */
-const DOODLE_COLORS = ['#7b2d3b', '#c97b84', '#e9a57e', '#d9a93e', '#7f9a83'];
-const KINDS = ['flower', 'star', 'heart', 'arch', 'flower', 'star', 'dot'];
+/* Music notes. The background stays plain; when the mouse moves over empty background
+   (not over text, pictures, buttons or cards), a few little notes float up and fade away.
+   A nod to my love of singing. Off for touch screens and for reduced motion. */
+const NOTE_COLORS = ['#7b2d3b', '#c97b84', '#e9a57e', '#c98a2e', '#6d8f74'];
+const GLYPHS = ['♪', '♫', '♩', '♬'];
+const NOT_BACKGROUND = 'a, button, input, textarea, select, img, video, svg, canvas, figure, p, h1, h2, h3, h4, li, dt, dd, blockquote, label, .pill, .wcard, .player, .editor, .cbar, .nav-row, .note-layer, .lightbox, .foot-card, .thing, .pola, .jcard, .sides, .cs-hero-card, .zoomable, .vid, .toggle, .cs-viz, .cs-themes, .story-stage';
 export function Sparkles() {
   const ref = useRef(null);
   useEffect(() => {
+    if (!window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const cv = ref.current;
     const ctx = cv.getContext('2d');
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const hover = window.matchMedia('(hover: hover)').matches;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const CELL = 118, R = 150;
-    let w = 0, h = 0, ds = [], raf = 0, mx = -999, my = -999, t0 = performance.now();
-    const rnd = (a, b) => a + Math.random() * (b - a);
-    const build = () => {
-      w = window.innerWidth; h = window.innerHeight;
-      cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ds = [];
-      const cols = Math.ceil(w / CELL) + 1, rows = Math.ceil(h / CELL) + 2;
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-        if (Math.random() < 0.18) continue;
-        ds.push({ x: c * CELL + rnd(14, CELL - 14), y: r * CELL + rnd(14, CELL - 14), s: rnd(5, 9), rot: rnd(0, 6.28), ph: rnd(0, 6.28),
-          kind: KINDS[(Math.random() * KINDS.length) | 0], c: DOODLE_COLORS[(Math.random() * DOODLE_COLORS.length) | 0], k: 0, boost: 0 });
-      }
-    };
-    const shape = (d, size) => {
-      ctx.beginPath();
-      if (d.kind === 'flower') {
-        for (let i = 0; i < 5; i++) { const a = (i / 5) * 6.283; ctx.moveTo(Math.cos(a) * size * 0.62 + size * 0.42, Math.sin(a) * size * 0.62); ctx.arc(Math.cos(a) * size * 0.62, Math.sin(a) * size * 0.62, size * 0.42, 0, 6.283); }
-        ctx.fill();
-        ctx.beginPath(); ctx.fillStyle = '#f5ede4'; ctx.arc(0, 0, size * 0.3, 0, 6.283); ctx.fill();
-      } else if (d.kind === 'star') {
-        const r = size * 1.15;
-        ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * 0.15, -r * 0.15, r, 0); ctx.quadraticCurveTo(r * 0.15, r * 0.15, 0, r);
-        ctx.quadraticCurveTo(-r * 0.15, r * 0.15, -r, 0); ctx.quadraticCurveTo(-r * 0.15, -r * 0.15, 0, -r); ctx.fill();
-      } else if (d.kind === 'heart') {
-        const r = size * 0.95;
-        ctx.moveTo(0, r * 0.9); ctx.bezierCurveTo(-r * 1.3, 0, -r * 0.7, -r * 1.05, 0, -r * 0.35); ctx.bezierCurveTo(r * 0.7, -r * 1.05, r * 1.3, 0, 0, r * 0.9); ctx.fill();
-      } else if (d.kind === 'arch') {
-        const r = size * 0.85;
-        ctx.moveTo(-r, r); ctx.lineTo(-r, 0); ctx.arc(0, 0, r, Math.PI, 0); ctx.lineTo(r, r); ctx.closePath(); ctx.fill();
-      } else {
-        ctx.arc(0, 0, size * 0.35, 0, 6.283); ctx.arc(size * 0.9, -size * 0.5, size * 0.22, 0, 6.283); ctx.fill();
-      }
-    };
-    const draw = (now) => {
-      const time = (now - t0) / 1000;
+    let w = 0, h = 0, raf = 0, last = 0, lx = 0, ly = 0;
+    const notes = [];
+    const size = () => { w = window.innerWidth; h = window.innerHeight; cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size();
+    const tick = () => {
       ctx.clearRect(0, 0, w, h);
-      const off = (window.scrollY * 0.22) % CELL;
-      let busy = false;
-      for (const d of ds) {
-        const y = d.y - off - CELL;
-        const dx = d.x - mx, dy = y - my, dist = Math.hypot(dx, dy);
-        const target = hover && dist < R ? 1 - dist / R : 0;
-        d.k += (target - d.k) * 0.12;
-        d.boost *= 0.94;
-        const k = Math.min(1, d.k + d.boost);
-        if (k > 0.01 || d.boost > 0.01) busy = true;
-        const push = k * 16 / Math.max(dist, 1);
-        const bob = still ? 0 : Math.sin(time * 0.8 + d.ph) * 2.5;
+      for (let k = notes.length - 1; k >= 0; k--) {
+        const n = notes[k];
+        n.life++;
+        const t = n.life / n.max;
+        if (t >= 1) { notes.splice(k, 1); continue; }
+        n.x += n.vx + Math.sin(n.life * 0.08 + n.ph) * 0.35;
+        n.y += n.vy;
         ctx.save();
-        ctx.translate(d.x + dx * push, y + dy * push + bob);
-        ctx.rotate(d.rot + k * 1.6 + (still ? 0 : Math.sin(time * 0.4 + d.ph) * 0.15));
-        ctx.globalAlpha = 0.17 + k * 0.75;
-        ctx.fillStyle = d.c;
-        shape(d, d.s * (1 + k * 1.3));
+        ctx.globalAlpha = t < 0.15 ? t / 0.15 : 1 - (t - 0.15) / 0.85;
+        ctx.translate(n.x, n.y);
+        ctx.rotate(n.rot + Math.sin(n.life * 0.05) * 0.2);
+        ctx.fillStyle = n.c;
+        ctx.font = `600 ${n.s}px "Segoe UI Symbol", "Apple Symbols", "Noto Music", "DejaVu Sans", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(n.g, 0, 0);
         ctx.restore();
       }
-      return busy;
+      raf = notes.length ? requestAnimationFrame(tick) : 0;
     };
-    const loop = (now) => { draw(now); raf = requestAnimationFrame(loop); };
-    build();
-    if (still) draw(performance.now()); else raf = requestAnimationFrame(loop);
-    const move = (e) => { mx = e.clientX; my = e.clientY; };
-    const leave = () => { mx = -999; my = -999; };
-    const burst = (e) => ds.forEach((d) => {
-      const off = (window.scrollY * 0.22) % CELL;
-      const dd = Math.hypot(d.x - e.detail.x, d.y - off - CELL - e.detail.y);
-      if (dd < 320) d.boost = 1 - dd / 320;
-    });
-    const onScroll = () => { if (still) draw(performance.now()); };
+    const add = (x, y) => {
+      notes.push({ x: x + (Math.random() - 0.5) * 16, y: y + (Math.random() - 0.5) * 10, vx: (Math.random() - 0.5) * 0.5, vy: -0.6 - Math.random() * 0.6,
+        s: 16 + Math.random() * 12, rot: (Math.random() - 0.5) * 0.5, ph: Math.random() * 6, life: 0, max: 70 + Math.random() * 30,
+        g: GLYPHS[(Math.random() * GLYPHS.length) | 0], c: NOTE_COLORS[(Math.random() * NOTE_COLORS.length) | 0] });
+      if (notes.length > 40) notes.shift();
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const move = (e) => {
+      const now = performance.now();
+      if (now - last < 110 || Math.hypot(e.clientX - lx, e.clientY - ly) < 26) return;
+      if (!e.target.closest || e.target.closest(NOT_BACKGROUND)) return;
+      last = now; lx = e.clientX; ly = e.clientY;
+      add(e.clientX, e.clientY);
+    };
     window.addEventListener('mousemove', move, { passive: true });
-    document.addEventListener('mouseleave', leave);
-    window.addEventListener('resize', build);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('sparkle-burst', burst);
+    window.addEventListener('resize', size);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('mousemove', move);
-      document.removeEventListener('mouseleave', leave);
-      window.removeEventListener('resize', build);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('sparkle-burst', burst);
+      window.removeEventListener('resize', size);
     };
   }, []);
   return <canvas ref={ref} className="sparkles" aria-hidden="true" />;
