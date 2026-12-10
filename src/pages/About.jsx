@@ -158,7 +158,7 @@ export default function About() {
           <Reveal as="p" className="scribble">hey there!</Reveal>
           <Reveal as="h1" className="about-title" delay={60}>I’m <span className="s">Tushita</span>.</Reveal>
           <Reveal as="p" className="about-lead" delay={120}>
-            Engineer turned designer, living in Raleigh, North Carolina.
+            Engineer turned designer, now studying design at NC State.
           </Reveal>
           <Reveal as="p" className="about-short" delay={180}>
             I spent my first job writing code at Tech Mahindra, then moved across the world to study design at NC State.
@@ -167,7 +167,7 @@ export default function About() {
         </div>
         <Reveal className="about-portrait" delay={150}>
           <div className="arch-photo big"><span>Photo soon</span></div>
-          <span className="arch-tag a">Raleigh, NC</span>
+          <span className="arch-tag a">MGXD ’27</span>
           <span className="arch-tag b">{profile.availability}</span>
           <span className="arch-doodle" aria-hidden="true">✿</span>
         </Reveal>
@@ -226,6 +226,10 @@ export default function About() {
           </div>
         </Reveal>
       </section>
+
+      <Reveal as="p" className="wrap made-by">
+        <span className="scribble">p.s.</span> I designed and built this site myself, from the first sketch to the last line of code.
+      </Reveal>
     </div>
   );
 }

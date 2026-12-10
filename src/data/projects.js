@@ -25,7 +25,7 @@ export const projects = [
     cover: m('cover.webp'),
     type: 'AI · Enterprise UX',
     year: '2026',
-    color: 'rose',
+    color: 'navy',
     cardTags: ['AI', 'Enterprise UX', 'with LAS'],
     meta: {
       Role: 'UX Research • UX Design • UI Design',
@@ -297,7 +297,7 @@ export const projects = [
     cover: b('cover.webp'),
     type: 'Immersive · Spatial',
     year: '2025',
-    color: 'sage',
+    color: 'teal',
     cardTags: ['Immersive', 'Spatial', 'Museum'],
     meta: {
       Role: 'Research • UI Design • 3D Design',
@@ -430,7 +430,7 @@ export const projects = [
     cover: l('cover.webp'),
     type: 'UX research',
     year: '2025',
-    color: 'ochre',
+    color: 'violet',
     cardTags: ['UX research', '10 methods'],
     meta: {
       Role: 'UX Research',

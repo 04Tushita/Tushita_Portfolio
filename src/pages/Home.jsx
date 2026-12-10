@@ -21,34 +21,31 @@ function OrgLogo({ it, className = '' }) {
     <img className={`org-logo ${className}`} src={asset(it.logo)} alt={it.name} onError={() => setOk(false)} />
   ) : (
     <span className={`org-sym ${className}`} style={{ background: it.color }} role="img" aria-label={it.name}>
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[it.icon]}</svg>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[it.icon]}</svg>
     </span>
   );
 }
 
-/* My journey so far: where I was, where I am, where I'm headed. */
+/* My journey so far: a thin line with three stops, read top to bottom. No boxes. */
 function Journey() {
   const then = places[0].items[0], now = places[1].items[0], partners = places[2].items;
   return (
     <div className="journey-wrap">
-      <p className="journey-k">My journey so far</p>
-      <ol className="journey">
-        <li className="jcard">
-          <span className="jcard-logo"><OrgLogo it={then} /></span>
-          <span className="jcard-when">2024 – 2025 · Before</span>
-          <b>Associate Software Engineer</b>
+      <ol className="trail" aria-label="My journey so far">
+        <li className="trail-stop">
+          <span className="trail-dot" aria-hidden="true" />
+          <span className="trail-when">Previously · 2024 – 2025</span>
+          <span className="trail-what">Associate Software Engineer at <OrgLogo it={then} className="inline" /></span>
         </li>
-        <li className="jarrow" aria-hidden="true">→</li>
-        <li className="jcard">
-          <span className="jcard-logo"><OrgLogo it={now} /></span>
-          <span className="jcard-when">2025 – now · Now</span>
-          <b>Master’s in Graphic &amp; Experience Design</b>
+        <li className="trail-stop">
+          <span className="trail-dot" aria-hidden="true" />
+          <span className="trail-when">Currently · 2025 – now</span>
+          <span className="trail-what">Master’s in Graphic &amp; Experience Design at <OrgLogo it={now} className="inline" /></span>
         </li>
-        <li className="jarrow" aria-hidden="true">→</li>
-        <li className="jcard next">
-          <span className="jcard-logo"><span className="jnext">✦ Next</span></span>
-          <span className="jcard-when">Looking for</span>
-          <b>A full-time Product Designer role</b>
+        <li className="trail-stop next">
+          <span className="trail-dot" aria-hidden="true" />
+          <span className="trail-when">Next</span>
+          <span className="trail-what">Looking for a full-time <span className="trail-hl">Product Designer</span> role ✦</span>
         </li>
       </ol>
       <div className="partners">
@@ -61,155 +58,71 @@ function Journey() {
   );
 }
 
-/* ───────── developer view: the same intro, as code ───────── */
-const CODE = `const tushita = {
-  name: "Tushita Kaul",
-  role: "Product & UX Designer",
-  before: "Software Engineer @ Tech Mahindra",
-  now: "MGXD @ NC State",
-  designs: ["AI tools", "enterprise UX", "research"],
-  prototypes: ["Figma", "HTML/CSS/JS", "React"],
-  status: "open to full-time roles",
-};
-
-export default <Portfolio {...tushita} />;`;
-
-function highlight(src) {
-  return src.split(/("[^"]*"|\b(?:const|export|default)\b|<\/?\w+|\/>|\b\w+(?=:)|[{}[\],;=.])/g).map((part, i) => {
-    if (!part) return null;
-    let c = '';
-    if (part.startsWith('"')) c = 'c-str';
-    else if (/^(const|export|default)$/.test(part)) c = 'c-kw';
-    else if (part.startsWith('<') || part === '/>') c = 'c-tag';
-    else if (/^\w+$/.test(part) && src.includes(part + ':')) c = 'c-key';
-    else if (/^[{}[\],;=.]$/.test(part)) c = 'c-pun';
-    return c ? <span key={i} className={c}>{part}</span> : part;
-  });
-}
-
-function Editor({ run, onRun }) {
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (!run) return setN(0);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return setN(CODE.length);
-    let i = 0;
-    const id = setInterval(() => {
-      i += 3;
-      setN(Math.min(i, CODE.length));
-      if (i >= CODE.length) clearInterval(id);
-    }, 14);
-    return () => clearInterval(id);
-  }, [run]);
-  const lines = CODE.slice(0, n).split('\n');
+/* ───────── a wall of pattern tiles that keep turning, one at a time. Hover one to spin it. ───────── */
+const PAL = [
+  ['#7b2d3b', '#f2d4d1'], ['#e9a57e', '#fdf8f3'], ['#f0cf7e', '#7b2d3b'], ['#8fa98f', '#fdf8f3'],
+  ['#fdf8f3', '#c97b84'], ['#c97b84', '#fdf8f3'], ['#3a1d23', '#f0cf7e'], ['#f7dccb', '#7b2d3b'],
+];
+function Motif({ m, c }) {
+  const [bg, fg] = c;
+  const shapes = {
+    arch: <path d="M20 100V55a30 30 0 0 1 60 0v45z" fill={fg} />,
+    quarter: <><path d="M0 0h50a50 50 0 0 1-50 50z" fill={fg} /><path d="M100 100H50a50 50 0 0 1 50-50z" fill={fg} /></>,
+    flower: <>{[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cx="50" cy="28" rx="13" ry="20" fill={fg} transform={`rotate(${r} 50 50)`} />)}<circle cx="50" cy="50" r="10" fill={bg} /></>,
+    half: <><path d="M0 50a50 50 0 0 1 100 0z" fill={fg} /><circle cx="50" cy="75" r="12" fill={fg} /></>,
+    note: <><ellipse cx="38" cy="70" rx="15" ry="11" fill={fg} transform="rotate(-20 38 70)" /><rect x="49" y="20" width="7" height="50" rx="3.5" fill={fg} /><path d="M56 20c14 4 20 12 18 24-3-8-9-12-18-14z" fill={fg} /></>,
+    star: <path d="M50 8c4 30 12 38 42 42-30 4-38 12-42 42-4-30-12-38-42-42 30-4 38-12 42-42z" fill={fg} />,
+    dots: <>{[22, 50, 78].map((x) => [22, 50, 78].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r="8" fill={fg} />))}</>,
+    wave: <path d="M0 40q25-25 50 0t50 0v20q-25 25-50 0t-50 0z" fill={fg} />,
+  };
   return (
-    <div className="editor" aria-label="My introduction, written as code">
-      <div className="ed-bar">
-        <span className="ed-dots"><i /><i /><i /></span>
-        <span className="ed-tab">tushita.jsx</span>
-        <button className="ed-run" onClick={onRun}>▶ Run it</button>
-      </div>
-      <pre className="ed-code">
-        <code>
-          {lines.map((ln, k) => (
-            <span className="ed-line" key={k}>
-              <i>{k + 1}</i>
-              <span>{highlight(ln)}{k === lines.length - 1 && <span className="caret" aria-hidden="true" />}</span>
-            </span>
-          ))}
-        </code>
-      </pre>
-    </div>
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <rect width="100" height="100" fill={bg} />
+      {shapes[m]}
+    </svg>
   );
 }
-
-/* ───────── "now playing": my projects as a little playlist (I love music) ───────── */
-function Player() {
-  const list = projects.filter((p) => p.thumb);
-  const [i, setI] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const [t, setT] = useState(0);
-  const DUR = 6000;
+const MOTIFS = ['arch', 'quarter', 'flower', 'half', 'note', 'star', 'dots', 'wave'];
+function Tiles() {
+  const N = 12;
+  const [tiles, setTiles] = useState(() => Array.from({ length: N }, (_, i) => ({ m: MOTIFS[(i * 3) % MOTIFS.length], c: (i * 5) % PAL.length, r: (i % 4) * 90 })));
+  const turn = (i) => setTiles((ts) => ts.map((t, k) => (k === i ? { m: MOTIFS[(MOTIFS.indexOf(t.m) + 1 + ((k * 7) % 3)) % MOTIFS.length], c: (t.c + 3) % PAL.length, r: t.r + 90 } : t)));
   useEffect(() => {
-    if (!playing || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const start = performance.now() - t * DUR;
-    let raf = 0;
-    const tick = (now) => {
-      const k = (now - start) / DUR;
-      if (k >= 1) { setT(0); setI((v) => (v + 1) % list.length); return; }
-      setT(k);
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [playing, i]);
-  const go = (d) => { setT(0); setI((v) => (v + d + list.length) % list.length); };
-  const p = list[i];
-  const secs = (x) => `0:${String(Math.round(x)).padStart(2, '0')}`;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let k = 0;
+    const order = [0, 5, 10, 7, 2, 9, 4, 11, 6, 1, 8, 3];
+    const id = setInterval(() => { turn(order[k % N]); k++; }, 900);
+    return () => clearInterval(id);
+  }, []);
   return (
-    <div className="player" aria-label="My projects, as a playlist">
-      <div className="pl-top"><span className="pl-eq" aria-hidden="true"><i /><i /><i /></span> Now playing · My work</div>
-      <ProjectLink p={p} className="pl-art" key={p.id} aria-label={`Open ${p.title}`}>
-        <img src={asset(p.thumb)} alt="" />
-      </ProjectLink>
-      <div className="pl-meta">
-        <b>{p.title}</b>
-        <span>{p.hook}</span>
-      </div>
-      <div className="pl-bar" aria-hidden="true"><span style={{ width: `${t * 100}%` }} /></div>
-      <div className="pl-time" aria-hidden="true"><span>{secs(t * 6)}</span><span>0:06</span></div>
-      <div className="pl-ctrl">
-        <button onClick={() => go(-1)} aria-label="Previous project"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor" /></svg></button>
-        <button className="pl-play" onClick={() => setPlaying((v) => !v)} aria-label={playing ? 'Pause' : 'Play'}>
-          {playing ? <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" /></svg>
-            : <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>}
-        </button>
-        <button onClick={() => go(1)} aria-label="Next project"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor" /></svg></button>
-      </div>
-      <ProjectLink p={p} className="pl-open">Open this project <Arrow /></ProjectLink>
+    <div className="tiles" aria-hidden="true">
+      {tiles.map((t, i) => (
+        <span key={i} className="tile" style={{ transform: `rotate(${t.r}deg)` }} onMouseEnter={() => turn(i)}>
+          <Motif m={t.m} c={PAL[t.c]} />
+        </span>
+      ))}
     </div>
   );
 }
 
 function Hero() {
-  const [dev, setDev] = useState(false);
   return (
-    <section className={`hero ${dev ? 'is-dev' : ''}`} aria-label="Introduction">
+    <section className="hero" aria-label="Introduction">
       <div className="wrap hero-in">
-        <div className="hero-stage">
-          <div className="hero-design" aria-hidden={dev}>
-            <div className="hero-text">
-              <Reveal as="p" className="hero-hi scribble">glad you’re here! <span aria-hidden="true">✿</span></Reveal>
-              <Reveal as="h1" className="hero-title" delay={60}>I’m <span className="hero-name">Tushita Kaul</span></Reveal>
-              <Reveal as="p" className="intro" delay={120}>
-                A product designer with an engineer’s brain, making <span className="hl">AI</span> and <span className="hl hl2">enterprise tools</span> feel <span className="hl hl3">simple</span>.
-              </Reveal>
-              <Reveal delay={180}><Journey /></Reveal>
-              <Reveal className="hero-ctas" delay={240}>
-                <a href="#work" className="btn btn-dark">See my work <Arrow dir="down" /></a>
-                <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-ghost">Resume <Arrow dir="up-right" /></a>
-              </Reveal>
-            </div>
-            <Reveal className="hero-art" delay={200}><Player /></Reveal>
+        <div className="hero-design">
+          <div className="hero-text">
+            <Reveal as="p" className="hero-hi scribble">glad you’re here! <span aria-hidden="true">✿</span></Reveal>
+            <Reveal as="h1" className="hero-title" delay={60}>I’m <span className="hero-name">Tushita Kaul</span></Reveal>
+            <Reveal as="p" className="intro" delay={120}>
+              A product designer with an engineer’s brain, making <span className="hl">AI</span> and <span className="hl hl2">enterprise tools</span> feel <span className="hl hl3">simple</span>.
+            </Reveal>
+            <Reveal delay={180}><Journey /></Reveal>
+            <Reveal className="hero-ctas" delay={240}>
+              <a href="#work" className="btn btn-dark" onClick={(e) => { e.preventDefault(); document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' }); }}>See my work <Arrow dir="down" /></a>
+            </Reveal>
           </div>
-          <div className="hero-code" aria-hidden={!dev}>
-            <Editor run={dev} onRun={() => setDev(false)} />
-          </div>
+          <Reveal className="hero-art" delay={200}><Tiles /></Reveal>
         </div>
-
-        <Reveal className="hero-controls" delay={320}>
-          <div className="toggle" role="radiogroup" aria-label="View this introduction as">
-            <span className="toggle-thumb" style={{ transform: dev ? 'translateX(100%)' : 'none' }} />
-            <button role="radio" aria-checked={!dev} className={!dev ? 'on' : ''} onClick={() => setDev(false)}>
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13l2.5-.5L13 5 11 3 3.5 10.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>
-              Designer view
-            </button>
-            <button role="radio" aria-checked={dev} className={dev ? 'on' : ''} onClick={() => setDev(true)}>
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              Developer view
-            </button>
-          </div>
-          <span className="hint">{dev ? '↳ Same intro, compiled differently.' : '↳ Flip it. I speak both.'}</span>
-        </Reveal>
       </div>
     </section>
   );
@@ -304,17 +217,15 @@ function Work() {
 }
 
 function Featured() {
+  const wide = featured.filter((f) => !f.square), square = featured.filter((f) => f.square);
   return (
     <section id="featured" className="wrap sec" aria-labelledby="feat-title">
-      <Reveal className="sec-head row">
-        <div>
-          <p className="scribble">in the news-ish</p>
-          <h2 id="feat-title" className="h2">Where my work has <span className="s">shown up</span>.</h2>
-        </div>
-        <p className="lede">NC State has written about two of these projects.</p>
+      <Reveal className="sec-head">
+        <p className="scribble">in the news-ish</p>
+        <h2 id="feat-title" className="h2">Where my work has <span className="s">shown up</span>.</h2>
       </Reveal>
       <div className="feat-grid">
-        {featured.map((f, i) => (
+        {wide.map((f, i) => (
           <Reveal key={f.href} delay={i * 100}>
             <a className="feat" href={f.href} target="_blank" rel="noreferrer">
               <div className="feat-img"><img src={asset(f.thumb)} alt="" loading="lazy" /></div>
@@ -326,6 +237,19 @@ function Featured() {
           </Reveal>
         ))}
       </div>
+      {square.map((f) => (
+        <Reveal key={f.href}>
+          <a className="feat feat-sq" href={f.href} target="_blank" rel="noreferrer">
+            <div className="feat-sq-img"><img src={asset(f.thumb)} alt="NC State MGXD student spotlight graphic of Tushita Kaul" loading="lazy" /></div>
+            <div className="feat-sq-text">
+              <span className="feat-src">{f.source} · {f.date}</span>
+              <h3>{f.title}</h3>
+              <p>{f.note}</p>
+              <span className="feat-go">See the post <Arrow dir="up-right" /></span>
+            </div>
+          </a>
+        </Reveal>
+      ))}
     </section>
   );
 }

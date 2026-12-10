@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { profile, badge, featured } from '../data/profile';
 import { projects } from '../data/projects';
-import { Arrow, LocalTime, Reveal } from './ui';
+import { Arrow, Reveal } from './ui';
 import Logo from './Logo';
 import { asset } from '../lib/asset';
 
@@ -60,7 +60,7 @@ function Badge({ open, onClose }) {
           <span className="env-seal"><Logo size={26} /></span>
         </div>
         <article className="letter">
-          <span className="stamp" aria-hidden="true"><Logo size={30} /><i>Raleigh · NC</i></span>
+          <span className="stamp" aria-hidden="true"><Logo size={30} /><i>Hello!</i></span>
           <p className="letter-hi">Dear hiring team,</p>
           <p className="letter-p">{badge.pitch}</p>
           <p className="letter-p"><b>I’m looking for:</b> {badge.lookingFor}</p>
@@ -102,6 +102,13 @@ export function Nav() {
   const links = useRef(null);
   const { pathname } = useLocation();
   const onCase = pathname.startsWith('/work/');
+  // On the home page, jump to the section directly (a link to the same #hash would do nothing).
+  const goTo = (e, id) => {
+    const el = pathname === '/' && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     let last = window.scrollY;
@@ -143,13 +150,12 @@ export function Nav() {
             </Link>
             <nav className="nav-links" aria-label="Primary" ref={links}>
               <span className="nav-ind" style={ind ? { transform: `translateX(${ind.x}px)`, width: ind.w, opacity: 1 } : { opacity: 0 }} />
-              <Link to="/#work" data-k="work" className={`${sec === 'work' ? 'on' : ''}`}>Work</Link>
-              <Link to="/#featured" data-k="featured" className={`${sec === 'featured' ? 'on' : ''} hide-sm`}>Featured</Link>
+              <Link to="/#work" data-k="work" className={`${sec === 'work' ? 'on' : ''}`} onClick={(e) => goTo(e, 'work')}>Work</Link>
+              <Link to="/#featured" data-k="featured" className={`${sec === 'featured' ? 'on' : ''} hide-sm`} onClick={(e) => goTo(e, 'featured')}>Featured</Link>
               <Link to="/about" data-k="about" className={`${sec === 'about' ? 'on' : ''}`}>About</Link>
               <a href={profile.resume} target="_blank" rel="noreferrer" className="hide-sm">Resume <Arrow dir="up-right" size={12} /></a>
             </nav>
             <div className="nav-right">
-              <span className="nav-clock"><i className="dot" /> Raleigh · <LocalTime timeZone={profile.timezone} /></span>
               <button className="nav-cta" onClick={() => setOpen(true)}>
                 <span className="nav-env" aria-hidden="true"><svg viewBox="0 0 22 18" width="22" height="18"><rect x="1" y="2" width="20" height="14" rx="3" fill="#fdf8f3" stroke="#7b2d3b" strokeWidth="1.4" /><path d="M2.5 4.5l8.5 6 8.5-6" fill="none" stroke="#7b2d3b" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg><i /></span>
                 <span>Hiring? Open my note</span>
@@ -169,10 +175,10 @@ export function Footer() {
     <footer className="footer" id="contact">
       <div className="wrap">
         <div className="foot-card">
-          <span className="foot-peek" aria-hidden="true"><span className="fp-arch" /><span className="fp-face"><i /><i /><b /></span><span className="fp-hand" /></span>
+          <span className="foot-peek foot-peek-logo" aria-hidden="true"><Logo size={84} /></span>
           <Reveal className="foot-top">
             <p className="scribble light">say hi!</p>
-            <h2 className="footer-title">Let’s make something <span className="s">lovely</span> together.</h2>
+            <h2 className="footer-title">Have a role in mind? <span className="s">Let’s talk.</span></h2>
             <p className="footer-lede">I’m looking for my first full-time product design role. If your team builds tools for complex work, I’d love to chat.</p>
             <div className="footer-actions">
               <a href={`mailto:${profile.email}`} className="btn btn-light">Email me <Arrow /></a>
@@ -188,7 +194,7 @@ export function Footer() {
             ))}
             <a href={profile.resume} target="_blank" rel="noreferrer" className="u-link">Resume <Arrow dir="up-right" size={12} /></a>
           </div>
-          <p className="footer-meta">Designed &amp; built by me in Raleigh, NC · <LocalTime timeZone={profile.timezone} /> here right now</p>
+          <p className="footer-meta">© {new Date().getFullYear()} Tushita Kaul</p>
         </div>
       </div>
     </footer>

@@ -4,7 +4,7 @@ export const profile = {
   name: 'Tushita Kaul',
   first: 'Tushita',
   role: 'Product & UX Designer',
-  location: 'Raleigh, NC',
+  location: 'North Carolina',
   timezone: 'America/New_York',
   email: 'tushitakaul04@gmail.com',
   resume: 'https://drive.google.com/file/d/1vhreGv1FomimCEWrwvKZPIEP8FFatQdM/view?usp=sharing',
@@ -37,7 +37,6 @@ export const badge = {
     ['Before', 'Associate Software Engineer, Tech Mahindra'],
     ['Degree', 'B.Tech, Computer Science (AI & ML)'],
     ['Also', 'Teaching Assistant, GD 400'],
-    ['Based in', 'Raleigh, North Carolina'],
   ],
   strengths: ['User research & synthesis', 'AI & enterprise UX', 'Prototyping, in Figma and in code', 'Clean developer handoff'],
 };
@@ -74,6 +73,15 @@ export const featured = [
     thumb: 'work/featured/college-of-design.webp',
     project: 'design-library',
   },
+  {
+    source: 'NC State MGXD · Instagram',
+    date: 'November 13, 2026',
+    title: 'Student Spotlight: Tushita Kaul',
+    note: 'My program’s spotlight on going from software engineering at Tech Mahindra to design, and working with LAS on high-stakes user needs.',
+    href: 'https://www.instagram.com/p/Dfs5DFeDb1h/',
+    thumb: 'work/featured/mgxd-instagram.webp',
+    square: true,
+  },
 ];
 
 // About page: the engineer / designer slider.
@@ -93,7 +101,7 @@ export const workingWithMe = [
 // About page: little things about me (flip cards). Front: a word and a doodle; back: one line.
 export const littleThings = [
   { icon: '</>', front: 'Ex-software engineer', back: 'I wrote production code at Tech Mahindra before switching to design, so I still read the code behind the screen.' },
-  { icon: '✈', front: 'Moved across the world', back: 'From India to Raleigh, North Carolina, to study design at NC State.' },
+  { icon: '✈', front: 'Moved across the world', back: 'From Hyderabad, India, all the way to North Carolina to study design at NC State.' },
   { icon: '✎', front: 'Teaching assistant', back: 'I’m a TA for GD 400, Advanced Graphic Design Studio, at NC State.' },
   { icon: '◎', front: 'Social media lead', back: 'I was the lead social media content creator for our MGXD program.' },
   { icon: '♪', front: 'Always singing', back: 'Music is my reset button. I sing whenever I get the chance, which is why little music notes follow your cursor around this site.' },
@@ -120,7 +128,7 @@ export const photos = [
   { caption: 'Studio days at NC State' },
   { caption: 'Presenting SpecSight' },
   { caption: 'Team Merlin' },
-  { caption: 'Around Raleigh' },
+  { caption: 'Around town' },
   { caption: 'Back home' },
   { caption: 'Mid-song' },
 ];
