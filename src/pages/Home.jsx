@@ -226,40 +226,130 @@ function Work() {
   );
 }
 
+const FEAT_MS = 6000;
+
 function Featured() {
-  const wide = featured.filter((f) => !f.square), square = featured.filter((f) => f.square);
+  const n = featured.length;
+  const track = useRef(null);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);   // the person pressed pause
+  const [held, setHeld] = useState(false);       // hovered or focused, so it waits
+  const [seen, setSeen] = useState(false);       // only runs while on screen
+  const [cycle, setCycle] = useState(0);         // restarts the timer after a manual move
+  const act = useRef(0);
+
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) setPaused(true);
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 });
+    io.observe(track.current);
+    return () => io.disconnect();
+  }, []);
+
+  // Keep the dots in step when someone swipes or scrolls the track themselves.
+  useEffect(() => {
+    const el = track.current;
+    let t = 0;
+    const on = () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const i = Math.round(el.scrollLeft / el.clientWidth);
+        if (i !== act.current) { act.current = i; setActive(i); setCycle((c) => c + 1); }
+      }, 90);
+    };
+    el.addEventListener('scroll', on, { passive: true });
+    return () => { el.removeEventListener('scroll', on); clearTimeout(t); };
+  }, []);
+
+  const go = (i) => {
+    const k = (i + n) % n;
+    const el = track.current;
+    el.scrollTo({ left: k * el.clientWidth, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    act.current = k;
+    setActive(k);
+    setCycle((c) => c + 1);
+  };
+
+  const running = !paused && !held && seen;
+
   return (
     <section id="featured" className="wrap sec" aria-labelledby="feat-title">
       <Reveal className="sec-head">
         <p className="scribble">in the news-ish</p>
         <h2 id="feat-title" className="h2">Where my work has <span className="s">shown up</span>.</h2>
       </Reveal>
-      <div className="feat-grid">
-        {wide.map((f, i) => (
-          <Reveal key={f.href} delay={i * 100}>
-            <a className="feat" href={f.href} target="_blank" rel="noreferrer">
-              <div className="feat-img"><img src={asset(f.thumb)} alt="" loading="lazy" /></div>
-              <span className="feat-src">{f.source} · {f.date}</span>
-              <h3>{f.title}</h3>
-              <p>{f.note}</p>
-              <span className="feat-go">Read the feature <Arrow dir="up-right" /></span>
-            </a>
-          </Reveal>
-        ))}
-      </div>
-      {square.map((f) => (
-        <Reveal key={f.href}>
-          <a className="feat feat-sq" href={f.href} target="_blank" rel="noreferrer">
-            <div className="feat-sq-img"><img src={asset(f.thumb)} alt="NC State MGXD student spotlight graphic of Tushita Kaul" loading="lazy" /></div>
-            <div className="feat-sq-text">
-              <span className="feat-src">{f.source} · {f.date}</span>
-              <h3>{f.title}</h3>
-              <p>{f.note}</p>
-              <span className="feat-go">See the post <Arrow dir="up-right" /></span>
+      <Reveal>
+        <div
+          className="fc"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Featured stories"
+          onMouseEnter={() => setHeld(true)}
+          onMouseLeave={() => setHeld(false)}
+          onFocus={() => setHeld(true)}
+          onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false); }}
+          onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); } }}
+        >
+          <div className="fc-track" ref={track} aria-live={running ? 'off' : 'polite'}>
+            {featured.map((f, i) => (
+              <a
+                key={f.href}
+                className={`fc-slide ${i === active ? 'on' : ''}`}
+                href={f.href}
+                target="_blank"
+                rel="noreferrer"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${n}: ${f.title}`}
+                aria-hidden={i !== active}
+                tabIndex={i === active ? 0 : -1}
+              >
+                <div className={`fc-img ${f.square ? 'sq' : ''}`}>
+                  {f.square && <img className="fc-blur" src={asset(f.thumb)} alt="" aria-hidden="true" />}
+                  <img src={asset(f.thumb)} alt="" loading="lazy" draggable="false" />
+                </div>
+                <div className="fc-text">
+                  <span className="fc-n">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="feat-src">{f.source} · {f.date}</span>
+                  <h3>{f.title}</h3>
+                  <p>{f.note}</p>
+                  <span className="fc-go">{f.square ? 'See the post' : 'Read the feature'} <Arrow dir="up-right" /></span>
+                </div>
+              </a>
+            ))}
+          </div>
+          <div className="fc-bar">
+            <div className="fc-dots">
+              {featured.map((f, i) => (
+                <button
+                  key={f.href}
+                  className={`fc-dot ${i === active ? 'on' : ''}`}
+                  onClick={() => go(i)}
+                  aria-label={`Show story ${i + 1}: ${f.title}`}
+                  aria-current={i === active ? 'true' : undefined}
+                >
+                  {i === active && (
+                    <i
+                      key={cycle}
+                      style={{ animationDuration: `${FEAT_MS}ms`, animationPlayState: running ? 'running' : 'paused' }}
+                      onAnimationEnd={() => go(active + 1)}
+                    />
+                  )}
+                </button>
+              ))}
             </div>
-          </a>
-        </Reveal>
-      ))}
+            <span className="fc-count" aria-hidden="true">{String(active + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span>
+            <div className="fc-ctrls">
+              <button className="round-btn fc-play" onClick={() => setPaused((v) => !v)} aria-label={paused ? 'Play the slideshow' : 'Pause the slideshow'}>
+                {paused
+                  ? <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor" /></svg>
+                  : <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3.2" width="2.6" height="9.6" rx="1" fill="currentColor" /><rect x="9.4" y="3.2" width="2.6" height="9.6" rx="1" fill="currentColor" /></svg>}
+              </button>
+              <button className="round-btn" onClick={() => go(active - 1)} aria-label="Previous story"><Arrow dir="left" /></button>
+              <button className="round-btn" onClick={() => go(active + 1)} aria-label="Next story"><Arrow /></button>
+            </div>
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }

@@ -1256,3 +1256,123 @@ a:active .tk-body { transform: scale(0.88, 0.92) rotate(-4deg); }
 /* v6c: the Hiring button stands on its own, no glass box behind it */
 .nav-right { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
 .nav-right .nav-cta { box-shadow: 0 10px 24px -14px rgba(58, 29, 35, 0.55); }
+
+/* ───────── v7: Featured carousel ───────── */
+.fc { position: relative; }
+.fc-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 30px; overscroll-behavior-x: contain; }
+.fc-track::-webkit-scrollbar { display: none; }
+.fc-slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(16px, 2vw, 22px); border-radius: 30px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: inherit; text-decoration: none; }
+.fc-img { position: relative; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; background: var(--blush, #f3dcd6); }
+.fc-img img { position: relative; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.2s var(--ease); }
+.fc-slide.on .fc-img img { transform: none; }
+.fc-slide:hover .fc-img img:not(.fc-blur) { transform: scale(1.03); }
+.fc-img.sq img:not(.fc-blur) { width: auto; height: 86%; aspect-ratio: 1; margin: 7% auto 0; display: block; object-fit: cover; border-radius: 16px; box-shadow: 0 30px 50px -28px rgba(58, 29, 35, 0.6); }
+.fc-img .fc-blur { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(30px) saturate(1.2); opacity: 0.55; transform: scale(1.3); }
+.fc-text { padding: clamp(4px, 1vw, 10px) clamp(4px, 2vw, 26px) clamp(4px, 1vw, 10px) 0; }
+.fc-n { display: block; font: 800 clamp(46px, 5vw, 70px)/1 var(--display); letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px var(--line2); }
+.fc-text .feat-src { margin-top: 14px; }
+.fc-text h3 { margin-top: 10px; font: 800 clamp(24px, 2.4vw, 34px)/1.12 var(--display); letter-spacing: -0.02em; color: var(--ink); }
+.fc-text p { margin-top: 12px; color: var(--sub); font-size: 16px; line-height: 1.6; max-width: 46ch; }
+.fc-go { position: relative; display: inline-flex; align-items: center; gap: 7px; margin-top: 22px; font-weight: 700; font-size: 15px; color: var(--maroon); }
+.fc-go::after { content: ''; position: absolute; left: 0; right: 22px; bottom: -4px; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0.25); transform-origin: left; transition: transform 0.45s var(--ease); }
+.fc-go .arrow { transition: transform 0.35s var(--ease); }
+.fc-slide:hover .fc-go::after, .fc-slide:focus-visible .fc-go::after { transform: scaleX(1); }
+.fc-slide:hover .fc-go .arrow, .fc-slide:focus-visible .fc-go .arrow { transform: translate(3px, -3px); }
+.fc-slide:focus-visible { outline: 3px solid var(--maroon); outline-offset: -3px; }
+
+.fc-bar { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+.fc-dots { display: flex; gap: 8px; }
+.fc-dot { position: relative; width: 10px; height: 10px; padding: 0; border-radius: 99px; background: var(--line2); overflow: hidden; transition: width 0.45s var(--ease), background 0.3s; }
+.fc-dot::before { content: ''; position: absolute; inset: -10px; }
+.fc-dot:hover { background: var(--rose); }
+.fc-dot.on { width: 56px; background: var(--line2); }
+.fc-dot i { position: absolute; inset: 0; border-radius: inherit; background: var(--maroon); transform-origin: left; animation: fcFill linear forwards; }
+@keyframes fcFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.fc-count { font: 600 12.5px var(--mono); letter-spacing: 0.08em; color: var(--sub); }
+.fc-ctrls { display: flex; gap: 8px; margin-left: auto; }
+.fc-ctrls .round-btn { width: 46px; height: 46px; }
+
+@media (max-width: 820px) {
+  .fc-slide { grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; }
+  .fc-text { padding: 0 6px 8px; }
+  .fc-n { display: none; }
+  .fc-bar { gap: 12px; }
+  .fc-count { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fc-img img, .fc-dot { transition: none; } }
+
+/* ───────── v7: one hover language for every button ─────────
+   Solid buttons lift and catch a soft sheen, outlined ones fill in,
+   round ones grow and nudge their arrow, text links draw an underline,
+   tabs warm up. Keyboard focus gets the same treatment. */
+
+/* solid buttons: lift + sheen sweep + arrow nudge */
+.btn-dark, .btn-light, .nav-cta, .cbar-cta, .wcard-open, .nextp-go {
+  background-image: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%);
+  background-size: 260% 100%; background-position: 130% 0; background-repeat: no-repeat;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color 0.3s, background-position 0.75s var(--ease);
+}
+.btn-dark:hover, .btn-dark:focus-visible,
+.btn-light:hover, .btn-light:focus-visible,
+.nav-cta:hover, .nav-cta:focus-visible,
+.cbar-cta:hover, .cbar-cta:focus-visible,
+.wcard:hover .wcard-open, .wcard-open:focus-visible,
+.nextp-card:hover .nextp-go {
+  background-position: -30% 0;
+  transform: translateY(-3px);
+}
+.btn-dark:hover, .btn-dark:focus-visible { background-color: var(--maroon-d); box-shadow: 0 18px 30px -16px rgba(94, 31, 44, 0.85); }
+.btn-light:hover, .btn-light:focus-visible { background-color: var(--apricot-soft); box-shadow: 0 16px 28px -18px rgba(40, 14, 20, 0.7); }
+.nav-cta:hover, .nav-cta:focus-visible { background-color: var(--butter); box-shadow: 0 16px 28px -14px rgba(94, 31, 44, 0.5); }
+.cbar-cta:hover, .cbar-cta:focus-visible { background-color: var(--maroon-d); box-shadow: 0 14px 24px -14px rgba(94, 31, 44, 0.8); }
+.wcard:hover .wcard-open, .wcard-open:focus-visible { box-shadow: 0 16px 30px -16px rgba(0, 0, 0, 0.6); }
+.wcard-open .arrow, .cbar-cta svg, .nextp-go span { transition: transform 0.35s var(--ease); }
+.wcard:hover .wcard-open .arrow, .btn:focus-visible .arrow { transform: translateX(4px); }
+.btn-dark:active, .btn-light:active, .nav-cta:active, .cbar-cta:active, .wcard-open:active, .btn-ghost:active, .round-btn:active:not(:disabled) { transform: translateY(0) scale(0.97); transition-duration: 0.1s; }
+
+/* outlined buttons: fill in with a warm tint */
+.btn-ghost { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color 0.3s, color 0.3s; }
+.btn-ghost:hover, .btn-ghost:focus-visible { transform: translateY(-3px); background-color: var(--apricot-soft); box-shadow: inset 0 0 0 1.5px var(--maroon), 0 14px 24px -18px rgba(94, 31, 44, 0.7); color: var(--maroon-d); }
+.btn-ghost.light:hover, .btn-ghost.light:focus-visible { background-color: rgba(255, 255, 255, 0.14); color: var(--ntx); box-shadow: inset 0 0 0 1.5px var(--ntx); }
+.footer .foot-card .btn-ghost.light:hover, .footer .foot-card .btn-ghost.light:focus-visible { color: var(--maroon-d); background-color: rgba(253, 248, 243, 0.8); box-shadow: inset 0 0 0 1.5px var(--maroon), 0 14px 24px -18px rgba(94, 31, 44, 0.7); }
+.footer .foot-card .btn-light { background-image: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.3) 50%, transparent 62%); background-size: 260% 100%; background-position: 130% 0; background-repeat: no-repeat; }
+.footer .foot-card .btn-light:hover, .footer .foot-card .btn-light:focus-visible { background-color: var(--maroon-d); background-position: -30% 0; box-shadow: 0 18px 30px -16px rgba(94, 31, 44, 0.85); }
+.btn-ghost:hover .nav-env, .btn-ghost:focus-visible .nav-env { transform: rotate(-10deg); }
+.btn-ghost .nav-env { transition: transform 0.35s var(--ease); }
+
+/* round icon buttons: grow, fill, nudge the arrow its own way */
+.round-btn { transition: transform 0.35s var(--ease), background-color 0.3s, color 0.3s, box-shadow 0.35s var(--ease); }
+.round-btn .arrow { transition: transform 0.35s var(--ease); }
+.round-btn:hover:not(:disabled), .round-btn:focus-visible:not(:disabled) { transform: scale(1.08); background: var(--maroon); color: var(--ntx); box-shadow: 0 12px 22px -12px rgba(94, 31, 44, 0.8); }
+.round-btn:hover:not(:disabled) .arrow { transform: translateX(2px); }
+.round-btn[aria-label^="Previous"]:hover:not(:disabled) .arrow { transform: translateX(-2px); }
+
+/* close buttons: spin a quarter turn */
+.note-close, .lb-close { transition: transform 0.4s var(--ease), background-color 0.3s, color 0.3s; }
+.note-close:hover, .note-close:focus-visible { transform: rotate(90deg); background: var(--maroon); color: var(--ntx); }
+.lb-close:hover, .lb-close:focus-visible { transform: rotate(90deg); background: rgba(255, 255, 255, 0.24); }
+
+/* back arrow on case pages */
+.cbar-back:hover, .cbar-back:focus-visible { transform: translateX(-4px); color: var(--maroon); }
+
+/* text links with arrows: underline draws in, arrow lifts */
+.feat-go, .cs-featured-go, .footer-links a, .nextp-back a { position: relative; transition: color 0.3s; }
+.feat-go::after, .cs-featured-go::after, .nextp-back a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.4s var(--ease); }
+.feat-go:hover::after, .cs-featured-go:hover::after, .nextp-back a:hover::after, a:hover > .feat-go::after { transform: scaleX(1); transform-origin: left; }
+.feat-go .arrow, .cs-featured-go .arrow, .footer-links .arrow, .u-link .arrow { transition: transform 0.35s var(--ease); }
+.feat-go:hover .arrow, .cs-featured-go:hover .arrow, .footer-links a:hover .arrow, .u-link:hover .arrow { transform: translate(2px, -2px); }
+.footer-links a:hover, .u-link:hover { color: var(--maroon); }
+
+/* tabs and pickers: warm tint when not selected */
+.subp-tabs button, .th-metas button, .viz-steps button, .sv { transition: transform 0.3s var(--ease), background-color 0.3s, color 0.3s, box-shadow 0.3s; }
+.subp-tabs button:not(.on):hover, .th-metas button:not(.on):hover, .viz-steps button:not(.on):hover { background-color: var(--apricot-soft); color: var(--maroon-d); transform: translateY(-2px); }
+.sv:not(.on):hover { background-color: var(--card); transform: translateY(-2px); }
+.viz-replay:hover { color: var(--maroon-d); text-decoration: underline; text-underline-offset: 3px; }
+.next-arrow { transition: transform 0.4s var(--ease), background-color 0.3s; }
+.next-card:hover .next-arrow { transform: translateX(5px) scale(1.06); background: var(--maroon-d); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-dark, .btn-light, .nav-cta, .cbar-cta, .wcard-open, .nextp-go { background-image: none; }
+  .btn-dark:hover, .btn-light:hover, .nav-cta:hover, .cbar-cta:hover, .btn-ghost:hover, .round-btn:hover:not(:disabled), .note-close:hover, .lb-close:hover { transform: none; }
+}
+.btn:hover .arrow:has(path[d^="M8 2.5"]), .btn:focus-visible .arrow:has(path[d^="M8 2.5"]) { transform: translateY(3px); }
