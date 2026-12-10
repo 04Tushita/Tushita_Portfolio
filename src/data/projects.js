@@ -11,6 +11,115 @@ const b = (p) => `work/silent-wings/${p}`;
 const l = (p) => `work/design-library/${p}`;
 
 export const projects = [
+  /* ──────────────────────────── SPECSIGHT ──────────────────────────── */
+  {
+    id: 'specsight',
+    title: 'SpecSight',
+    hook: 'The AI says it’s done. Is it?',
+    summary:
+      'A VS Code companion I researched, designed and prototyped on my own. It checks AI-written code against the task’s specs, shows what broke and why, and hands the evidence to peer review.',
+    thumb: s('thumb.webp'),
+    cover: s('shot-intro.webp'),
+    type: 'AI · Developer tools',
+    year: '2026',
+    color: 'plum',
+    cardTags: ['AI', 'Developer tools', 'Solo project'],
+    // The full interactive SpecSight case study lives at /specsight/ (public/specsight), themed to match.
+    external: 'specsight/',
+    links: [
+      { label: 'Open the interactive case study', href: 'https://specsightresearch.netlify.app/' },
+      { label: 'Try the prototype', href: 'https://specsightresearch.netlify.app/demo.html' },
+    ],
+    meta: {
+      Role: 'Solo: research, design, prototyping',
+      Course: 'GD 503 Design Studio',
+      Timeline: 'Fall 2026',
+      Research: '7 interviews, 3 roles',
+      Tools: 'Figma, FigJam, HTML/CSS/JS',
+    },
+    glance: {
+      Problem: 'Developers already check AI-generated code against a task’s acceptance criteria, but how sure they feel depends on how well the story was written. Misses show up at peer review, and the rework starts over.',
+      'What I did': 'Seven interviews across engineering, QA and product, thematic analysis, five maps, two rounds of wireframes with usability testing, and a working prototype in code.',
+      Outcome: 'A companion that verifies the AI’s work spec by spec before review. Testing cut the flow from 28 screens to 17, and the evidence summary was testers’ favourite part.',
+    },
+    sections: [
+      {
+        id: 'problem', title: 'The code looks right. Is it right?', nav: 'Problem',
+        blocks: [
+          { t: 'p', text: 'AI agents write a lot of code now, and developers are expected to check it before anyone else sees it. They do, carefully. But how confident they feel depends on things they don’t control: how clearly the story was written, how much context the AI had, and how much of their testing they can actually show afterwards.' },
+          { t: 'quote', label: 'How might we', text: 'How might we help developers confidently verify that AI-generated code meets the acceptance criteria of their task before sending it for peer review?' },
+        ],
+      },
+      {
+        id: 'listen', title: 'Listen, then find the patterns', nav: 'Research',
+        blocks: [
+          { t: 'stats', items: [['7', 'interviews'], ['3', 'roles'], ['8', 'themes'], ['5', 'maps']] },
+          { t: 'p', text: 'I talked to the people who write, review and plan AI-assisted code: four engineers, a QA tester and product owners. I coded every interview, clustered the codes into eight themes, and mapped who and what surrounds the developer.' },
+          { t: 'gallery', cols: 2, items: [
+            { src: s('stakeholder.webp'), caption: 'Stakeholder map' },
+            { src: s('ecosystem.webp'), caption: 'Ecosystem map' },
+          ] },
+        ],
+      },
+      {
+        id: 'narrow', title: 'Narrowing it to one moment', nav: 'Focus',
+        blocks: [
+          { t: 'p', text: 'The journey map showed where things break: the minute the agent says “done” and the developer has to decide whether to trust it. That became the one moment SpecSight would own.' },
+          { t: 'img', src: s('journey.webp'), caption: 'The verify-before-review developer’s journey, with the moment SpecSight steps in.' },
+        ],
+      },
+      {
+        id: 'iterate', title: 'From sketch to screen, twice', nav: 'Iterate',
+        blocks: [
+          { t: 'p', text: 'Three participants worked through the first prototype, and my instructor reviewed it. Their notes added up to 34 problems, most of them about the flow as a whole. People got lost in the steps.' },
+          { t: 'stats', items: [['34', 'problems noted'], ['28 → 17', 'screens'], ['1', 'click to verify']] },
+          { t: 'list', items: [
+            'Checks now run in the background. One click on Verify runs every test.',
+            'Setup screens are gone. The terms overlay and related-tickets screen were cut.',
+            'Results, fixes and clarifications now live in one place.',
+          ] },
+          { t: 'img', src: s('usability.webp'), caption: 'Usability findings, grouped by theme.' },
+        ],
+      },
+      {
+        id: 'eye', title: 'Why an eye?', nav: 'The eye',
+        blocks: [
+          { t: 'p', text: 'Developers told me they want the AI to show its evidence before they approve anything. So SpecSight’s mark is an eye that looks at each spec, tests it, and reports what it sees. Each spec owns a slice of the iris, so you can read progress without reading a word.' },
+          { t: 'gallery', cols: 3, items: [
+            { src: s('evo-sketch.webp'), caption: 'The first sketch' },
+            { src: s('evo-lens.webp'), caption: '3 of 5 verified' },
+            { src: s('evo-verified.webp'), caption: 'All five pass' },
+          ] },
+          { t: 'p', text: 'Testers noticed colours being reused for different things, so I fixed it: one colour, one meaning, everywhere. Green passed, coral broke, amber needs you.' },
+        ],
+      },
+      {
+        id: 'features', title: 'What SpecSight does', nav: 'Features',
+        blocks: [
+          { t: 'features', items: [
+            { title: 'Verify in one click', video: s('verify.mp4'), text: 'When the agent says it’s done, SpecSight offers to check its work against the task’s specs. One click reads them, opens the lens and starts testing.' },
+            { title: 'Clarify a vague spec', video: s('clarify.mp4'), text: 'If a spec is ambiguous, SpecSight shows what it found. You add the missing context and only that spec re-tests.' },
+            { title: 'See exactly what broke', video: s('recording.mp4'), text: 'Every test is recorded in a sandboxed copy of the app. Step through a failing test to see the moment it went wrong.' },
+            { title: 'Fix, with the reason', video: s('fix.mp4'), text: 'Suggested fixes say which specs they close and why. Send one to the agent and the broken specs re-test on their own.' },
+            { title: 'The full map', video: s('fullmap.mp4'), text: 'Zoom out to every spec and test in one view, then jump straight to the code.' },
+            { title: 'Your own test case', video: s('mine.mp4'), text: 'Write a case in plain words. SpecSight runs it like the others and can add it to the task’s tests.' },
+            { title: 'Proof Capsule', video: s('summary.mp4'), text: 'A summary of every spec, test and fix, including what wasn’t tested, attached to the pull request for review.' },
+          ] },
+        ],
+      },
+      {
+        id: 'next', title: 'What comes next', nav: 'Next',
+        blocks: [
+          { t: 'cards', items: [
+            { title: 'Test with working engineers', text: 'On their own sprint tickets, with their own agents and codebases.' },
+            { title: 'Design the reviewer’s side', text: 'Reviewers asked how code was tested. A reviewer view of the Proof Capsule would answer that inside the pull request.' },
+            { title: 'Two tasks at once', text: 'Check two related tickets in one run and flag when fixing one breaks the other.' },
+          ] },
+        ],
+      },
+    ],
+  },
+
   /* ───────────────────────────── MERLIN ───────────────────────────── */
   {
     id: 'merlin',
@@ -170,115 +279,6 @@ export const projects = [
             { title: 'Greater Analyst Confidence', text: 'Supports informed, policy-aware decisions while maintaining human oversight.' },
           ] },
           { t: 'credit', text: 'A project completed in collaboration with the Laboratory for Analytic Sciences (LAS) as part of the MGXD Design Studio.' },
-        ],
-      },
-    ],
-  },
-
-  /* ──────────────────────────── SPECSIGHT ──────────────────────────── */
-  {
-    id: 'specsight',
-    title: 'SpecSight',
-    hook: 'The AI says it’s done. Is it?',
-    summary:
-      'A VS Code companion I researched, designed and prototyped on my own. It checks AI-written code against the task’s specs, shows what broke and why, and hands the evidence to peer review.',
-    thumb: s('thumb.webp'),
-    cover: s('shot-intro.webp'),
-    type: 'AI · Developer tools',
-    year: '2026',
-    color: 'plum',
-    cardTags: ['AI', 'Developer tools', 'Solo project'],
-    // The full interactive SpecSight case study lives at /specsight/ (public/specsight), themed to match.
-    external: 'specsight/',
-    links: [
-      { label: 'Open the interactive case study', href: 'https://specsightresearch.netlify.app/' },
-      { label: 'Try the prototype', href: 'https://specsightresearch.netlify.app/demo.html' },
-    ],
-    meta: {
-      Role: 'Solo: research, design, prototyping',
-      Course: 'GD 503 Design Studio',
-      Timeline: 'Fall 2026',
-      Research: '7 interviews, 3 roles',
-      Tools: 'Figma, FigJam, HTML/CSS/JS',
-    },
-    glance: {
-      Problem: 'Developers already check AI-generated code against a task’s acceptance criteria, but how sure they feel depends on how well the story was written. Misses show up at peer review, and the rework starts over.',
-      'What I did': 'Seven interviews across engineering, QA and product, thematic analysis, five maps, two rounds of wireframes with usability testing, and a working prototype in code.',
-      Outcome: 'A companion that verifies the AI’s work spec by spec before review. Testing cut the flow from 28 screens to 17, and the evidence summary was testers’ favourite part.',
-    },
-    sections: [
-      {
-        id: 'problem', title: 'The code looks right. Is it right?', nav: 'Problem',
-        blocks: [
-          { t: 'p', text: 'AI agents write a lot of code now, and developers are expected to check it before anyone else sees it. They do, carefully. But how confident they feel depends on things they don’t control: how clearly the story was written, how much context the AI had, and how much of their testing they can actually show afterwards.' },
-          { t: 'quote', label: 'How might we', text: 'How might we help developers confidently verify that AI-generated code meets the acceptance criteria of their task before sending it for peer review?' },
-        ],
-      },
-      {
-        id: 'listen', title: 'Listen, then find the patterns', nav: 'Research',
-        blocks: [
-          { t: 'stats', items: [['7', 'interviews'], ['3', 'roles'], ['8', 'themes'], ['5', 'maps']] },
-          { t: 'p', text: 'I talked to the people who write, review and plan AI-assisted code: four engineers, a QA tester and product owners. I coded every interview, clustered the codes into eight themes, and mapped who and what surrounds the developer.' },
-          { t: 'gallery', cols: 2, items: [
-            { src: s('stakeholder.webp'), caption: 'Stakeholder map' },
-            { src: s('ecosystem.webp'), caption: 'Ecosystem map' },
-          ] },
-        ],
-      },
-      {
-        id: 'narrow', title: 'Narrowing it to one moment', nav: 'Focus',
-        blocks: [
-          { t: 'p', text: 'The journey map showed where things break: the minute the agent says “done” and the developer has to decide whether to trust it. That became the one moment SpecSight would own.' },
-          { t: 'img', src: s('journey.webp'), caption: 'The verify-before-review developer’s journey, with the moment SpecSight steps in.' },
-        ],
-      },
-      {
-        id: 'iterate', title: 'From sketch to screen, twice', nav: 'Iterate',
-        blocks: [
-          { t: 'p', text: 'Three participants worked through the first prototype, and my instructor reviewed it. Their notes added up to 34 problems, most of them about the flow as a whole. People got lost in the steps.' },
-          { t: 'stats', items: [['34', 'problems noted'], ['28 → 17', 'screens'], ['1', 'click to verify']] },
-          { t: 'list', items: [
-            'Checks now run in the background. One click on Verify runs every test.',
-            'Setup screens are gone. The terms overlay and related-tickets screen were cut.',
-            'Results, fixes and clarifications now live in one place.',
-          ] },
-          { t: 'img', src: s('usability.webp'), caption: 'Usability findings, grouped by theme.' },
-        ],
-      },
-      {
-        id: 'eye', title: 'Why an eye?', nav: 'The eye',
-        blocks: [
-          { t: 'p', text: 'Developers told me they want the AI to show its evidence before they approve anything. So SpecSight’s mark is an eye that looks at each spec, tests it, and reports what it sees. Each spec owns a slice of the iris, so you can read progress without reading a word.' },
-          { t: 'gallery', cols: 3, items: [
-            { src: s('evo-sketch.webp'), caption: 'The first sketch' },
-            { src: s('evo-lens.webp'), caption: '3 of 5 verified' },
-            { src: s('evo-verified.webp'), caption: 'All five pass' },
-          ] },
-          { t: 'p', text: 'Testers noticed colours being reused for different things, so I fixed it: one colour, one meaning, everywhere. Green passed, coral broke, amber needs you.' },
-        ],
-      },
-      {
-        id: 'features', title: 'What SpecSight does', nav: 'Features',
-        blocks: [
-          { t: 'features', items: [
-            { title: 'Verify in one click', video: s('verify.mp4'), text: 'When the agent says it’s done, SpecSight offers to check its work against the task’s specs. One click reads them, opens the lens and starts testing.' },
-            { title: 'Clarify a vague spec', video: s('clarify.mp4'), text: 'If a spec is ambiguous, SpecSight shows what it found. You add the missing context and only that spec re-tests.' },
-            { title: 'See exactly what broke', video: s('recording.mp4'), text: 'Every test is recorded in a sandboxed copy of the app. Step through a failing test to see the moment it went wrong.' },
-            { title: 'Fix, with the reason', video: s('fix.mp4'), text: 'Suggested fixes say which specs they close and why. Send one to the agent and the broken specs re-test on their own.' },
-            { title: 'The full map', video: s('fullmap.mp4'), text: 'Zoom out to every spec and test in one view, then jump straight to the code.' },
-            { title: 'Your own test case', video: s('mine.mp4'), text: 'Write a case in plain words. SpecSight runs it like the others and can add it to the task’s tests.' },
-            { title: 'Proof Capsule', video: s('summary.mp4'), text: 'A summary of every spec, test and fix, including what wasn’t tested, attached to the pull request for review.' },
-          ] },
-        ],
-      },
-      {
-        id: 'next', title: 'What comes next', nav: 'Next',
-        blocks: [
-          { t: 'cards', items: [
-            { title: 'Test with working engineers', text: 'On their own sprint tickets, with their own agents and codebases.' },
-            { title: 'Design the reviewer’s side', text: 'Reviewers asked how code was tested. A reviewer view of the Proof Capsule would answer that inside the pull request.' },
-            { title: 'Two tasks at once', text: 'Check two related tickets in one run and flag when fixing one breaks the other.' },
-          ] },
         ],
       },
     ],
