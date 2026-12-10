@@ -423,7 +423,7 @@ export const projects = [
     caseTitle: 'NC State Design Library Research',
     subtitle: 'Understanding Student Collaboration: An Analysis of Seating, Space and Study Behavior',
     tags: ['Academic Project', 'UX Research', 'Spatial Behavior Analysis'],
-    hook: 'Why can’t students find a place to work together?',
+    hook: 'Built for quiet. Needed for teamwork.',
     summary:
       'A ten-method research study for NC State’s Design Library on seating, space and group work, ending in prioritised recommendations, plus a modelling method we invented along the way.',
     thumb: l('thumb.webp'),
