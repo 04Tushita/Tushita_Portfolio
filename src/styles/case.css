@@ -324,3 +324,43 @@
 /* case page: more than one feature */
 .cs-featured-list { display: grid; gap: 10px; margin-top: 30px; }
 .cs-featured-list .cs-featured { margin-top: 0; }
+
+/* ───────── nav: liquid glass once the page scrolls ─────────
+   Clear rather than frosted: a strong blur that lifts the colours behind it, bright rims
+   where light catches the edges, a soft sheen on top and a highlight that follows the pointer. */
+.nav-row::before, .nav-row::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.45s; }
+.nav-row > * { position: relative; z-index: 1; }
+.nav.is-glass .nav-row {
+  padding: 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(255, 255, 255, 0.16) 100%);
+  backdrop-filter: blur(14px) saturate(165%) brightness(1.03);
+  -webkit-backdrop-filter: blur(14px) saturate(165%) brightness(1.03);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.55),
+    inset -1.5px 0 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    inset 0 -14px 26px -18px rgba(255, 255, 255, 0.9),
+    inset 0 12px 22px -18px rgba(255, 255, 255, 0.8),
+    0 1px 2px rgba(58, 29, 35, 0.06),
+    0 14px 34px -14px rgba(58, 29, 35, 0.28);
+}
+/* the sheen across the top half */
+.nav.is-glass .nav-row::after { opacity: 1; background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(255, 255, 255, 0) 52%); mix-blend-mode: soft-light; }
+/* a highlight that follows the pointer */
+.nav.is-glass .nav-row::before { background: radial-gradient(160px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.55), transparent 70%); mix-blend-mode: overlay; }
+.nav.is-glass .nav-row:hover::before { opacity: 1; }
+/* the pieces inside become smaller glass capsules */
+.nav.is-glass .nav-id { background: transparent; box-shadow: none; }
+.nav.is-glass .nav-links { background: rgba(255, 255, 255, 0.22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.3), inset 0 -6px 14px -10px rgba(255, 255, 255, 0.9); border-radius: 999px; }
+.nav.is-glass .nav-links a, .nav.is-glass .nav-ind { border-radius: 999px; }
+.nav.is-glass .nav-ind { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -6px 12px -8px rgba(0, 0, 0, 0.35), 0 6px 14px -6px rgba(94, 31, 44, 0.55); }
+.nav.is-glass .nav-cta { border-radius: 999px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -6px 12px -8px rgba(94, 31, 44, 0.35), 0 10px 22px -12px rgba(94, 31, 44, 0.5); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav.is-glass .nav-row { background: rgba(250, 243, 236, 0.94); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav.is-glass .nav-row { background: rgba(250, 243, 236, 0.96); }
+}

@@ -145,7 +145,7 @@ export function Nav() {
     <>
       {!onCase && (
         <header className={`nav ${hidden && !open ? 'is-hidden' : ''} ${glass ? 'is-glass' : ''}`}>
-          <div className="nav-row">
+          <div className="nav-row" onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--gx', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--gy', `${e.clientY - r.top}px`); }}>
             <Link to="/" className="nav-id" aria-label="Tushita Kaul, home">
               <Logo size={36} />
               <span className="nav-id-text"><b>Tushita Kaul</b><small>Product &amp; UX Designer</small></span>
