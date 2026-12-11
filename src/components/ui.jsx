@@ -15,7 +15,7 @@ export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, .
           io.disconnect();
         }
       },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
+      { rootMargin: '0px 0px -6% 0px', threshold: 0 }
     );
     io.observe(el);
     return () => io.disconnect();

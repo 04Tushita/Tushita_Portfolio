@@ -7,7 +7,9 @@ import { ProjectLink } from '../components/Layout';
 import { featured } from '../data/profile';
 import { AccessCover } from './Home';
 import { asset } from '../lib/asset';
-import { CaseHero, FeatureShow, JourneyExplorer, Kiosk, NeedsMap, SketchStudio } from './caseParts';
+import { CaseHero, JourneyExplorer, NeedsMap } from './caseParts';
+import { Reel, Film, Corridor, MuseumDisplay, DisplayWalk, Blueprint } from './showcase';
+import { sketchStages } from '../data/merlinSketches';
 
 /* Features: the screen stays pinned while each feature scrolls past and takes its turn. */
 function Features({ items }) {
@@ -315,13 +317,59 @@ function Block({ b }) {
         </figure>
       );
     case 'carousel': return <Carousel items={b.items} caption={b.caption} wide={b.wide} />;
-    case 'features': return <FeatureShow items={b.items} />;
+    case 'features': return <Reel items={b.items} />;
+    case 'film': return <Film frames={b.frames} label={b.label} layerNames={b.layerNames} id={b.id} />;
+    case 'corridor': return <Corridor items={b.items} />;
+    case 'links': return (
+      <div className="plinks">
+        {b.ids.map((id, k) => {
+          const x = getProject(id);
+          return (
+            <ProjectLink key={id} p={x} className={`plink tone-${x.color}`}>
+              <span className="plink-img"><img src={asset(x.thumb)} alt="" loading="lazy" /></span>
+              <span className="plink-text">
+                <span className="plink-n">Project {String(k + 1).padStart(2, '0')}</span>
+                <b>{x.title}</b>
+                <span className="plink-hook">{x.hook}</span>
+                <span className="plink-go">Read the case study <Arrow /></span>
+              </span>
+            </ProjectLink>
+          );
+        })}
+      </div>
+    );
+    case 'swatches': return (
+      <div className="swat">
+        {b.items.map((it) => (
+          <figure key={it.fg + it.bg} className="swat-item">
+            <div className="swat-chip" style={{ background: it.bg, color: it.fg }} aria-hidden="true"><span>Aa</span><small>Sample text</small></div>
+            <figcaption>
+              <span className="swat-ratio">{it.ratio} : 1 <em>Fails AA (4.5 : 1)</em></span>
+              <b>{it.title}</b>
+              <p>{it.text}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    );
+    case 'photos': return (
+      <div className="evp">
+        {b.items.map((it, k) => (
+          <figure key={it.src} className={`evp-${k}`}>
+            <Img src={it.src} alt={it.alt} />
+            {it.caption && <figcaption>{it.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    );
+    case 'display': return <MuseumDisplay video={b.video} text={b.text} />;
+    case 'displaywalk': return <DisplayWalk groups={b.groups} />;
+    case 'blueprint': return <Blueprint items={b.items} video={b.video} caption={b.caption} />;
     case 'subprojects': return <SubProjects items={b.project.subprojects} />;
     case 'themes': return <Themes items={b.items} />;
     case 'findingsviz': return <NeedsMap src={b.src} />;
-    case 'sketches': return <SketchStudio />;
+    case 'sketches': return <MerlinSketches />;
     case 'journey': return <JourneyExplorer caption={b.caption} />;
-    case 'kiosk': return <Kiosk video={b.video} />;
     case 'flow':
       return (
         <div className="cs-flow">
@@ -441,7 +489,7 @@ function CaseBar({ p, active, jump }) {
           </button>
           {menu && (
             <ul className="cbar-menu work">
-              {projects.filter((x) => x.id !== p.id).map((x) => (
+              {projects.filter((x) => x.id !== p.id && !x.group).map((x) => (
                 <li key={x.id}>
                   <ProjectLink p={x} onClick={() => setMenu(false)}>
                     {x.thumb ? <img src={asset(x.thumb)} alt="" /> : <span className="cbar-menu-ph" />}
@@ -467,6 +515,29 @@ function CaseBar({ p, active, jump }) {
   );
 }
 
+/* Merlin's sketches: one film per round, every sketch large, with its words beside it. */
+function MerlinSketches() {
+  return (
+    <div className="msk">
+      {sketchStages.map((st) => {
+        const frames = st.sets.flatMap((se) => se.concepts.flatMap((c) => c.sketches.map((k) => ({
+          src: k.src, ar: k.ar || 1.4, paper: true,
+          kicker: se.label,
+          title: c.name,
+          text: k.caption,
+          note: c.pain ? c.pain.replace(/^Pain Point\s*-\s*/i, '') : undefined,
+        }))));
+        return (
+          <section key={st.id} className="msk-stage">
+            <div className="msk-head"><h4>{st.label}</h4>{st.note && <p>{st.note}</p>}</div>
+            <Film frames={frames} label={`${st.label}: sketches`} id={`sk-${st.id}`} />
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
 function Next({ current }) {
   const i = projects.findIndex((p) => p.id === current.id);
   const next = projects[(i + 1) % projects.length];
@@ -485,7 +556,7 @@ function Next({ current }) {
   );
 }
 
-const WIDE = new Set(['img', 'video', 'gallery', 'carousel', 'features', 'method', 'findingsviz', 'themes', 'embed', 'subprojects', 'table', 'priority', 'persona', 'goals', 'flow', 'credit', 'sketches', 'journey', 'kiosk']);
+const WIDE = new Set(['links', 'swatches', 'photos', 'film', 'corridor', 'display', 'displaywalk', 'blueprint', 'img', 'video', 'gallery', 'carousel', 'features', 'method', 'findingsviz', 'themes', 'embed', 'subprojects', 'table', 'priority', 'persona', 'goals', 'flow', 'credit', 'sketches', 'journey', 'kiosk']);
 const isWide = (b) => WIDE.has(b.t) || (b.t === 'cards' && b.items.some((c) => c.kicker));
 
 /* A chapter: the heading sits beside the writing; pictures and interactive pieces get the full width. */

@@ -341,7 +341,6 @@ document.addEventListener('keydown', (e) => {
   }
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
   const d = e.key === 'ArrowRight' ? 1 : -1;
-  if (a && a.closest && a.closest('.fv')) { e.preventDefault(); if (fvT !== 'turn') fvShow(fvI + d); return; }
   if (a && a.closest && a.closest('#ivp, #roles')) { e.preventDefault(); ivStep(d); return; }
   e.preventDefault();
   goSec(d);
@@ -1250,125 +1249,112 @@ $('#flowSS').addEventListener('click', (e) => {
 
 
 /* ======================================================= Sketch-to-screen: one screen, growing up */
-let SCR = null, fvT = 'v1', fvI = 0, fvF = 'h', fvSwept = false, fvFan = false;
-const fxStage = $('#fxStage'), turnEl = $('#turn'), fvMain = $('#fvMain'), fvSk = $('#fvSk');
+let SCR = null;
 const scrSrc = (it) => 'assets/screens/' + it.f;
-const FID = { l: 'Low fidelity', m: 'Mid fidelity', h: 'High fidelity' };
-// Each step of a round lines up across fidelities; version 2 added two steps at high fidelity only.
-function fvSteps(t) {
-  if (!SCR) return [];
-  if (t === 'fi') return SCR.fi.map((it) => ({ t: it.t, d: it.d, h: it }));
+const FID3 = ['Low fidelity', 'Mid fidelity', 'High fidelity'];
+const pad2 = (k) => String(k + 1).padStart(2, '0');
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const filmWide = () => matchMedia('(min-width: 900px) and (min-height: 560px)').matches;
+// One frame per sketch, then one per step; each step develops from low to mid to high fidelity.
+function filmFrames(t) {
+  if (t === 'fi') return SCR.fi.map((it, k) => ({ layers: [it], ar: it.w / it.h, kicker: `Screen ${pad2(k)}`, title: it.t, text: it.d, names: ['Final design'] }));
   const n = t === 'v1' ? '1' : '2';
   const L = SCR['l' + n], M = SCR['m' + n], H = SCR['h' + n];
-  return H.map((hi) => ({ t: hi.t, d: hi.d, h: hi, l: L.find((x) => x.t === hi.t), m: M.find((x) => x.t === hi.t) }));
-}
-const FK = ['l', 'm', 'h'];
-// Lay the sheets: the chosen fidelity on top, the earlier ones under it, the later ones lifted off.
-function fxLay() {
-  const st = fvSteps(fvT)[fvI];
-  if (!st) return;
-  const fin = fvT === 'fi';
-  const f = fin ? 2 : FK.indexOf(fvF);
-  fxStage.dataset.mode = fvFan && !fin ? 'fan' : 'stack';
-  $$('.fx-sheet', fxStage).forEach((sh) => {
-    const k = FK.indexOf(sh.dataset.k);
-    sh.className = 'fx-sheet ' + (k === f ? 'top' : k > f ? 'lifted' : 'under' + (f - k)) + (st[sh.dataset.k] || fin ? '' : ' missing');
-    if (fin && k < 2) sh.className = 'fx-sheet lifted';
-    sh.setAttribute('aria-hidden', fxStage.dataset.mode === 'stack' && k !== f);
+  const sk = SCR['s' + n].map((it) => ({ layers: [it], ar: it.w / it.h, kicker: 'Hand sketch', title: it.t, paper: true }));
+  const steps = H.map((hi, k) => {
+    const lo = L.find((x) => x.t === hi.t), mi = M.find((x) => x.t === hi.t);
+    const layers = [lo, mi, hi].filter(Boolean);
+    return { layers, ar: hi.w / hi.h, kicker: `Step ${pad2(k)}`, title: hi.t, text: hi.d, names: [lo && FID3[0], mi && FID3[1], FID3[2]].filter(Boolean), note: layers.length === 1 ? 'Added at high fidelity' : '' };
   });
-  $$('#fxDial button').forEach((b) => {
-    const k = FK.indexOf(b.dataset.k);
-    b.classList.toggle('on', k === f); b.classList.toggle('under', k < f);
-    b.setAttribute('aria-checked', k === f);
-    b.disabled = !fin && !st[b.dataset.k];
-  });
-  $('#fxFan').setAttribute('aria-pressed', fvFan && !fin);
-  $('#fxFan').textContent = fvFan && !fin ? 'Stack them again' : 'Spread all three';
+  return sk.concat(steps);
 }
-function fxPick(k) { fvF = k; fvFan = false; fxLay(); }
-function fvShow(i, force) {
-  const list = fvSteps(fvT);
-  if (!list.length) return;
-  fvI = (i + list.length) % list.length;
-  const st = list[fvI];
-  const fin = fvT === 'fi';
-  if (!fin && !st[fvF]) fvF = 'h';
-  $('#fxDial').style.display = fin ? 'none' : '';
-  $('#fxFan').style.display = fin ? 'none' : '';
-  $('#fvNote').hidden = fin || (st.l && st.m);
-  $$('.fx-sheet', fxStage).forEach((sh) => {
-    const it = st[sh.dataset.k], im = $('img', sh);
-    if (!it) { im.removeAttribute('src'); return; }
-    const src = scrSrc(it);
-    if (im.getAttribute('src') === src) return;
-    im.classList.add('swap');
-    const nim = new Image(); nim.src = src;
-    const put = () => { im.src = src; im.alt = `${fin ? 'SpecSight' : FID[sh.dataset.k]}: ${st.t}`; requestAnimationFrame(() => im.classList.remove('swap')); };
-    if (nim.complete) put(); else { nim.onload = put; nim.onerror = put; }
-  });
-  fxLay();
-  $('#fvNum').textContent = String(fvI + 1).padStart(2, '0');
-  $('#fvTitle').textContent = st.t;
-  $('#fvDesc').textContent = st.d || '';
-  $('#fvCnt').textContent = `${fvI + 1} / ${list.length}`;
-  const cap = $('.fv-txt'); cap.classList.remove('anim'); void cap.offsetWidth; cap.classList.add('anim');
-  $$('.fx-step', $('#fvSteps')).forEach((b, j) => { b.classList.toggle('on', j === fvI); b.setAttribute('aria-selected', j === fvI); });
-  [list[fvI + 1]].filter(Boolean).forEach((nx) => FK.forEach((k) => { if (nx[k]) { const p = new Image(); p.src = scrSrc(nx[k]); } }));
+function buildFilm(host) {
+  const t = host.dataset.film, label = host.dataset.label, id = 'film-' + t;
+  const frames = filmFrames(t);
+  const w = frames.map((f) => (f.layers.length > 1 ? 1.7 : 1));
+  const total = w.reduce((a, b) => a + b, 0);
+  const starts = w.map((_, i) => w.slice(0, i).reduce((a, b) => a + b, 0));
+  const figs = frames.map((f, k) => h('figure', { class: 'fm-fr', style: `--ar:${f.ar.toFixed(4)};opacity:${k ? 0 : 1};visibility:${k ? 'hidden' : 'visible'}` },
+    h('div', { class: 'fm-pic' }, f.layers.map((l, j) => h('img', Object.assign({ class: 'fm-l', alt: '', draggable: 'false' }, j ? { style: 'opacity:0' } : {}, k < 3 ? { src: scrSrc(l) } : { 'data-src': scrSrc(l) }))))));
+  const stage = h('div', { class: 'fm-stage', 'aria-hidden': 'true' }, figs);
+  const count = h('b', {}, '01'), cap = h('div', { class: 'fm-cap' }), fid = h('ol', { class: 'fm-fid', 'aria-hidden': 'true' }, FID3.map((n) => h('li', {}, n)));
+  const hint = h('p', { class: 'fm-hint', 'aria-hidden': 'true' }, 'Keep scrolling');
+  const side = h('div', { class: 'fm-side' }, h('div', { class: 'fm-count' }, count, h('span', {}, '/ ' + pad2(frames.length - 1))), cap, fid, h('span', { class: 'fm-bar', 'aria-hidden': 'true' }, h('i')), hint);
+  const sr = h('ol', { class: 'sr-only', 'aria-label': label }, frames.map((f) => h('li', {}, [f.kicker, f.title, f.text, f.note].filter(Boolean).join('. '))));
+  const film = h('div', { class: 'fm', style: `height:${(total * 38 + 100).toFixed(1)}vh` }, h('div', { class: 'fm-pin' }, stage, side), sr);
+  const list = h('ol', { class: 'fm-list', 'aria-label': label }, frames.map((f) => h('li', {},
+    f.layers.length > 1 ? h('div', { class: 'lay' }, f.layers.map((l, j) => h('figure', {}, h('img', { src: scrSrc(l), alt: `${f.names[j]}: ${f.title}`, loading: 'lazy' }), h('span', {}, f.names[j])))) : h('img', { src: scrSrc(f.layers[0]), alt: f.title || '', loading: 'lazy' }),
+    h('span', { class: 'fm-kicker' }, f.kicker), f.title ? h('h4', {}, f.title) : null, f.text ? h('p', {}, f.text) : null)));
+  host.append(h('a', { class: 'fm-skip', href: '#' + id + '-end' }, 'Skip past ' + label), film, h('span', { id: id + '-end', tabindex: '-1' }), list);
+  let cur = -1, curL = -1;
+  const setCap = (i, layer) => {
+    const f = frames[i];
+    if (i !== cur) {
+      count.textContent = pad2(i);
+      cap.replaceChildren(h('span', { class: 'fm-kicker' }, f.kicker), f.title ? h('h4', {}, f.title) : '', f.text ? h('p', {}, f.text) : '', f.note ? h('p', { class: 'fm-note' }, f.note) : '');
+      cap.classList.remove('anim'); void cap.offsetWidth; cap.classList.add('anim');
+      hint.textContent = i === frames.length - 1 ? 'That’s all of them.' : 'Keep scrolling';
+    }
+    const names = f.names || [];
+    fid.style.display = f.layers.length > 1 ? '' : 'none';
+    [...fid.children].forEach((li, j) => {
+      const k = names.indexOf(FID3[j]);
+      li.className = k < 0 ? 'off' : k === layer ? 'on' : k < layer ? 'done' : '';
+    });
+    cur = i; curL = layer;
+  };
+  setCap(0, 0);
+  let raf = 0;
+  const on = () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      if (!filmWide()) return;
+      const r = film.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      const span = film.offsetHeight - innerHeight;
+      const g = Math.min(0.99999, clamp01(-r.top / span)) * total;
+      let i = 0;
+      while (i < frames.length - 1 && g >= starts[i + 1]) i++;
+      const di = (g - starts[i]) / w[i];
+      let layer = 0;
+      figs.forEach((fig, k) => {
+        let o = 0, y = 0;
+        if (k === i) { const out = di > 0.88 && k < frames.length - 1; o = out ? 1 - (di - 0.88) / 0.12 : 1; y = out ? -(di - 0.88) * 30 : 0; }
+        else if (k === i + 1) { o = di > 0.88 ? (di - 0.88) / 0.12 : 0; y = (1 - o) * 4; }
+        fig.style.opacity = o.toFixed(3);
+        fig.style.transform = `translate3d(0,${y.toFixed(2)}%,0) scale(${(0.985 + o * 0.015).toFixed(4)})`;
+        fig.style.visibility = o > 0.001 ? 'visible' : 'hidden';
+        if (Math.abs(k - i) <= 2) fig.querySelectorAll('img[data-src]').forEach((im) => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+        const ls = fig.querySelectorAll('.fm-l');
+        if (ls.length > 1) {
+          const dd = k === i ? clamp01(di / 0.88) : 0;
+          ls.forEach((l, j) => {
+            if (!j) return;
+            const a = clamp01((dd - (0.2 + (j - 1) * 0.32)) / 0.12);
+            l.style.opacity = a.toFixed(3);
+            if (k === i && a > 0.5) layer = j;
+          });
+        }
+      });
+      film.style.setProperty('--fp', ((i + 1) / frames.length).toFixed(4));
+      if (i !== cur || layer !== curL) setCap(i, layer);
+    });
+  };
+  addEventListener('scroll', on, { passive: true });
+  addEventListener('resize', on);
+  on();
 }
-function fvTab(t) {
-  fvT = t;
-  $$('#fvTabs button').forEach((b) => { b.classList.toggle('on', b.dataset.t === t); b.setAttribute('aria-selected', b.dataset.t === t); });
-  const isTurn = t === 'turn';
-  turnEl.hidden = !isTurn; fvMain.hidden = isTurn;
-  fvSk.hidden = isTurn || t === 'fi';
-  if (isTurn) { turnEl.classList.remove('play'); void turnEl.offsetWidth; requestAnimationFrame(() => turnEl.classList.add('play')); countDown(); return; }
-  if (t !== 'fi') {
-    const sk = SCR['s' + (t === 'v1' ? '1' : '2')];
-    $('#fvSkRow').replaceChildren(...sk.map((it, j) => {
-      const b = h('button', { class: 'fv-paper', style: `--r:${((j % 3) - 1) * 1.6}deg`, 'aria-label': `Sketch: ${it.t}` }, h('img', { src: scrSrc(it), alt: '', loading: 'lazy' }), h('span', {}, it.t));
-      b.addEventListener('click', () => openLB(scrSrc(it), it.w || 1600, it.h || 1000, `Sketch · ${it.t}`, { list: sk.map((x) => [scrSrc(x), x.w || 1600, x.h || 1000, `Sketch · ${x.t}`]), i: j }));
-      return b;
-    }));
-  }
-  const list = fvSteps(t);
-  $('#fvSteps').replaceChildren(...list.map((st, j) => {
-    const b = h('button', { class: 'fx-step' + (t !== 'fi' && !(st.l && st.m) ? ' hi' : ''), role: 'tab', title: st.t, 'aria-label': `${j + 1}. ${st.t}` }, String(j + 1).padStart(2, '0'));
-    b.addEventListener('click', () => fvShow(j));
-    return b;
-  }));
-  fvShow(0, true);
-}
+const turnEl = $('#turn');
 function countDown() {
   const el = $('#tNew');
   if (reduce) { el.textContent = '17'; return; }
   const t0 = performance.now();
-  const tick = (now) => { const p = Math.min(1, (now - t0 - 900) / 1100); const v = Math.round(28 - 11 * Math.max(0, ease(Math.max(0, p)))); el.textContent = v; if (p < 1 && !turnEl.hidden) requestAnimationFrame(tick); };
+  const tick = (now) => { const p = Math.min(1, (now - t0 - 900) / 1100); el.textContent = Math.round(28 - 11 * Math.max(0, ease(Math.max(0, p)))); if (p < 1) requestAnimationFrame(tick); };
   el.textContent = '28';
   requestAnimationFrame(tick);
 }
-$$('#fvTabs button').forEach((b) => b.addEventListener('click', () => fvTab(b.dataset.t)));
-$$('#fxDial button').forEach((b) => b.addEventListener('click', () => fxPick(b.dataset.k)));
-$('#fxFan').addEventListener('click', () => { fvFan = !fvFan; fxLay(); });
-$$('.fx-sheet', fxStage).forEach((sh) => sh.addEventListener('click', () => { if (fxStage.dataset.mode === 'fan' && !sh.classList.contains('missing')) fxPick(sh.dataset.k); }));
-$('#fvPrev').addEventListener('click', () => fvShow(fvI - 1));
-$('#fvNext').addEventListener('click', () => fvShow(fvI + 1));
-$('#fvFull').addEventListener('click', () => {
-  const st = fvSteps(fvT)[fvI];
-  const ks = fvT === 'fi' ? ['h'] : ['l', 'm', 'h'].filter((k) => st[k]);
-  const items = ks.map((k) => [scrSrc(st[k]), st[k].w || 1600, st[k].h || 1000, `${fvT === 'fi' ? 'SpecSight' : FID[k]} · ${st.t}`]);
-  openLB(items[0][0], items[0][1], items[0][2], items[0][3], { list: items, i: Math.max(0, ks.indexOf(fvF)) });
-});
-// The first time it comes into view, the sheets are laid down one by one: low, then mid, then high.
-new IntersectionObserver(([en]) => {
-  if (!en.isIntersecting || fvSwept || reduce || fvT === 'fi') return;
-  fvSwept = true;
-  const st = fvSteps(fvT)[fvI];
-  if (!st || !st.l || !st.m) return;
-  fxPick('l');
-  setTimeout(() => fxPick('m'), 1000);
-  setTimeout(() => fxPick('h'), 2000);
-}, { threshold: 0.55 }).observe(fxStage);
-fetch('screens.json').then((r) => r.json()).then((d) => { SCR = d; fvTab('v1'); }).catch(() => { $('#fvTitle').textContent = 'Screens could not load. Refresh the page to try again.'; });
+new IntersectionObserver(([en], ob) => { if (!en.isIntersecting) return; ob.disconnect(); turnEl.classList.add('play'); countDown(); }, { threshold: 0.4 }).observe(turnEl);
+fetch('screens.json').then((r) => r.json()).then((d) => { SCR = d; $$('.ss-film').forEach(buildFilm); }).catch(() => { $$('.ss-film').forEach((f) => { f.textContent = 'Screens could not load. Refresh the page to try again.'; }); });
 
 /* ======================================================= Usability testing: what testers said */
 const AV = { P1: ['#d9497a', 'Participant 1'], P2: ['#2f7fd1', 'Participant 2'], P3: ['#d9822b', 'Participant 3'], IN: ['#8a6d12', 'Course instructor'] };
@@ -1495,64 +1481,44 @@ const FEAT = [
   ['mine', 'Try your own test case', 'Write a case in plain words, or pick from options. SpecSight runs it like the others, and you can add it to the task’s tests.', 'Why', 'The same requirement gets read differently. Your own case covers what the specs missed.'],
   ['summary', 'Proof Capsule and pull request', 'A summary of every spec, test and fix, including what was not tested. Export it, or create the pull request with it attached.', 'Why', 'Evidence matters at handoff, and the summary was what testers liked most.'],
 ];
-// Dealt like cards: while you scroll the stage stays put, each moment lands on top of the last.
-const fdeck = $('#fdeck'), fdStage = $('#fdStage'), fdN = FEAT.length;
-const pad2 = (k) => String(k + 1).padStart(2, '0');
-fdeck.style.height = fdN * 100 + 'vh';
-$('#fdOf').textContent = '/ ' + pad2(fdN - 1);
-$('#fdRoll').replaceChildren(...FEAT.map((f, k) => h('b', {}, pad2(k))));
-const fdCards = FEAT.map(([key, t, d, wk, wd], k) => {
+// Every moment opens up to the full width of the window as it scrolls in. Clips play while on screen; tap one to pause it.
+const reelHost = $('#reel');
+const reelItems = FEAT.map(([key, t, d, wk, wd], k) => {
   const v = h('video', { src: `assets/clips/${key}.mp4`, poster: `assets/clips/${key}-poster.jpg`, muted: '', loop: '', playsinline: '', preload: 'metadata', 'aria-label': t });
   v.muted = true;
-  v.addEventListener('loadedmetadata', () => { if (v.videoWidth) c.style.setProperty('--ar', v.videoWidth / v.videoHeight); });
-  const c = h('div', { class: 'deck-card next', style: `--r:${k % 2 ? 1.2 : -1.2}deg` }, v, h('div', { class: 'deck-mtxt' }, h('h3', {}, h('span', {}, pad2(k)), t), h('p', {}, d), h('div', { class: 'deck-why', html: `<b>${esc(wk)}</b>${esc(wd)}` })));
-  fdStage.append(c);
-  return c;
+  const tap = h('button', { class: 'sv-tap', 'aria-label': `Pause video: ${t}` }, h('span', { 'aria-hidden': 'true' }, '❚❚ Pause'));
+  const frame = h('div', { class: 'rl-frame' }, v, tap);
+  let userPaused = false;
+  tap.addEventListener('click', () => { if (v.paused) { userPaused = false; const p = v.play(); p && p.catch(() => {}); } else { userPaused = true; v.pause(); } });
+  v.addEventListener('play', () => { frame.classList.remove('paused'); tap.setAttribute('aria-label', `Pause video: ${t}`); tap.firstChild.textContent = '❚❚ Pause'; });
+  v.addEventListener('pause', () => { frame.classList.add('paused'); tap.setAttribute('aria-label', `Play video: ${t}`); tap.firstChild.textContent = '▶ Play'; });
+  new IntersectionObserver(([en]) => { if (en.isIntersecting && !userPaused && !reduce) { const p = v.play(); p && p.catch(() => {}); } else v.pause(); }, { threshold: 0.3 }).observe(v);
+  const item = h('section', { class: 'rl-item' },
+    h('div', { class: 'rl-head' }, h('span', { class: 'rl-no', 'aria-hidden': 'true' }, pad2(k)), h('h3', {}, t), h('div', {}, h('p', {}, d), h('p', { class: 'why', html: `<b>${esc(wk)}</b>${esc(wd)}` }))),
+    h('div', { class: 'rl-bleed' }, frame));
+  reelHost.append(item);
+  return { item, frame };
 });
-const fdTxts = FEAT.map(([, t, d, wk, wd]) => { const x = h('div', { class: 'deck-txt down' }, h('h3', {}, t), h('p', {}, d), h('div', { class: 'deck-why', html: `<b>${esc(wk)}</b>${esc(wd)}` })); $('#fdWords').append(x); return x; });
-const fdBtns = FEAT.map(([, t], k) => {
-  const b = h('button', {}, h('span', { class: 'deck-bud', 'aria-hidden': 'true' }, '✿'), t);
-  b.addEventListener('click', () => fdJump(k));
-  $('#fdIndex').append(h('li', {}, b));
-  return b;
-});
-const fdWide = () => matchMedia('(min-width: 900px) and (min-height: 560px)').matches;
-let fdI = -1;
-function fdSet(i) {
-  if (i === fdI) return;
-  fdI = i;
-  fdCards.forEach((c, k) => { c.className = 'deck-card ' + (k === i ? 'on' : k < i ? (k === i - 1 ? 'past' : 'gone') : 'next'); c.setAttribute('aria-hidden', k !== i); const v = c.querySelector('video'); if (k === i && !reduce) { const p = v.play(); p && p.catch(() => {}); } else v.pause(); });
-  fdTxts.forEach((x, k) => { x.className = 'deck-txt ' + (k === i ? 'on' : k < i ? 'up' : 'down'); x.setAttribute('aria-hidden', k !== i); });
-  fdBtns.forEach((b, k) => { b.className = k === i ? 'on' : k < i ? 'seen' : ''; b.querySelector('.deck-ink')?.remove(); if (k === i) { b.setAttribute('aria-current', 'step'); b.append(h('i', { class: 'deck-ink', 'aria-hidden': 'true' })); } else b.removeAttribute('aria-current'); });
-  $('#fdRoll').style.setProperty('--i', i);
-  const hint = $('#fdHint');
-  hint.classList.toggle('end', i === fdN - 1);
-  hint.textContent = i === fdN - 1 ? 'That’s the whole deck.' : 'Scroll to deal the next one ↓';
-}
-function fdJump(k) {
-  const span = fdeck.offsetHeight - innerHeight;
-  scrollTo({ top: fdeck.getBoundingClientRect().top + scrollY + ((k + 0.08) / fdN) * span, behavior: reduce ? 'auto' : 'smooth' });
-}
-let fdRaf = 0;
-function fdScroll() {
-  cancelAnimationFrame(fdRaf);
-  fdRaf = requestAnimationFrame(() => {
-    if (!fdWide()) { fdeck.style.height = ''; return; }
-    fdeck.style.height = fdN * 100 + 'vh';
-    const r = fdeck.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) { fdCards.forEach((c) => c.querySelector('video').pause()); return; }
-    const p = Math.max(0, Math.min(0.9999, -r.top / (fdeck.offsetHeight - innerHeight)));
-    fdSet(Math.floor(p * fdN));
-    fdeck.style.setProperty('--fp', ((p * fdN) % 1).toFixed(3));
+let reelRaf = 0;
+const reelOn = () => {
+  cancelAnimationFrame(reelRaf);
+  reelRaf = requestAnimationFrame(() => {
+    const vh = innerHeight, small = reduce || innerWidth < 700;
+    const s0 = Math.min(0.92, ($('#features .wrap').clientWidth || innerWidth * 0.86) / innerWidth);
+    reelItems.forEach(({ item, frame }) => {
+      if (small) { frame.style.setProperty('--s', 1); frame.style.setProperty('--rad', '0px'); return; }
+      const r = item.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const p = 1 - Math.pow(1 - clamp01((vh - r.top) / (vh * 0.85)), 3);
+      const s = s0 + (1 - s0) * p;
+      frame.style.setProperty('--s', s.toFixed(4));
+      frame.style.setProperty('--rad', `${(28 * (1 - p)) / s}px`);
+    });
   });
-}
-addEventListener('scroll', fdScroll, { passive: true });
-addEventListener('resize', fdScroll);
-fdScroll();
-fdSet(0);
-// On phones the cards simply stack; each clip plays while it is on screen.
-const fdIO = new IntersectionObserver((es) => es.forEach((en) => { if (fdWide()) return; const v = en.target.querySelector('video'); if (en.isIntersecting && !reduce) { const p = v.play(); p && p.catch(() => {}); } else v.pause(); }), { threshold: 0.5 });
-fdCards.forEach((c) => fdIO.observe(c));
+};
+addEventListener('scroll', reelOn, { passive: true });
+addEventListener('resize', reelOn);
+reelOn();
 
 /* ======================================================= Demo */
 $('#demoStart').addEventListener('click', () => {

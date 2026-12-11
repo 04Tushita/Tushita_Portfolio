@@ -1,7 +1,8 @@
+import { SKETCH_AR } from './sketchSizes';
 // Every sketch from Merlin's three ideation boards, cut out one by one.
 // The words are copied from the boards themselves.
 const sk = (n) => `work/merlin/sk/${n}.webp`;
-const s = (id, caption) => ({ id, src: sk(id), thumb: sk(`${id}-s`), caption });
+const s = (id, caption) => ({ id, src: sk(id), thumb: sk(`${id}-s`), caption, ar: SKETCH_AR[id] });
 
 export const sketchStages = [
   {

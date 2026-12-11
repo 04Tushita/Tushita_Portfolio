@@ -9,6 +9,7 @@ const m = (p) => `work/merlin/${p}`;
 const s = (p) => `work/specsight/${p}`;
 const b = (p) => `work/silent-wings/${p}`;
 const l = (p) => `work/design-library/${p}`;
+import { a11yProjects } from './a11y';
 
 export const projects = [
   /* ──────────────────────────── SPECSIGHT ──────────────────────────── */
@@ -277,6 +278,15 @@ export const projects = [
           { t: 'credit', text: 'A project completed in collaboration with the Laboratory for Analytic Sciences (LAS) as part of the MGXD Design Studio.' },
         ],
       },
+      {
+        id: 'day', title: 'Presentation Day', nav: 'The day',
+        blocks: [
+          { t: 'photos', items: [
+            { src: m('day/presentation.webp'), alt: 'Sean Ren, Mia Biehler and Tushita Kaul holding certificates in front of the Merlin title slide', caption: 'Mia Biehler, Tushita Kaul and Sean Ren on presentation day' },
+            { src: m('day/poster.webp'), alt: 'Tushita standing beside the Merlin poster', caption: 'Beside our Merlin poster' },
+          ] },
+        ],
+      },
     ],
   },
 
@@ -350,7 +360,7 @@ export const projects = [
         id: 'vision', title: 'Design Vision', nav: 'Storyboard',
         blocks: [
           { t: 'p', text: 'Here is a storyboard of sketches showing how our interactive concept will unfold and look in practice:' },
-          { t: 'gallery', cols: 3, items: [1, 2, 3, 4, 5, 6].map((i) => ({ src: b(`story-${i}.webp`), caption: `Scene 0${i}` })) },
+          { t: 'film', id: 'sw-story', label: 'storyboard scenes', frames: [1, 2, 3, 4, 5, 6].map((i) => ({ src: b(`story-${i}.webp`), ar: 1200 / 948, paper: true, kicker: 'Storyboard', title: `Scene 0${i}`, alt: `Storyboard sketch, scene ${i}` })) },
         ],
       },
       {
@@ -359,17 +369,22 @@ export const projects = [
           { t: 'p', text: 'I led the design of the interactive interface that accompanies each preserved butterfly specimen. My goal was to create an interface that felt immersive and futuristic without distracting from the specimen itself.' },
           { t: 'p', text: 'After exploring visual references from museums, science exhibits, and futuristic interfaces, I developed a visual language that balanced scientific information with engaging interactions. The interface uses subtle motion, layered information, and clear navigation to encourage exploration while maintaining focus on the butterfly.' },
           { t: 'p', text: 'Rather than overwhelming visitors with lengthy descriptions, information is revealed gradually through interaction, allowing visitors to explore topics that interest them at their own pace.' },
-          { t: 'gallery', cols: 3, items: [
-            { src: b('screen-1.webp'), caption: 'Home Page' },
-            { src: b('screen-2.webp'), caption: 'Stories of Fragility' },
-            { src: b('screen-3.webp'), caption: 'Magic Sliders' },
+          { t: 'displaywalk', groups: [
+            { title: 'Home Page', items: [
+              { src: b('kiosk/home-1.webp'), alt: 'Home page of the interactive display, showing the Monarch butterfly' },
+              { src: b('kiosk/home-2.webp'), alt: 'Home page, zoomed in on the butterfly’s wing' },
+            ] },
+            { title: 'Stories of Fragility', items: [0, 1, 2, 3].map((i) => ({ src: b(`kiosk/story-${i}.webp`), alt: `Stories of Fragility, screen ${i + 1}` })) },
+            { title: 'Magic Sliders', items: [
+              { states: ['slide-0', 'slide-c1', 'slide-c2', 'slide-e1', 'slide-e2', 'slide-m1', 'slide-m2', 'slide-p1', 'slide-p2'].map((n) => b(`kiosk/${n}.webp`)), alt: 'Magic Sliders: moving the sliders changes how the butterfly looks' },
+            ] },
           ] },
         ],
       },
       {
         id: 'beyond', title: 'Beyond the Screen', nav: 'Beyond',
         blocks: [
-          { t: 'features', items: [
+          { t: 'corridor', items: [
             { title: 'Projection Mapping', video: b('wall.mp4'), text: 'Projection mapping transforms the walls into an ambient visual landscape, extending the experience beyond the digital interface and surrounding visitors with subtle butterfly movement and atmospheric visuals.' },
             { title: 'Motion Tracking', videos: [{ src: b('leg1.mp4'), caption: 'When a visitor remains in one place while interacting with the exhibit, a gentle projection of butterflies gradually forms a circle around their feet.' }, { src: b('leg2.mp4'), caption: 'As soon as they begin walking again, the butterflies disperse and continue flying through the corridor.' }], text: 'To encourage visitors to slow down and spend more time exploring, we designed an ambient motion-tracking interaction that responds to prolonged engagement.' },
             { title: 'Gesture Tracking', video: b('touch.mp4'), text: 'Gesture-based interaction through pointing towards a butterfly triggers projection mapping that causes the selected butterfly specimen to softly glow and gently flap its wings, symbolically bringing the preserved specimen back to life.' },
@@ -379,15 +394,13 @@ export const projects = [
       {
         id: 'model', title: 'Bringing the Space to Life', nav: '3D model',
         blocks: [
-          { t: 'video', src: b('model-walkthrough.mp4') },
-          { t: 'gallery', cols: 3, items: [1, 2, 3, 4, 5].map((i) => ({ src: b(`model-${i}.webp`) })), caption: 'Corridor 3D Model' },
+          { t: 'blueprint', video: b('model-walkthrough.mp4'), caption: 'Corridor 3D Model', items: [1, 2, 3, 4, 5].map((i) => ({ src: b(`model-${i}.webp`), wide: i === 3 })) },
         ],
       },
       {
         id: 'prototype', title: 'Prototype of Screens', nav: 'Prototype',
         blocks: [
-          { t: 'kiosk', video: b('prototype-screens.mp4') },
-          { t: 'p', text: 'As the butterfly responds to the visitor’s pointing gesture, the adjacent interactive display activates, presenting species-specific information and conservation stories through an immersive digital interface.' },
+          { t: 'display', video: b('prototype-screens.mp4'), text: 'As the butterfly responds to the visitor’s pointing gesture, the adjacent interactive display activates, presenting species-specific information and conservation stories through an immersive digital interface.' },
         ],
       },
       {
@@ -631,37 +644,29 @@ export const projects = [
     title: 'Designing for Access',
     hook: 'Three projects. One question: who gets left out?',
     summary:
-      'A collection of three accessibility projects, each looking at a different barrier and a different group of people. Full write-ups are on the way.',
+      'Three accessibility projects from GD 575 Accessible Design, each looking at a different barrier and a different group of people: an accessibility audit of an e-commerce site, a data visualization for people with CVI, and a board game redesigned for players with Retinitis Pigmentosa.',
+    thumb: 'work/accessibility/thumb.webp',
+    cover: 'work/accessibility/thumb.webp',
     type: 'Accessibility · Inclusive design',
-    year: '2025 – 26',
+    year: '2026',
     color: 'blush',
-    cardTags: ['Accessibility', 'Coming soon'],
-    comingSoon: true,
+    cardTags: ['Accessibility', '3 projects', 'WCAG'],
     meta: {
       Role: 'Research & design',
       Projects: '3',
-      Timeline: '2025 – 2026',
+      Course: 'GD 575 · Accessible Design',
       Focus: 'Inclusive & accessible design',
-      Tools: 'Figma, screen readers, WCAG',
+      Tools: 'Keyboard navigation, VoiceOver, Colour Contrast Analyzer, Figma',
     },
-    glance: {
-      'The idea': 'Accessibility isn’t a checklist at the end. Each of these projects starts with the people a typical design leaves out.',
-      'What’s inside': 'Three short case studies, each with the barrier, the people affected, what I designed and what I learned.',
-      Status: 'Being written up now. Ask me about them in the meantime.',
-    },
-    subprojects: [
-      { name: 'Project one', label: 'Coming soon', problem: 'The barrier and who it affects.', approach: 'How I researched it and what I designed.', outcome: 'What changed, and what I learned.' },
-      { name: 'Project two', label: 'Coming soon', problem: 'The barrier and who it affects.', approach: 'How I researched it and what I designed.', outcome: 'What changed, and what I learned.' },
-      { name: 'Project three', label: 'Coming soon', problem: 'The barrier and who it affects.', approach: 'How I researched it and what I designed.', outcome: 'What changed, and what I learned.' },
-    ],
     sections: [
       { id: 'why', title: 'Why accessibility', nav: 'Why', blocks: [
         { t: 'lead', text: 'Up to one in four adults in the US has a disability, according to the CDC. Designing with them in mind makes things better for everyone.' },
-        { t: 'p', text: 'This page brings together three projects where accessibility was the starting point, not the last step. Each one is summarised below, with the full story to follow.' },
+        { t: 'p', text: 'This page brings together three projects where accessibility was the starting point, not the last step.' },
       ] },
-      { id: 'projects', title: 'The three projects', nav: 'Projects', blocks: [{ t: 'subprojects' }] },
+      { id: 'projects', title: 'The three projects', nav: 'Projects', blocks: [{ t: 'links', ids: ['a11y-audit', 'a11y-dataviz', 'a11y-chowka'] }] },
     ],
   },
+  ...a11yProjects,
 ];
 
 export const getProject = (id) => projects.find((p) => p.id === id);

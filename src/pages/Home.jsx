@@ -111,7 +111,6 @@ function Hero() {
       <div className="wrap hero-in">
         <div className="hero-design">
           <div className="hero-text">
-            <Reveal as="p" className="hero-hi scribble">namaste, and hello! <span aria-hidden="true">✿</span></Reveal>
             <Reveal as="h1" className="hero-title" delay={60}>I’m <span className="hero-name">Tushita Kaul</span></Reveal>
             <Reveal as="p" className="intro" delay={120}>
               A product designer with an engineer’s brain, making <span className="hl">AI</span> and <span className="hl hl2">enterprise tools</span> feel <span className="hl hl3">simple</span>.
@@ -220,7 +219,7 @@ function Work() {
         <h2 id="work-title" className="h2">My work</h2>
       </Reveal>
       <div className="wgrid" ref={ref}>
-        {projects.map((p, i) => <Card key={p.id} p={p} i={i} />)}
+        {projects.filter((p) => !p.group).map((p, i) => <Card key={p.id} p={p} i={i} />)}
       </div>
     </section>
   );
