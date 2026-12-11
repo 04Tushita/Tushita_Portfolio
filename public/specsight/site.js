@@ -341,7 +341,7 @@ document.addEventListener('keydown', (e) => {
   }
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
   const d = e.key === 'ArrowRight' ? 1 : -1;
-  if (a && a.closest && a.closest('#sbox, #tl')) { e.preventDefault(); stUser(); stStep(d); return; }
+  if (a && a.closest && a.closest('.fv')) { if (a.id === 'fvRange') return; e.preventDefault(); if (fvT !== 'turn') fvShow(fvI + d); return; }
   if (a && a.closest && a.closest('#ivp, #roles')) { e.preventDefault(); ivStep(d); return; }
   e.preventDefault();
   goSec(d);
@@ -1249,59 +1249,71 @@ $('#flowSS').addEventListener('click', (e) => {
 });
 
 
-/* ======================================================= Sketch-to-screen studio */
-const STEPS = [
-  { v: 'Version 1', k: 's1', t: 'Sketches' }, { v: 'Version 1', k: 'l1', t: 'Low fidelity' }, { v: 'Version 1', k: 'm1', t: 'Mid fidelity' }, { v: 'Version 1', k: 'h1', t: 'High fidelity' },
-  { v: 'Usability test', k: 'turn', t: 'What testing changed' },
-  { v: 'Version 2', k: 's2', t: 'Sketches' }, { v: 'Version 2', k: 'l2', t: 'Low fidelity' }, { v: 'Version 2', k: 'm2', t: 'Mid fidelity' }, { v: 'Version 2', k: 'h2', t: 'High fidelity' },
-  { v: 'Final', k: 'fi', t: 'SpecSight' },
-];
-const DARKSETS = new Set(['h1', 'h2', 'fi']);
-const AUTO_MS = 4200, TURN_MS = 9000, IDLE_MS = 9000;
-let SCR = null, stI = 0, scI = 0, stView = 'one', stLast = -1e9, stT0 = performance.now(), stIn = false, stHeld = false;
-const screenEl = $('#screen'), film = $('#film'), sAll = $('#sAll'), turnEl = $('#turn'), sOne = $('#sOne'), tlEl = $('#tl');
+/* ======================================================= Sketch-to-screen: one screen, growing up */
+let SCR = null, fvT = 'v1', fvI = 0, fvP = 'lh', fvSwept = false;
+const fvCmp = $('#fvCmp'), fvRange = $('#fvRange'), turnEl = $('#turn'), fvMain = $('#fvMain'), fvSk = $('#fvSk');
 const scrSrc = (it) => 'assets/screens/' + it.f;
-const stList = () => (STEPS[stI].k === 'turn' ? [] : SCR[STEPS[stI].k]);
-function stUser() { stLast = performance.now(); stT0 = performance.now(); }
-const tlBtns = [];
-let lastV = '';
-STEPS.forEach((st, i) => {
-  if (st.v !== lastV && st.k !== 'turn') { tlEl.append(h('div', { class: 'tl-v' }, st.v)); lastV = st.v; }
-  if (st.k === 'turn') lastV = '';
-  const b = h('button', { class: 'tls' + (st.k === 'turn' ? ' test' : '') + (st.k === 'fi' ? ' fin' : '') }, h('i'), h('span', {}, st.k === 'turn' ? 'Usability test' : st.t), h('small', {}, ''));
-  b.addEventListener('click', () => { stUser(); stGo(i, 0, 1); });
-  tlEl.append(b);
-  tlBtns.push(b);
-});
-function stGo(i, k = 0, dir = 1) {
-  const changed = i !== stI || !film.childElementCount;
-  stI = (i + STEPS.length) % STEPS.length;
-  const st = STEPS[stI];
-  tlBtns.forEach((b, j) => { b.classList.toggle('on', j === stI); b.classList.toggle('done', j < stI); });
-  const on = tlBtns[stI];
-  if (tlEl.scrollWidth > tlEl.clientWidth + 4) tlEl.scrollTo({ left: on.offsetLeft - tlEl.clientWidth / 2 + on.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
-  if (st.k === 'turn') {
-    $('#sVer').textContent = 'Usability test · between versions';
-    $('#sCnt').textContent = '';
-    sOne.hidden = true; sAll.hidden = true; turnEl.hidden = false;
-    $('#sView').style.visibility = 'hidden';
-    turnEl.classList.remove('play');
-    void turnEl.offsetWidth;
-    requestAnimationFrame(() => turnEl.classList.add('play'));
-    countDown();
-    stT0 = performance.now();
-    return;
+const FID = { l: 'Low fidelity', m: 'Mid fidelity', h: 'High fidelity' };
+// Each step of a round lines up across fidelities; version 2 added two steps at high fidelity only.
+function fvSteps(t) {
+  if (!SCR) return [];
+  if (t === 'fi') return SCR.fi.map((it) => ({ t: it.t, d: it.d, h: it }));
+  const n = t === 'v1' ? '1' : '2';
+  const L = SCR['l' + n], M = SCR['m' + n], H = SCR['h' + n];
+  return H.map((hi) => ({ t: hi.t, d: hi.d, h: hi, l: L.find((x) => x.t === hi.t), m: M.find((x) => x.t === hi.t) }));
+}
+function fvSetX(v) { fvCmp.style.setProperty('--x', v + '%'); fvRange.value = v; }
+function fvShow(i, force) {
+  const list = fvSteps(fvT);
+  if (!list.length) return;
+  fvI = (i + list.length) % list.length;
+  const st = list[fvI];
+  const pair = fvP.split('');
+  const a = st[pair[0]], b = st[pair[1]];
+  const single = fvT === 'fi' || !a || !b;
+  fvCmp.classList.toggle('single', single);
+  $('#fvPair').style.visibility = fvT === 'fi' ? 'hidden' : '';
+  $('#fvNote').hidden = !(fvT !== 'fi' && single);
+  const A = $('#fvA'), B = $('#fvB');
+  const showA = single ? st.h : a, showB = single ? st.h : b;
+  [A, B].forEach((im) => im.classList.remove('in'));
+  A.src = scrSrc(showA); B.src = scrSrc(showB);
+  A.alt = single ? st.t : `${FID[pair[0]]}: ${st.t}`; B.alt = single ? '' : `${FID[pair[1]]}: ${st.t}`;
+  requestAnimationFrame(() => [A, B].forEach((im) => im.classList.add('in')));
+  $('#fvLabA').textContent = FID[pair[0]]; $('#fvLabB').textContent = FID[pair[1]];
+  fvCmp.classList.toggle('dark', !single ? pair[0] === 'h' : true);
+  $('#fvNum').textContent = String(fvI + 1).padStart(2, '0');
+  $('#fvTitle').textContent = st.t;
+  $('#fvDesc').textContent = st.d || '';
+  $('#fvCnt').textContent = `${fvI + 1} / ${list.length}`;
+  const cap = $('.fv-txt'); cap.classList.remove('anim'); void cap.offsetWidth; cap.classList.add('anim');
+  $$('.fv-step', $('#fvSteps')).forEach((b, j) => { b.classList.toggle('on', j === fvI); b.setAttribute('aria-selected', j === fvI); });
+  const t = $('#fvSteps').children[fvI];
+  if (t) $('#fvSteps').scrollTo({ left: t.offsetLeft - $('#fvSteps').clientWidth / 2 + t.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+  [list[fvI + 1]].filter(Boolean).forEach((nx) => ['l', 'm', 'h'].forEach((k) => { if (nx[k]) { const p = new Image(); p.src = scrSrc(nx[k]); } }));
+}
+function fvTab(t) {
+  fvT = t;
+  $$('#fvTabs button').forEach((b) => { b.classList.toggle('on', b.dataset.t === t); b.setAttribute('aria-selected', b.dataset.t === t); });
+  const isTurn = t === 'turn';
+  turnEl.hidden = !isTurn; fvMain.hidden = isTurn;
+  fvSk.hidden = isTurn || t === 'fi';
+  if (isTurn) { turnEl.classList.remove('play'); void turnEl.offsetWidth; requestAnimationFrame(() => turnEl.classList.add('play')); countDown(); return; }
+  if (t !== 'fi') {
+    const sk = SCR['s' + (t === 'v1' ? '1' : '2')];
+    $('#fvSkRow').replaceChildren(...sk.map((it, j) => {
+      const b = h('button', { class: 'fv-paper', style: `--r:${((j % 3) - 1) * 1.6}deg`, 'aria-label': `Sketch: ${it.t}` }, h('img', { src: scrSrc(it), alt: '', loading: 'lazy' }), h('span', {}, it.t));
+      b.addEventListener('click', () => openLB(scrSrc(it), it.w || 1600, it.h || 1000, `Sketch · ${it.t}`, { list: sk.map((x) => [scrSrc(x), x.w || 1600, x.h || 1000, `Sketch · ${x.t}`]), i: j }));
+      return b;
+    }));
   }
-  turnEl.hidden = true;
-  $('#sView').style.visibility = '';
-  sOne.hidden = stView !== 'one'; sAll.hidden = stView !== 'all';
-  if (changed) {
-    const list = stList();
-    screenEl.classList.toggle('dark', DARKSETS.has(st.k));
-    film.replaceChildren(...list.map((it, j) => { const b = h('button', { class: 'fm', 'aria-label': `${it.n} ${it.t}` }, h('img', { src: scrSrc(it), alt: '', loading: 'lazy' }), h('i')); b.addEventListener('click', () => { stUser(); stShow(j, j > scI ? 1 : -1); }); return b; }));
-    sAll.replaceChildren(...list.map((it, j) => { const b = h('button', { class: 'sg', style: `animation-delay:${Math.min(j, 16) * 30}ms` }, h('img', { src: scrSrc(it), alt: it.t, loading: 'lazy' }), h('div', {}, h('small', {}, `${it.n}`), it.t)); b.addEventListener('click', () => { stUser(); stSetView('one'); stShow(j, 1, true); }); return b; }));
-  }
-  stShow(k, dir, true);
+  const list = fvSteps(t);
+  $('#fvSteps').replaceChildren(...list.map((st, j) => {
+    const b = h('button', { class: 'fv-step', role: 'tab', 'aria-label': `${j + 1}. ${st.t}` }, h('img', { src: scrSrc(st.h), alt: '', loading: 'lazy' }), h('span', {}, h('small', {}, String(j + 1).padStart(2, '0')), st.t));
+    b.addEventListener('click', () => fvShow(j));
+    return b;
+  }));
+  fvShow(0, true);
 }
 function countDown() {
   const el = $('#tNew');
@@ -1311,77 +1323,33 @@ function countDown() {
   el.textContent = '28';
   requestAnimationFrame(tick);
 }
-function stShow(k, dir = 1, force) {
-  const list = stList();
-  if (!list.length) return;
-  k = (k + list.length) % list.length;
-  if (k === scI && !force && screenEl.querySelector('img')) return;
-  scI = k;
-  const it = list[k], st = STEPS[stI];
-  const old = $$('img', screenEl);
-  const im = h('img', { src: scrSrc(it), alt: `${st.v}, ${st.t}: ${it.t}`, class: 'in', draggable: 'false' });
-  screenEl.append(im);
-  const go = () => requestAnimationFrame(() => requestAnimationFrame(() => im.classList.remove('in')));
-  if (im.complete) go(); else { im.onload = go; im.onerror = go; }
-  old.forEach((o) => { o.classList.add('out'); setTimeout(() => o.remove(), 850); });
-  $('#sVer').textContent = `${st.v} · ${st.t}`;
-  $('#sCnt').textContent = `${String(k + 1).padStart(2, '0')} / ${list.length}`;
-  tlBtns[stI].querySelector('small').textContent = `${k + 1}/${list.length}`;
-  tlBtns.forEach((b, j) => { if (j !== stI && STEPS[j].k !== 'turn') b.querySelector('small').textContent = SCR[STEPS[j].k].length; });
-  $('#sNum').textContent = String(k + 1).padStart(2, '0');
-  $('#sTitle').textContent = it.t;
-  $('#sDesc').textContent = it.d || (st.k.startsWith('s') ? 'Hand-drawn sketch.' : '');
-  const cap = $('#scap > div');
-  cap.classList.remove('anim'); void cap.offsetWidth; cap.classList.add('anim');
-  $$('.fm', film).forEach((b, j) => b.classList.toggle('on', j === k));
-  const t = film.children[k];
-  if (t) film.scrollTo({ left: t.offsetLeft - film.clientWidth / 2 + t.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
-  const nx = list[(k + 1) % list.length];
-  if (nx) { const p = new Image(); p.src = scrSrc(nx); }
-  stT0 = performance.now();
-}
-function stStep(d) {
-  const st = STEPS[stI];
-  if (st.k === 'turn') { d > 0 ? stGo(stI + 1, 0, 1) : stGo(stI - 1, SCR[STEPS[stI - 1].k].length - 1, -1); return; }
-  const list = stList();
-  if (scI + d >= list.length) stGo(stI + 1, 0, 1);
-  else if (scI + d < 0) { const pi = (stI - 1 + STEPS.length) % STEPS.length; stGo(pi, STEPS[pi].k === 'turn' ? 0 : SCR[STEPS[pi].k].length - 1, -1); }
-  else stShow(scI + d, d);
-}
-function stSetView(v) {
-  stView = v;
-  $$('#sView button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
-  if (STEPS[stI].k === 'turn') return;
-  sOne.hidden = v !== 'one';
-  sAll.hidden = v !== 'all';
-}
-$$('#sView button').forEach((b) => b.addEventListener('click', () => { stUser(); stSetView(b.dataset.v); }));
-$('#sPrev').addEventListener('click', () => { stUser(); stStep(-1); });
-$('#sNext').addEventListener('click', () => { stUser(); stStep(1); });
-function stHold(v) { stHeld = v; screenEl.classList.toggle('hold', v); stT0 = performance.now(); }
-screenEl.addEventListener('click', () => { stHold(!stHeld); if (!stHeld) stLast = -1e9; });
-screenEl.addEventListener('dblclick', () => {
-  stHold(true);
-  const st = STEPS[stI], list = stList();
-  openLB(scrSrc(list[scI]), list[scI].w || 1600, list[scI].h || 1000, `${st.v} · ${st.t} · ${list[scI].t}`, { list: list.map((it) => [scrSrc(it), it.w || 1600, it.h || 1000, `${st.v} · ${st.t} · ${it.t}`]), i: scI });
+$$('#fvTabs button').forEach((b) => b.addEventListener('click', () => fvTab(b.dataset.t)));
+$$('#fvPair button').forEach((b) => b.addEventListener('click', () => { fvP = b.dataset.p; $$('#fvPair button').forEach((x) => x.classList.toggle('on', x === b)); fvShow(fvI); }));
+fvRange.addEventListener('input', () => fvSetX(fvRange.value));
+$('#fvPrev').addEventListener('click', () => fvShow(fvI - 1));
+$('#fvNext').addEventListener('click', () => fvShow(fvI + 1));
+$('#fvFull').addEventListener('click', () => {
+  const st = fvSteps(fvT)[fvI];
+  const ks = fvT === 'fi' ? ['h'] : ['l', 'm', 'h'].filter((k) => st[k]);
+  const items = ks.map((k) => [scrSrc(st[k]), st[k].w || 1600, st[k].h || 1000, `${fvT === 'fi' ? 'SpecSight' : FID[k]} · ${st.t}`]);
+  openLB(items[0][0], items[0][1], items[0][2], items[0][3], { list: items, i: Math.max(0, ks.indexOf(fvP[1])) });
 });
-let stSw = null;
-screenEl.addEventListener('touchstart', (e) => { stSw = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
-screenEl.addEventListener('touchend', (e) => { if (!stSw) return; const dx = e.changedTouches[0].clientX - stSw[0], dy = e.changedTouches[0].clientY - stSw[1]; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { e.preventDefault(); stUser(); stStep(dx < 0 ? 1 : -1); } stSw = null; });
-new IntersectionObserver(([en]) => { stIn = en.isIntersecting; stT0 = performance.now(); }, { threshold: 0.35 }).observe($('#sbox'));
-function stTick(now) {
-  const isTurn = STEPS[stI].k === 'turn';
-  const can = SCR && !stHeld && stIn && (stView === 'one' || isTurn) && !$('#lb').classList.contains('open') && now - stLast > IDLE_MS && !reduce;
-  const bar = !isTurn && film.children[scI] ? film.children[scI].querySelector('i') : null;
-  if (!can) { if (bar) bar.style.transform = 'scaleX(0)'; stT0 = now; }
-  else {
-    const p = (now - stT0) / (isTurn ? TURN_MS : AUTO_MS);
-    if (bar) bar.style.transform = `scaleX(${Math.min(1, p)})`;
-    if (p >= 1) stStep(1);
-  }
-  requestAnimationFrame(stTick);
-}
-fetch('screens.json').then((r) => r.json()).then((d) => { SCR = d; tlBtns.forEach((b, j) => { if (STEPS[j].k !== 'turn') b.querySelector('small').textContent = SCR[STEPS[j].k].length; else b.querySelector('small').textContent = '28→17'; }); stGo(0, 0, 1); requestAnimationFrame(stTick); }).catch(() => { $('#sTitle').textContent = 'Screens could not load. Refresh the page to try again.'; });
+// The first time it comes into view, the divider sweeps once so people see they can drag it.
+new IntersectionObserver(([en]) => {
+  if (!en.isIntersecting || fvSwept || reduce) return;
+  fvSwept = true;
+  const t0 = performance.now();
+  const keys = [[0, 50], [0.35, 82], [0.75, 18], [1, 50]];
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / 2200);
+    let v = 50;
+    for (let k = 1; k < keys.length; k++) if (p <= keys[k][0]) { const [p0, v0] = keys[k - 1], [p1, v1] = keys[k]; v = v0 + (v1 - v0) * ease((p - p0) / (p1 - p0)); break; }
+    fvSetX(v);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  setTimeout(() => requestAnimationFrame(step), 400);
+}, { threshold: 0.5 }).observe(fvCmp);
+fetch('screens.json').then((r) => r.json()).then((d) => { SCR = d; fvTab('v1'); }).catch(() => { $('#fvTitle').textContent = 'Screens could not load. Refresh the page to try again.'; });
 
 /* ======================================================= Usability testing: what testers said */
 const AV = { P1: ['#d9497a', 'Participant 1'], P2: ['#2f7fd1', 'Participant 2'], P3: ['#d9822b', 'Participant 3'], IN: ['#8a6d12', 'Course instructor'] };

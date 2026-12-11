@@ -58,29 +58,93 @@ export const useLightbox = () => useContext(LightboxCtx);
 
 export function LightboxProvider({ children }) {
   const [item, setItem] = useState(null);
-  useEffect(() => {
-    if (!item) return;
-    const onKey = (e) => e.key === 'Escape' && setItem(null);
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [item]);
   return (
     <LightboxCtx.Provider value={setItem}>
       {children}
-      {item && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" onClick={() => setItem(null)}>
-          <button className="lb-close" aria-label="Close" onClick={() => setItem(null)}>×</button>
-          <div className="lb-scroll" onClick={(e) => e.stopPropagation()}>
-            <img src={item.src} alt={item.caption || ''} />
-          </div>
-          {item.caption && <p className="lb-cap">{item.caption}</p>}
+      {item && <Viewer item={item} onClose={() => setItem(null)} />}
+    </LightboxCtx.Provider>
+  );
+}
+
+/* Full-screen viewer: zoom in with the wheel, a pinch, a double-click or the buttons,
+   drag to look around, and step through a set with the arrows. */
+function Viewer({ item, onClose }) {
+  const list = item.list || [{ src: item.src, caption: item.caption, title: item.title }];
+  const [i, setI] = useState(item.index || 0);
+  const [z, setZ] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const drag = useRef(null);
+  const pinch = useRef(null);
+  const cur = list[i];
+  const reset = () => { setZ(1); setPan({ x: 0, y: 0 }); };
+  const go = (d) => { if (list.length < 2) return; setI((k) => (k + d + list.length) % list.length); reset(); };
+  const zoomTo = (nz, cx = 0, cy = 0) => {
+    nz = Math.max(1, Math.min(5, nz));
+    setPan((p) => (nz === 1 ? { x: 0, y: 0 } : { x: cx - ((cx - p.x) * nz) / z, y: cy - ((cy - p.y) * nz) / z }));
+    setZ(nz);
+  };
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowRight') go(1);
+      else if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === '+' || e.key === '=') zoomTo(z * 1.5);
+      else if (e.key === '-') zoomTo(z / 1.5);
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+  });
+  const rel = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2];
+  };
+  return (
+    <div className="lightbox viewer" role="dialog" aria-modal="true" aria-label={cur.title || 'Image viewer'}>
+      <div className="vw-top">
+        <span className="vw-count">{list.length > 1 ? `${String(i + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}` : ''}</span>
+        <div className="vw-tools">
+          <button onClick={() => zoomTo(z / 1.5)} disabled={z <= 1} aria-label="Zoom out">−</button>
+          <span className="vw-z">{Math.round(z * 100)}%</span>
+          <button onClick={() => zoomTo(z * 1.5)} disabled={z >= 5} aria-label="Zoom in">+</button>
+          <button className="vw-fit" onClick={reset} disabled={z === 1}>Fit</button>
+        </div>
+        <button className="lb-close" aria-label="Close" onClick={onClose}>×</button>
+      </div>
+      <div
+        className={`vw-stage ${z > 1 ? 'zoomed' : ''}`}
+        onClick={(e) => { if (e.target === e.currentTarget && z === 1) onClose(); }}
+        onWheel={(e) => { const [cx, cy] = rel(e); zoomTo(z * (e.deltaY < 0 ? 1.18 : 1 / 1.18), cx, cy); }}
+        onDoubleClick={(e) => { const [cx, cy] = rel(e); zoomTo(z > 1 ? 1 : 2.5, cx, cy); }}
+        onPointerDown={(e) => { if (z > 1) { drag.current = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y }; e.currentTarget.setPointerCapture(e.pointerId); } }}
+        onPointerMove={(e) => { const d = drag.current; if (d) setPan({ x: d.px + e.clientX - d.x, y: d.py + e.clientY - d.y }); }}
+        onPointerUp={() => { drag.current = null; }}
+        onTouchStart={(e) => { if (e.touches.length === 2) { const [a, b] = e.touches; pinch.current = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z }; } }}
+        onTouchMove={(e) => { if (e.touches.length === 2 && pinch.current) { const [a, b] = e.touches; zoomTo(pinch.current.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.current.d); } }}
+        onTouchEnd={() => { pinch.current = null; }}
+      >
+        <img
+          key={cur.src}
+          src={cur.src}
+          alt={cur.caption || cur.title || ''}
+          draggable="false"
+          style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${z})` }}
+        />
+        {z === 1 && <span className="vw-hint">Scroll, pinch or double-click to zoom · drag to look around</span>}
+      </div>
+      {list.length > 1 && (
+        <>
+          <button className="vw-nav prev" onClick={() => go(-1)} aria-label="Previous image"><Arrow dir="left" /></button>
+          <button className="vw-nav next" onClick={() => go(1)} aria-label="Next image"><Arrow /></button>
+        </>
+      )}
+      {(cur.title || cur.caption) && (
+        <div className="vw-cap">
+          {cur.title && <b>{cur.title}</b>}
+          {cur.caption && <p>{cur.caption}</p>}
         </div>
       )}
-    </LightboxCtx.Provider>
+    </div>
   );
 }
 

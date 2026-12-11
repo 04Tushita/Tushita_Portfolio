@@ -191,7 +191,7 @@ export const projects = [
         blocks: [
           { t: 'p', text: 'Before designing any interface concepts, we mapped her responsibilities throughout the reporting lifecycle to understand where she gathered information, where decisions were made, and where uncertainty entered the process.' },
           { t: 'p', text: 'The journey map helped us identify recurring pain points, emotional highs and lows, coordination challenges, and opportunities for AI-assisted support throughout Aisha’s workflow.' },
-          { t: 'img', src: m('journey-map.webp'), caption: 'Aisha’s user journey map' },
+          { t: 'journey', caption: 'Aisha’s user journey map' },
           { t: 'h3', text: 'Key Pain Points Considered' },
           { t: 'cards', items: [
             { title: 'Lacks Personalized Workspace', text: 'Despite seeing team-wide workflows, senior releasers can’t efficiently prioritize tasks or customize report review queues.' },
@@ -206,11 +206,7 @@ export const projects = [
           { t: 'p', text: 'Here, we began exploring multiple interface concepts through rapid sketching. Rather than committing to a single solution, each team member independently generated concepts.' },
           { t: 'h3', text: 'Designing Through Critique' },
           { t: 'p', text: 'Through classroom critiques and discussions with our instructor, we refined these ideas into clearer interaction patterns before translating them into mid-fidelity screens.' },
-          { t: 'gallery', cols: 1, items: [
-            { src: m('sketches-initial.webp'), caption: 'Initial Idea Sketches' },
-            { src: m('sketches-concepts.webp'), caption: 'Concepts Sketches' },
-            { src: m('sketches-final.webp'), caption: 'Final Variation Sketches' },
-          ] },
+          { t: 'sketches' },
         ],
       },
       {
@@ -295,6 +291,7 @@ export const projects = [
       'For the Museum of Life and Science in Durham, we turned preserved butterfly specimens into an immersive conservation experience, with projection, motion and gesture tracking. I led the interface design.',
     thumb: b('thumb.webp'),
     cover: b('cover.webp'),
+    heroKiosks: [b('kiosk/story-2.webp'), b('kiosk/home-1.webp'), b('kiosk/slide-p2.webp')],
     type: 'Immersive · Spatial',
     year: '2025',
     color: 'teal',
@@ -396,7 +393,7 @@ export const projects = [
       {
         id: 'prototype', title: 'Prototype of Screens', nav: 'Prototype',
         blocks: [
-          { t: 'video', src: b('prototype-screens.mp4') },
+          { t: 'kiosk', video: b('prototype-screens.mp4') },
           { t: 'p', text: 'As the butterfly responds to the visitor’s pointing gesture, the adjacent interactive display activates, presenting species-specific information and conservation stories through an immersive digital interface.' },
         ],
       },

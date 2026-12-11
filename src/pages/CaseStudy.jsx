@@ -7,6 +7,7 @@ import { ProjectLink } from '../components/Layout';
 import { featured } from '../data/profile';
 import { AccessCover } from './Home';
 import { asset } from '../lib/asset';
+import { CaseHero, JourneyExplorer, Kiosk, NeedsMap, SketchStudio } from './caseParts';
 
 /* Features: the screen stays pinned while each feature scrolls past and takes its turn. */
 function Features({ items }) {
@@ -184,51 +185,6 @@ function Selves({ items }) {
 }
 
 /* Her findings chart, revealed column by column: needs → today's spaces → solutions. */
-const VIZ_STEPS = [
-  { label: 'Student needs', cut: 82, text: 'Six themes from our thematic analysis of student responses.' },
-  { label: 'Today’s spaces', cut: 50, text: 'How well the study carrels, study tables and multipurpose room meet them. Red lines are poorly addressed, pink lines partially addressed.' },
-  { label: 'Potential solutions', cut: 0, text: 'Lavender lines lead to the proposed or needed solution for each need.' },
-];
-function FindingsViz({ src }) {
-  const ref = useRef(null);
-  const [step, setStep] = useState(-1);
-  const [auto, setAuto] = useState(true);
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setStep((s) => (s < 0 ? 0 : s)); io.disconnect(); } }, { threshold: 0.45 });
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!auto || step < 0 || step >= VIZ_STEPS.length - 1) return;
-    const t = setTimeout(() => setStep((s) => s + 1), 2600);
-    return () => clearTimeout(t);
-  }, [step, auto]);
-  const cur = VIZ_STEPS[Math.max(0, step)];
-  return (
-    <figure className="cs-viz" ref={ref}>
-      <div className="viz-steps" role="tablist" aria-label="Walk through the chart">
-        {VIZ_STEPS.map((s, k) => (
-          <button key={s.label} role="tab" aria-selected={k === step} className={k <= step ? (k === step ? 'on' : 'done') : ''} onClick={() => { setAuto(false); setStep(k); }}>
-            <span className="num">{k + 1}</span>{s.label}
-          </button>
-        ))}
-        <button className="viz-replay" onClick={() => { setAuto(true); setStep(0); }}>Replay ↺</button>
-      </div>
-      <div className="viz-stage">
-        <Img src={src} caption="How student needs relate to the current library setup and potential improvements." />
-        <span className="viz-mask" style={{ clipPath: `inset(0 0 0 ${100 - (step < 0 ? 100 : cur.cut)}%)` }} aria-hidden="true" />
-        <span className="viz-scan" style={{ left: `${100 - (step < 0 ? 100 : cur.cut)}%`, opacity: step >= 0 && cur.cut > 0 ? 1 : 0 }} aria-hidden="true" />
-      </div>
-      <p className="viz-text" key={step}>{cur.text}</p>
-      <ul className="viz-legend">
-        <li><i className="lg-poor" />Poorly addressed</li>
-        <li><i className="lg-part" />Partially addressed</li>
-        <li><i className="lg-need" />Proposed / needed solution</li>
-      </ul>
-    </figure>
-  );
-}
-
 function MethodPart({ x }) {
   if (typeof x === 'string') return <p>{x}</p>;
   if (x.list) { const L = x.ordered ? 'ol' : 'ul'; return <L className={`m-list ${x.ordered ? 'ordered' : ''}`}>{x.list.map((it) => <li key={it}>{it}</li>)}</L>; }
@@ -362,7 +318,10 @@ function Block({ b }) {
     case 'features': return <Features items={b.items} />;
     case 'subprojects': return <SubProjects items={b.project.subprojects} />;
     case 'themes': return <Themes items={b.items} />;
-    case 'findingsviz': return <FindingsViz src={b.src} />;
+    case 'findingsviz': return <NeedsMap src={b.src} />;
+    case 'sketches': return <SketchStudio />;
+    case 'journey': return <JourneyExplorer caption={b.caption} />;
+    case 'kiosk': return <Kiosk video={b.video} />;
     case 'flow':
       return (
         <div className="cs-flow">
@@ -526,7 +485,7 @@ function Next({ current }) {
   );
 }
 
-const WIDE = new Set(['img', 'video', 'gallery', 'carousel', 'features', 'method', 'findingsviz', 'themes', 'embed', 'subprojects', 'table', 'priority', 'persona', 'goals', 'flow', 'credit']);
+const WIDE = new Set(['img', 'video', 'gallery', 'carousel', 'features', 'method', 'findingsviz', 'themes', 'embed', 'subprojects', 'table', 'priority', 'persona', 'goals', 'flow', 'credit', 'sketches', 'journey', 'kiosk']);
 const isWide = (b) => WIDE.has(b.t) || (b.t === 'cards' && b.items.some((c) => c.kicker));
 
 /* A chapter: the heading sits beside the writing; pictures and interactive pieces get the full width. */
@@ -586,20 +545,8 @@ export default function CaseStudy() {
   return (
     <article className={`cs tone-${p.color}`}>
       <CaseBar p={p} active={active} jump={jump} />
-      <header className="wrap cs-hero" id="top">
-        <Reveal className="cs-hero-card">
-          <div className="cs-hero-text">
-            <h1 className="cs-title">{p.caseTitle || p.title}</h1>
-            <p className="cs-hook">{p.subtitle || p.hook}</p>
-            <div className="cs-tags">
-              {(p.tags || [p.type]).map((t) => <span key={t} className="pill">{t}</span>)}
-              {p.comingSoon && <span className="pill">Write-up in progress</span>}
-            </div>
-          </div>
-          <div className="cs-hero-shot">
-            {p.cover ? <Img src={p.cover} caption={p.title} /> : <AccessCover />}
-          </div>
-        </Reveal>
+      <CaseHero p={p} cover={p.cover ? <img src={asset(p.cover)} alt="" /> : <AccessCover />} />
+      <div className="wrap cs-hero">
         <div className="cs-intro">
           <Reveal as="p" className="cs-sum">{p.summary}</Reveal>
           <Reveal as="dl" className="cs-meta">
@@ -618,7 +565,7 @@ export default function CaseStudy() {
             </a>
           </Reveal>
         )}
-      </header>
+      </div>
 
       <div className="wrap cs-body">
         {p.sections.map((s, i) => <Chapter key={s.id} s={s} i={i} p={p} />)}
