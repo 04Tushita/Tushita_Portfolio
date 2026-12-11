@@ -8,7 +8,7 @@ import { featured } from '../data/profile';
 import { AccessCover } from './Home';
 import { asset } from '../lib/asset';
 import { CaseHero, JourneyExplorer, NeedsMap } from './caseParts';
-import { Reel, Film, Corridor, MuseumDisplay, DisplayWalk, Blueprint } from './showcase';
+import { Line, Immersive, MagicSliders } from './showcase';
 import { sketchStages } from '../data/merlinSketches';
 
 /* Features: the screen stays pinned while each feature scrolls past and takes its turn. */
@@ -317,22 +317,21 @@ function Block({ b }) {
         </figure>
       );
     case 'carousel': return <Carousel items={b.items} caption={b.caption} wide={b.wide} />;
-    case 'features': return <Reel items={b.items} />;
-    case 'film': return <Film frames={b.frames} label={b.label} layerNames={b.layerNames} id={b.id} />;
-    case 'corridor': return <Corridor items={b.items} />;
+    case 'features': return <Immersive items={b.items} butterflies={b.butterflies} />;
+    case 'film': return <Line sets={[{ key: 'all', items: b.frames }]} label={b.label} tall={b.tall} />;
+    case 'line': return <Line sets={b.sets} label={b.label} fidelity={b.fidelity} tall={b.tall} dark={b.dark} initial={b.initial} />;
+    case 'magic': return <MagicSliders base={b.base} text={b.text} />;
     case 'links': return (
-      <div className="plinks">
+      <div className="doors">
         {b.ids.map((id, k) => {
           const x = getProject(id);
           return (
-            <ProjectLink key={id} p={x} className={`plink tone-${x.color}`}>
-              <span className="plink-img"><img src={asset(x.thumb)} alt="" loading="lazy" /></span>
-              <span className="plink-text">
-                <span className="plink-n">Project {String(k + 1).padStart(2, '0')}</span>
-                <b>{x.title}</b>
-                <span className="plink-hook">{x.hook}</span>
-                <span className="plink-go">Read the case study <Arrow /></span>
-              </span>
+            <ProjectLink key={id} p={x} className={`door tone-${x.color}`} style={{ '--k': k }}>
+              <span className="door-img"><img src={asset(x.thumb)} alt="" loading="lazy" /></span>
+              <span className="door-n">Project {String(k + 1).padStart(2, '0')}</span>
+              <b className="door-title">{x.title}</b>
+              <span className="door-text">{x.summary}</span>
+              <span className="door-go">Read the case study <Arrow /></span>
             </ProjectLink>
           );
         })}
@@ -362,13 +361,10 @@ function Block({ b }) {
         ))}
       </div>
     );
-    case 'display': return <MuseumDisplay video={b.video} text={b.text} />;
-    case 'displaywalk': return <DisplayWalk groups={b.groups} />;
-    case 'blueprint': return <Blueprint items={b.items} video={b.video} caption={b.caption} />;
     case 'subprojects': return <SubProjects items={b.project.subprojects} />;
     case 'themes': return <Themes items={b.items} />;
     case 'findingsviz': return <NeedsMap src={b.src} />;
-    case 'sketches': return <MerlinSketches />;
+    case 'sketches': return <PeopleSketches />;
     case 'journey': return <JourneyExplorer caption={b.caption} />;
     case 'flow':
       return (
@@ -515,25 +511,39 @@ function CaseBar({ p, active, jump }) {
   );
 }
 
-/* Merlin's sketches: one film per round, every sketch large, with its words beside it. */
-function MerlinSketches() {
+/* Merlin's sketches, round by round, split by who drew them. Tushita's own sketches open first and glow. */
+const WHO = { mia: 'Mia', me: 'Tushita (me)', sean: 'Sean' };
+function PeopleSketches() {
+  const [r1, r2, r3] = sketchStages;
+  const frames = (concepts, setLabel) => concepts.flatMap((c) => c.sketches.map((k) => ({
+    src: k.src, ar: k.ar || 1.4, paper: true, kicker: setLabel, title: c.name, text: k.caption && !(c.name || '').includes(k.caption) ? k.caption : undefined,
+    note: c.pain ? c.pain.replace(/^Pain Point\s*-\s*/i, '') : undefined,
+  })));
+  const setOf = (stage, id) => stage.sets.find((x) => x.id === id);
+  const rounds = [
+    { label: r1.label, note: r1.note, sets: [
+      { key: 'mia', label: WHO.mia, items: frames(setOf(r1, 'a').concepts, 'Mia’s hand sketches') },
+      { key: 'me', label: WHO.me, me: true, items: frames(setOf(r1, 'c').concepts, 'My wireframe sketches') },
+      { key: 'sean', label: WHO.sean, items: frames(setOf(r1, 'b').concepts, 'Sean’s annotated storyboards') },
+    ] },
+    { label: r2.label, note: r2.note, sets: [
+      { key: 'mia', label: WHO.mia, items: frames([r2.sets[0].concepts[1]], 'Mia’s concept') },
+      { key: 'me', label: WHO.me, me: true, items: frames([r2.sets[0].concepts[0]], 'My concept') },
+      { key: 'sean', label: WHO.sean, items: frames([r2.sets[0].concepts[2]], 'Sean’s concept') },
+    ] },
+    { label: r3.label, note: r3.note, sets: [
+      { key: 'mia', label: WHO.mia, items: frames([r3.sets[0].concepts[0]], 'Mia’s variation') },
+      { key: 'me', label: WHO.me, me: true, items: frames([r3.sets[0].concepts[1]], 'My variation') },
+    ] },
+  ];
   return (
-    <div className="msk">
-      {sketchStages.map((st) => {
-        const frames = st.sets.flatMap((se) => se.concepts.flatMap((c) => c.sketches.map((k) => ({
-          src: k.src, ar: k.ar || 1.4, paper: true,
-          kicker: se.label,
-          title: c.name,
-          text: k.caption,
-          note: c.pain ? c.pain.replace(/^Pain Point\s*-\s*/i, '') : undefined,
-        }))));
-        return (
-          <section key={st.id} className="msk-stage">
-            <div className="msk-head"><h4>{st.label}</h4>{st.note && <p>{st.note}</p>}</div>
-            <Film frames={frames} label={`${st.label}: sketches`} id={`sk-${st.id}`} />
-          </section>
-        );
-      })}
+    <div className="rounds2">
+      {rounds.map((r, k) => (
+        <section key={r.label}>
+          <div className="round-h"><span>Round {k + 1}</span><h4>{r.label}</h4></div>
+          <Line sets={r.sets} initial="me" label={`${r.label} by`} />
+        </section>
+      ))}
     </div>
   );
 }
@@ -556,7 +566,7 @@ function Next({ current }) {
   );
 }
 
-const WIDE = new Set(['links', 'swatches', 'photos', 'film', 'corridor', 'display', 'displaywalk', 'blueprint', 'img', 'video', 'gallery', 'carousel', 'features', 'method', 'findingsviz', 'themes', 'embed', 'subprojects', 'table', 'priority', 'persona', 'goals', 'flow', 'credit', 'sketches', 'journey', 'kiosk']);
+const WIDE = new Set(['links', 'swatches', 'photos', 'film', 'line', 'magic', 'img', 'video', 'gallery', 'carousel', 'features', 'method', 'findingsviz', 'themes', 'embed', 'subprojects', 'table', 'priority', 'persona', 'goals', 'flow', 'credit', 'sketches', 'journey', 'kiosk']);
 const isWide = (b) => WIDE.has(b.t) || (b.t === 'cards' && b.items.some((c) => c.kicker));
 
 /* A chapter: the heading sits beside the writing; pictures and interactive pieces get the full width. */

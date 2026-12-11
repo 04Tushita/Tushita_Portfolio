@@ -10,7 +10,7 @@ export const a11yProjects = [
    "Accessibility Audit",
    "WCAG"
   ],
-  "hook": "A shopping site, tested without a mouse.",
+  "hook": "Shopping without a mouse.",
   "summary": "An accessibility audit of the Meesho website. I tested four everyday shopping tasks with keyboard navigation, VoiceOver and a colour contrast analyzer, then wrote up every bug with steps, impacted users and the expected behaviour.",
   "thumb": "work/a11y-audit/thumb.webp",
   "cover": "work/a11y-audit/thumb.webp",
@@ -107,106 +107,94 @@ export const a11yProjects = [
       ]
      },
      {
-      "t": "film",
-      "id": "a1-key",
+      "t": "line",
       "label": "Bug 1 keyboard screenshots",
-      "frames": [
+      "sets": [
        {
-        "src": "work/a11y-audit/home-bug1.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 01",
-        "alt": "Keyboard navigation screenshot 1 of the Meesho website",
-        "title": "Tabbing through the homepage"
+        "key": "key",
+        "label": "Keyboard",
+        "items": [
+         {
+          "src": "work/a11y-audit/home-bug1.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 1 of the Meesho website",
+          "title": "Tabbing through the homepage"
+         },
+         {
+          "src": "work/a11y-audit/k1-1.webp",
+          "ar": 1.8151,
+          "alt": "Keyboard navigation screenshot 2 of the Meesho website",
+          "title": "Tabbing through the homepage"
+         },
+         {
+          "src": "work/a11y-audit/k1-2.webp",
+          "ar": 2.0053,
+          "alt": "Keyboard navigation screenshot 3 of the Meesho website",
+          "title": "Tabbing through the homepage"
+         },
+         {
+          "src": "work/a11y-audit/k1-3.webp",
+          "ar": 2.0053,
+          "alt": "Keyboard navigation screenshot 4 of the Meesho website",
+          "title": "Tabbing through the homepage"
+         },
+         {
+          "src": "work/a11y-audit/k1-4.webp",
+          "ar": 1.8151,
+          "alt": "Keyboard navigation screenshot 5 of the Meesho website",
+          "title": "Tabbing through the homepage"
+         },
+         {
+          "src": "work/a11y-audit/k1-5.webp",
+          "ar": 1.8151,
+          "alt": "Keyboard navigation screenshot 6 of the Meesho website",
+          "title": "Tabbing through the homepage"
+         },
+         {
+          "src": "work/a11y-audit/k1-6.webp",
+          "ar": 2.0405,
+          "alt": "Keyboard navigation screenshot 7 of the Meesho website",
+          "title": "Tabbing through the homepage"
+         }
+        ]
        },
        {
-        "src": "work/a11y-audit/k1-1.webp",
-        "ar": 1.8151,
-        "kicker": "Keyboard navigation · 02",
-        "alt": "Keyboard navigation screenshot 2 of the Meesho website",
-        "title": "Tabbing through the homepage"
-       },
-       {
-        "src": "work/a11y-audit/k1-2.webp",
-        "ar": 2.0053,
-        "kicker": "Keyboard navigation · 03",
-        "alt": "Keyboard navigation screenshot 3 of the Meesho website",
-        "title": "Tabbing through the homepage"
-       },
-       {
-        "src": "work/a11y-audit/k1-3.webp",
-        "ar": 2.0053,
-        "kicker": "Keyboard navigation · 04",
-        "alt": "Keyboard navigation screenshot 4 of the Meesho website",
-        "title": "Tabbing through the homepage"
-       },
-       {
-        "src": "work/a11y-audit/k1-4.webp",
-        "ar": 1.8151,
-        "kicker": "Keyboard navigation · 05",
-        "alt": "Keyboard navigation screenshot 5 of the Meesho website",
-        "title": "Tabbing through the homepage"
-       },
-       {
-        "src": "work/a11y-audit/k1-5.webp",
-        "ar": 1.8151,
-        "kicker": "Keyboard navigation · 06",
-        "alt": "Keyboard navigation screenshot 6 of the Meesho website",
-        "title": "Tabbing through the homepage"
-       },
-       {
-        "src": "work/a11y-audit/k1-6.webp",
-        "ar": 2.0405,
-        "kicker": "Keyboard navigation · 07",
-        "alt": "Keyboard navigation screenshot 7 of the Meesho website",
-        "title": "Tabbing through the homepage"
-       }
-      ]
-     },
-     {
-      "t": "h3",
-      "text": "Screen-Reader (VoiceOver)"
-     },
-     {
-      "t": "film",
-      "id": "a1-sr",
-      "label": "Bug 1 screen reader screenshots",
-      "frames": [
-       {
-        "src": "work/a11y-audit/sr1-1.webp",
-        "ar": 1.9832,
-        "kicker": "VoiceOver · 01",
-        "alt": "VoiceOver screenshot 1 of the Meesho website",
-        "title": "Listening to the homepage",
-        "text": "Screen Reader considers the top categories bar as a single group and reads it out as normal text, not menu buttons."
-       },
-       {
-        "src": "work/a11y-audit/sr1-2.webp",
-        "ar": 1.8151,
-        "kicker": "VoiceOver · 02",
-        "alt": "VoiceOver screenshot 2 of the Meesho website",
-        "title": "Listening to the homepage"
-       },
-       {
-        "src": "work/a11y-audit/sr1-3.webp",
-        "ar": 2.0405,
-        "kicker": "VoiceOver · 03",
-        "alt": "VoiceOver screenshot 3 of the Meesho website",
-        "title": "Listening to the homepage"
-       },
-       {
-        "src": "work/a11y-audit/sr1-4.webp",
-        "ar": 1.9783,
-        "kicker": "VoiceOver · 04",
-        "alt": "VoiceOver screenshot 4 of the Meesho website",
-        "title": "Listening to the homepage",
-        "text": "Screen Reader reads particular category of the “Original Brands” section as the section heading name itself and not the category name for each one of them."
-       },
-       {
-        "src": "work/a11y-audit/sr1-5.webp",
-        "ar": 2.016,
-        "kicker": "VoiceOver · 05",
-        "alt": "VoiceOver screenshot 5 of the Meesho website",
-        "title": "Listening to the homepage"
+        "key": "sr",
+        "label": "Screen reader (VoiceOver)",
+        "items": [
+         {
+          "src": "work/a11y-audit/sr1-1.webp",
+          "ar": 1.9832,
+          "alt": "VoiceOver screenshot 1 of the Meesho website",
+          "title": "Listening to the homepage",
+          "text": "Screen Reader considers the top categories bar as a single group and reads it out as normal text, not menu buttons."
+         },
+         {
+          "src": "work/a11y-audit/sr1-2.webp",
+          "ar": 1.8151,
+          "alt": "VoiceOver screenshot 2 of the Meesho website",
+          "title": "Listening to the homepage"
+         },
+         {
+          "src": "work/a11y-audit/sr1-3.webp",
+          "ar": 2.0405,
+          "alt": "VoiceOver screenshot 3 of the Meesho website",
+          "title": "Listening to the homepage"
+         },
+         {
+          "src": "work/a11y-audit/sr1-4.webp",
+          "ar": 1.9783,
+          "alt": "VoiceOver screenshot 4 of the Meesho website",
+          "title": "Listening to the homepage",
+          "text": "Screen Reader reads particular category of the “Original Brands” section as the section heading name itself and not the category name for each one of them."
+         },
+         {
+          "src": "work/a11y-audit/sr1-5.webp",
+          "ar": 2.016,
+          "alt": "VoiceOver screenshot 5 of the Meesho website",
+          "title": "Listening to the homepage"
+         }
+        ]
        }
       ]
      }
@@ -225,52 +213,57 @@ export const a11yProjects = [
       ]
      },
      {
-      "t": "film",
-      "id": "a2-key",
+      "t": "line",
       "label": "Bug 2 screenshots",
-      "frames": [
+      "sets": [
        {
-        "src": "work/a11y-audit/bug2.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 01",
-        "alt": "Keyboard navigation screenshot 1 of the Meesho website",
-        "title": "Tabbing through the filters"
+        "key": "key",
+        "label": "Keyboard",
+        "items": [
+         {
+          "src": "work/a11y-audit/bug2.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 1 of the Meesho website",
+          "title": "Tabbing through the filters"
+         },
+         {
+          "src": "work/a11y-audit/k2-1.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 2 of the Meesho website",
+          "title": "Tabbing through the filters"
+         },
+         {
+          "src": "work/a11y-audit/k2-2.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 3 of the Meesho website",
+          "title": "Tabbing through the filters"
+         },
+         {
+          "src": "work/a11y-audit/k2-3.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 4 of the Meesho website",
+          "title": "Tabbing through the filters"
+         }
+        ]
        },
        {
-        "src": "work/a11y-audit/k2-1.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 02",
-        "alt": "Keyboard navigation screenshot 2 of the Meesho website",
-        "title": "Tabbing through the filters"
-       },
-       {
-        "src": "work/a11y-audit/k2-2.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 03",
-        "alt": "Keyboard navigation screenshot 3 of the Meesho website",
-        "title": "Tabbing through the filters"
-       },
-       {
-        "src": "work/a11y-audit/k2-3.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 04",
-        "alt": "Keyboard navigation screenshot 4 of the Meesho website",
-        "title": "Tabbing through the filters"
-       },
-       {
-        "src": "work/a11y-audit/sr2-1.webp",
-        "ar": 1.9688,
-        "kicker": "VoiceOver · 01",
-        "alt": "VoiceOver screenshot 1 of the Meesho website",
-        "title": "Listening to the filters",
-        "text": "Screen Reader does not read the “FILTERS” section heading and directly announces the “Search” text field."
-       },
-       {
-        "src": "work/a11y-audit/sr2-2.webp",
-        "ar": 2.016,
-        "kicker": "VoiceOver · 02",
-        "alt": "VoiceOver screenshot 2 of the Meesho website",
-        "title": "Listening to the filters"
+        "key": "sr",
+        "label": "Screen reader (VoiceOver)",
+        "items": [
+         {
+          "src": "work/a11y-audit/sr2-1.webp",
+          "ar": 1.9688,
+          "alt": "VoiceOver screenshot 1 of the Meesho website",
+          "title": "Listening to the filters",
+          "text": "Screen Reader does not read the “FILTERS” section heading and directly announces the “Search” text field."
+         },
+         {
+          "src": "work/a11y-audit/sr2-2.webp",
+          "ar": 2.016,
+          "alt": "VoiceOver screenshot 2 of the Meesho website",
+          "title": "Listening to the filters"
+         }
+        ]
        }
       ]
      }
@@ -289,122 +282,117 @@ export const a11yProjects = [
       ]
      },
      {
-      "t": "film",
-      "id": "a3-key",
+      "t": "line",
       "label": "Bug 3 screenshots",
-      "frames": [
+      "sets": [
        {
-        "src": "work/a11y-audit/bug3.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 01",
-        "alt": "Keyboard navigation screenshot 1 of the Meesho website",
-        "title": "Choosing a size and checking delivery"
+        "key": "key",
+        "label": "Keyboard",
+        "items": [
+         {
+          "src": "work/a11y-audit/bug3.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 1 of the Meesho website",
+          "title": "Choosing a size and checking delivery"
+         },
+         {
+          "src": "work/a11y-audit/k3-1.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 2 of the Meesho website",
+          "title": "Choosing a size and checking delivery"
+         },
+         {
+          "src": "work/a11y-audit/k3-2.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 3 of the Meesho website",
+          "title": "Choosing a size and checking delivery"
+         },
+         {
+          "src": "work/a11y-audit/k3-3.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 4 of the Meesho website",
+          "title": "Choosing a size and checking delivery"
+         },
+         {
+          "src": "work/a11y-audit/k3-4.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 5 of the Meesho website",
+          "title": "Choosing a size and checking delivery"
+         },
+         {
+          "src": "work/a11y-audit/k3-5.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 6 of the Meesho website",
+          "title": "Choosing a size and checking delivery"
+         },
+         {
+          "src": "work/a11y-audit/k3-6.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 7 of the Meesho website",
+          "title": "Choosing a size and checking delivery"
+         },
+         {
+          "src": "work/a11y-audit/k3-7.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 8 of the Meesho website",
+          "title": "Choosing a size and checking delivery"
+         },
+         {
+          "src": "work/a11y-audit/k3-8.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 9 of the Meesho website",
+          "title": "Choosing a size and checking delivery"
+         },
+         {
+          "src": "work/a11y-audit/k3-9.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 10 of the Meesho website",
+          "title": "Choosing a size and checking delivery"
+         },
+         {
+          "src": "work/a11y-audit/k3-10.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 11 of the Meesho website",
+          "title": "Choosing a size and checking delivery"
+         },
+         {
+          "src": "work/a11y-audit/k3-11.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 12 of the Meesho website",
+          "title": "Choosing a size and checking delivery"
+         },
+         {
+          "src": "work/a11y-audit/k3-12.webp",
+          "ar": 2.016,
+          "alt": "Keyboard navigation screenshot 13 of the Meesho website",
+          "title": "Choosing a size and checking delivery"
+         }
+        ]
        },
        {
-        "src": "work/a11y-audit/k3-1.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 02",
-        "alt": "Keyboard navigation screenshot 2 of the Meesho website",
-        "title": "Choosing a size and checking delivery"
-       },
-       {
-        "src": "work/a11y-audit/k3-2.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 03",
-        "alt": "Keyboard navigation screenshot 3 of the Meesho website",
-        "title": "Choosing a size and checking delivery"
-       },
-       {
-        "src": "work/a11y-audit/k3-3.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 04",
-        "alt": "Keyboard navigation screenshot 4 of the Meesho website",
-        "title": "Choosing a size and checking delivery"
-       },
-       {
-        "src": "work/a11y-audit/k3-4.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 05",
-        "alt": "Keyboard navigation screenshot 5 of the Meesho website",
-        "title": "Choosing a size and checking delivery"
-       },
-       {
-        "src": "work/a11y-audit/k3-5.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 06",
-        "alt": "Keyboard navigation screenshot 6 of the Meesho website",
-        "title": "Choosing a size and checking delivery"
-       },
-       {
-        "src": "work/a11y-audit/k3-6.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 07",
-        "alt": "Keyboard navigation screenshot 7 of the Meesho website",
-        "title": "Choosing a size and checking delivery"
-       },
-       {
-        "src": "work/a11y-audit/k3-7.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 08",
-        "alt": "Keyboard navigation screenshot 8 of the Meesho website",
-        "title": "Choosing a size and checking delivery"
-       },
-       {
-        "src": "work/a11y-audit/k3-8.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 09",
-        "alt": "Keyboard navigation screenshot 9 of the Meesho website",
-        "title": "Choosing a size and checking delivery"
-       },
-       {
-        "src": "work/a11y-audit/k3-9.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 10",
-        "alt": "Keyboard navigation screenshot 10 of the Meesho website",
-        "title": "Choosing a size and checking delivery"
-       },
-       {
-        "src": "work/a11y-audit/k3-10.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 11",
-        "alt": "Keyboard navigation screenshot 11 of the Meesho website",
-        "title": "Choosing a size and checking delivery"
-       },
-       {
-        "src": "work/a11y-audit/k3-11.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 12",
-        "alt": "Keyboard navigation screenshot 12 of the Meesho website",
-        "title": "Choosing a size and checking delivery"
-       },
-       {
-        "src": "work/a11y-audit/k3-12.webp",
-        "ar": 2.016,
-        "kicker": "Keyboard navigation · 13",
-        "alt": "Keyboard navigation screenshot 13 of the Meesho website",
-        "title": "Choosing a size and checking delivery"
-       },
-       {
-        "src": "work/a11y-audit/sr3-1.webp",
-        "ar": 1.9817,
-        "kicker": "VoiceOver · 01",
-        "alt": "VoiceOver screenshot 1 of the Meesho website",
-        "title": "Listening to the product page",
-        "text": "Screen Reader reads the “Enter Delivery Pincode” text field as “Edit Text Telephone”.(improper label for text field)"
-       },
-       {
-        "src": "work/a11y-audit/sr3-2.webp",
-        "ar": 2.016,
-        "kicker": "VoiceOver · 02",
-        "alt": "VoiceOver screenshot 2 of the Meesho website",
-        "title": "Listening to the product page"
-       },
-       {
-        "src": "work/a11y-audit/sr3-3.webp",
-        "ar": 2.016,
-        "kicker": "VoiceOver · 03",
-        "alt": "VoiceOver screenshot 3 of the Meesho website",
-        "title": "Listening to the product page"
+        "key": "sr",
+        "label": "Screen reader (VoiceOver)",
+        "items": [
+         {
+          "src": "work/a11y-audit/sr3-1.webp",
+          "ar": 1.9817,
+          "alt": "VoiceOver screenshot 1 of the Meesho website",
+          "title": "Listening to the product page",
+          "text": "Screen Reader reads the “Enter Delivery Pincode” text field as “Edit Text Telephone”.(improper label for text field)"
+         },
+         {
+          "src": "work/a11y-audit/sr3-2.webp",
+          "ar": 2.016,
+          "alt": "VoiceOver screenshot 2 of the Meesho website",
+          "title": "Listening to the product page"
+         },
+         {
+          "src": "work/a11y-audit/sr3-3.webp",
+          "ar": 2.016,
+          "alt": "VoiceOver screenshot 3 of the Meesho website",
+          "title": "Listening to the product page"
+         }
+        ]
        }
       ]
      }
@@ -522,7 +510,7 @@ export const a11yProjects = [
    "Data Visualization",
    "CVI"
   ],
-  "hook": "A tree map for people who see one thing at a time.",
+  "hook": "A tree map you can hear.",
   "summary": "With Donte Coleman, I designed a tree map of the Top 10 Most Streamed Artists of All Time on Spotify for a user with Cerebral/Cortical Visual Impairment (CVI): bright, high-contrast colours, keyboard navigation rules and sounds that tell you where you are.",
   "thumb": "work/a11y-dataviz/thumb.webp",
   "cover": "work/a11y-dataviz/thumb.webp",
@@ -821,7 +809,7 @@ export const a11yProjects = [
    "Game Design",
    "Physical Prototype"
   ],
-  "hook": "An ancient board game, made playable by touch.",
+  "hook": "A board game made for touch.",
   "summary": "With Diya Franklin and Swatik, I redesigned Chowka Bara, a traditional Indian race game often considered a precursor to Ludo, for players with Retinitis Pigmentosa: raised zones, magnetic tiles, engraved shapes, high-contrast colours and tokens you can tell apart by their silhouettes.",
   "thumb": "work/a11y-chowka/thumb.webp",
   "cover": "work/a11y-chowka/thumb.webp",
@@ -911,8 +899,8 @@ export const a11yProjects = [
        "If they play an 8, they can move 2 coins or even a single one by 4 and 4 turns for each coin to make up to 8 or just play an 8.",
        "If your token lands exactly on a square where an opponent’s token is standing, the opponent’s token is cut. When cut, removed from board and goes back to the starting area.",
        "A dead token is simply a token that was cut by an opponent. When your token is cut, it becomes dead (out of the board). It stays in the starting area until it re-enters the game.",
-     "Some throws allow you to bring back tokens that were cut earlier. Chamma (4) → bring back 1 dead token. Ashta (8) → bring back 2 dead tokens.",
-     "4 cowries upwards - Move 2 tokens to board, 8 cowries downwards - Move 4 tokens to board."
+       "Some throws allow you to bring back tokens that were cut earlier. Chamma (4) → bring back 1 dead token. Ashta (8) → bring back 2 dead tokens.",
+       "4 cowries upwards - Move 2 tokens to board, 8 cowries downwards - Move 4 tokens to board."
       ]
      }
     ]

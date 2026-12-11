@@ -693,7 +693,6 @@ export function FeatureShow({ items }) {
               </li>
             ))}
           </ol>
-          <p className={`fd-hint ${i === n - 1 ? 'end' : ''}`} aria-hidden="true">{i === n - 1 ? 'that’s the whole deck!' : 'scroll to deal the next one ↓'}</p>
         </aside>
       </div>
     </div>

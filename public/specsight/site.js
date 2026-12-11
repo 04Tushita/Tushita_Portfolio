@@ -1251,99 +1251,109 @@ $('#flowSS').addEventListener('click', (e) => {
 /* ======================================================= Sketch-to-screen: one screen, growing up */
 let SCR = null;
 const scrSrc = (it) => 'assets/screens/' + it.f;
-const FID3 = ['Low fidelity', 'Mid fidelity', 'High fidelity'];
+// Screens in one line: swipe, drag or use the bar. Chips on top pick the round and the fidelity.
 const pad2 = (k) => String(k + 1).padStart(2, '0');
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
-const filmWide = () => matchMedia('(min-width: 900px) and (min-height: 560px)').matches;
-// One frame per sketch, then one per step; each step develops from low to mid to high fidelity.
-function filmFrames(t) {
-  if (t === 'fi') return SCR.fi.map((it, k) => ({ layers: [it], ar: it.w / it.h, kicker: `Screen ${pad2(k)}`, title: it.t, text: it.d, names: ['Final design'] }));
-  const n = t === 'v1' ? '1' : '2';
-  const L = SCR['l' + n], M = SCR['m' + n], H = SCR['h' + n];
-  const sk = SCR['s' + n].map((it) => ({ layers: [it], ar: it.w / it.h, kicker: 'Hand sketch', title: it.t, paper: true }));
-  const steps = H.map((hi, k) => {
-    const lo = L.find((x) => x.t === hi.t), mi = M.find((x) => x.t === hi.t);
-    const layers = [lo, mi, hi].filter(Boolean);
-    return { layers, ar: hi.w / hi.h, kicker: `Step ${pad2(k)}`, title: hi.t, text: hi.d, names: [lo && FID3[0], mi && FID3[1], FID3[2]].filter(Boolean), note: layers.length === 1 ? 'Added at high fidelity' : '' };
+const ROUNDS = [{ key: 'v1', label: 'Version 1' }, { key: 'v2', label: 'Version 2' }, { key: 'fi', label: 'Final' }];
+const FIDS = [{ key: 's', label: 'Sketches' }, { key: 'l', label: 'Low-fi' }, { key: 'm', label: 'Mid-fi' }, { key: 'h', label: 'High-fi' }];
+const ln = { round: 'v1', fid: 'h', i: 0 };
+const lnTrack = $('#lnTrack'), lnBar = $('#lnBar');
+function chips(host, opts, cur, pick) {
+  const ind = host.querySelector('.chips-ind');
+  host.querySelectorAll('button').forEach((b) => b.remove());
+  opts.forEach((o) => {
+    const b = h('button', { type: 'button', 'aria-pressed': String(o.key === cur) }, o.label);
+    b.addEventListener('click', () => pick(o.key));
+    host.append(b);
   });
-  return sk.concat(steps);
+  requestAnimationFrame(() => { const on = host.querySelector('[aria-pressed="true"]'); if (on) { ind.style.width = on.offsetWidth + 'px'; ind.style.transform = `translateX(${on.offsetLeft}px)`; } });
 }
-function buildFilm(host) {
-  const t = host.dataset.film, label = host.dataset.label, id = 'film-' + t;
-  const frames = filmFrames(t);
-  const w = frames.map((f) => (f.layers.length > 1 ? 1.7 : 1));
-  const total = w.reduce((a, b) => a + b, 0);
-  const starts = w.map((_, i) => w.slice(0, i).reduce((a, b) => a + b, 0));
-  const figs = frames.map((f, k) => h('figure', { class: 'fm-fr', style: `--ar:${f.ar.toFixed(4)};opacity:${k ? 0 : 1};visibility:${k ? 'hidden' : 'visible'}` },
-    h('div', { class: 'fm-pic' }, f.layers.map((l, j) => h('img', Object.assign({ class: 'fm-l', alt: '', draggable: 'false' }, j ? { style: 'opacity:0' } : {}, k < 3 ? { src: scrSrc(l) } : { 'data-src': scrSrc(l) }))))));
-  const stage = h('div', { class: 'fm-stage', 'aria-hidden': 'true' }, figs);
-  const count = h('b', {}, '01'), cap = h('div', { class: 'fm-cap' }), fid = h('ol', { class: 'fm-fid', 'aria-hidden': 'true' }, FID3.map((n) => h('li', {}, n)));
-  const hint = h('p', { class: 'fm-hint', 'aria-hidden': 'true' }, 'Keep scrolling');
-  const side = h('div', { class: 'fm-side' }, h('div', { class: 'fm-count' }, count, h('span', {}, '/ ' + pad2(frames.length - 1))), cap, fid, h('span', { class: 'fm-bar', 'aria-hidden': 'true' }, h('i')), hint);
-  const sr = h('ol', { class: 'sr-only', 'aria-label': label }, frames.map((f) => h('li', {}, [f.kicker, f.title, f.text, f.note].filter(Boolean).join('. '))));
-  const film = h('div', { class: 'fm', style: `height:${(total * 38 + 100).toFixed(1)}vh` }, h('div', { class: 'fm-pin' }, stage, side), sr);
-  const list = h('ol', { class: 'fm-list', 'aria-label': label }, frames.map((f) => h('li', {},
-    f.layers.length > 1 ? h('div', { class: 'lay' }, f.layers.map((l, j) => h('figure', {}, h('img', { src: scrSrc(l), alt: `${f.names[j]}: ${f.title}`, loading: 'lazy' }), h('span', {}, f.names[j])))) : h('img', { src: scrSrc(f.layers[0]), alt: f.title || '', loading: 'lazy' }),
-    h('span', { class: 'fm-kicker' }, f.kicker), f.title ? h('h4', {}, f.title) : null, f.text ? h('p', {}, f.text) : null)));
-  host.append(h('a', { class: 'fm-skip', href: '#' + id + '-end' }, 'Skip past ' + label), film, h('span', { id: id + '-end', tabindex: '-1' }), list);
-  let cur = -1, curL = -1;
-  const setCap = (i, layer) => {
-    const f = frames[i];
-    if (i !== cur) {
-      count.textContent = pad2(i);
-      cap.replaceChildren(h('span', { class: 'fm-kicker' }, f.kicker), f.title ? h('h4', {}, f.title) : '', f.text ? h('p', {}, f.text) : '', f.note ? h('p', { class: 'fm-note' }, f.note) : '');
-      cap.classList.remove('anim'); void cap.offsetWidth; cap.classList.add('anim');
-      hint.textContent = i === frames.length - 1 ? 'That’s all of them.' : 'Keep scrolling';
-    }
-    const names = f.names || [];
-    fid.style.display = f.layers.length > 1 ? '' : 'none';
-    [...fid.children].forEach((li, j) => {
-      const k = names.indexOf(FID3[j]);
-      li.className = k < 0 ? 'off' : k === layer ? 'on' : k < layer ? 'done' : '';
-    });
-    cur = i; curL = layer;
-  };
-  setCap(0, 0);
-  let raf = 0;
-  const on = () => {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      if (!filmWide()) return;
-      const r = film.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > innerHeight + 200) return;
-      const span = film.offsetHeight - innerHeight;
-      const g = Math.min(0.99999, clamp01(-r.top / span)) * total;
-      let i = 0;
-      while (i < frames.length - 1 && g >= starts[i + 1]) i++;
-      const di = (g - starts[i]) / w[i];
-      let layer = 0;
-      figs.forEach((fig, k) => {
-        let o = 0, y = 0;
-        if (k === i) { const out = di > 0.88 && k < frames.length - 1; o = out ? 1 - (di - 0.88) / 0.12 : 1; y = out ? -(di - 0.88) * 30 : 0; }
-        else if (k === i + 1) { o = di > 0.88 ? (di - 0.88) / 0.12 : 0; y = (1 - o) * 4; }
-        fig.style.opacity = o.toFixed(3);
-        fig.style.transform = `translate3d(0,${y.toFixed(2)}%,0) scale(${(0.985 + o * 0.015).toFixed(4)})`;
-        fig.style.visibility = o > 0.001 ? 'visible' : 'hidden';
-        if (Math.abs(k - i) <= 2) fig.querySelectorAll('img[data-src]').forEach((im) => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
-        const ls = fig.querySelectorAll('.fm-l');
-        if (ls.length > 1) {
-          const dd = k === i ? clamp01(di / 0.88) : 0;
-          ls.forEach((l, j) => {
-            if (!j) return;
-            const a = clamp01((dd - (0.2 + (j - 1) * 0.32)) / 0.12);
-            l.style.opacity = a.toFixed(3);
-            if (k === i && a > 0.5) layer = j;
-          });
-        }
-      });
-      film.style.setProperty('--fp', ((i + 1) / frames.length).toFixed(4));
-      if (i !== cur || layer !== curL) setCap(i, layer);
-    });
-  };
-  addEventListener('scroll', on, { passive: true });
-  addEventListener('resize', on);
-  on();
+function lnItems() {
+  const t = ln.round;
+  if (t === 'fi') return SCR.fi.map((it) => ({ layers: { h: it }, ar: it.w / it.h, title: it.t, text: it.d }));
+  const n = t === 'v1' ? '1' : '2';
+  if (ln.fid === 's') return SCR['s' + n].map((it) => ({ layers: { h: it }, ar: it.w / it.h, title: it.t, paper: true, sketch: true }));
+  return SCR['h' + n].map((hi) => ({ layers: { l: SCR['l' + n].find((x) => x.t === hi.t), m: SCR['m' + n].find((x) => x.t === hi.t), h: hi }, ar: hi.w / hi.h, title: hi.t, text: hi.d }));
 }
+function lnRender() {
+  chips($('#chRound'), ROUNDS, ln.round, (k) => { ln.round = k; if (k === 'fi') ln.fid = 'h'; lnRender(); });
+  $('#chFid').style.display = ln.round === 'fi' ? 'none' : '';
+  chips($('#chFid'), FIDS, ln.fid, (k) => { const was = ln.fid; ln.fid = k; if ((was === 's') !== (k === 's')) lnRender(); else lnLayer(); });
+  const items = lnItems();
+  ln.items = items;
+  lnTrack.replaceChildren(...items.map((it, j) => {
+    const imgs = ['l', 'm', 'h'].filter((k) => it.layers[k]).map((k) => h('img', { class: 'ln-l', 'data-k': k, src: scrSrc(it.layers[k]), alt: '', loading: 'lazy', draggable: 'false' }));
+    const pic = h('button', { type: 'button', class: 'ln-pic' + (it.paper ? ' paper' : ''), 'aria-label': `Show ${it.title || 'screen ' + (j + 1)}` }, imgs, h('span', { class: 'ln-badge', hidden: '' }, 'Added at high fidelity'));
+    pic.addEventListener('click', () => lnClick(j));
+    return h('li', { class: 'ln-item' + (j ? '' : ' on'), style: `--ar:${it.ar.toFixed(4)};--k:${Math.min(j, 6)}` }, pic,
+      h('div', { class: 'ln-cap' }, h('span', { class: 'ln-k' }, it.sketch ? 'Hand sketch' : `Step ${pad2(j)}`), it.title ? h('h4', {}, it.title) : '', it.text ? h('p', {}, it.text) : ''));
+  }));
+  lnTrack.setAttribute('aria-label', `${ROUNDS.find((r) => r.key === ln.round).label} screens`);
+  lnTrack.scrollLeft = 0;
+  ln.i = 0;
+  lnBar.max = Math.max(1, items.length - 1);
+  lnLayer();
+  lnSet(0);
+}
+function lnLayer() {
+  ln.items.forEach((it, j) => {
+    const li = lnTrack.children[j];
+    const want = it.layers[ln.fid] ? ln.fid : 'h';
+    li.querySelectorAll('.ln-l').forEach((im) => { const on = im.dataset.k === want; im.classList.toggle('on', on); im.alt = on ? `${FIDS.find((f) => f.key === want).label}: ${it.title || ''}` : ''; });
+    li.querySelector('.ln-badge').hidden = !(ln.fid !== 's' && !it.layers[ln.fid]);
+  });
+}
+function lnSet(j) {
+  ln.i = j;
+  [...lnTrack.children].forEach((li, k) => li.classList.toggle('on', k === j));
+  $('#lnNum').textContent = pad2(j);
+  $('#lnOf').textContent = '/ ' + pad2(ln.items.length - 1);
+  lnBar.value = j;
+  lnBar.style.setProperty('--p', ln.items.length > 1 ? j / (ln.items.length - 1) : 1);
+  const it = ln.items[j];
+  lnBar.setAttribute('aria-valuetext', `${j + 1} of ${ln.items.length}${it && it.title ? ', ' + it.title : ''}`);
+}
+function lnGo(j) {
+  const kid = lnTrack.children[j];
+  if (kid) lnTrack.scrollTo({ left: kid.offsetLeft - lnTrack.children[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+}
+function lnNearest() {
+  const kids = [...lnTrack.children];
+  if (!kids.length) return 0;
+  const start = lnTrack.scrollLeft + kids[0].offsetLeft;
+  let best = 0, bd = Infinity;
+  kids.forEach((k, j) => { const d = Math.abs(k.offsetLeft - start); if (d < bd) { bd = d; best = j; } });
+  if (lnTrack.scrollLeft + lnTrack.clientWidth >= lnTrack.scrollWidth - 4) best = kids.length - 1;
+  return best;
+}
+function lnClick(j) {
+  if (lnTrack.dataset.dragged) return;
+  if (j !== ln.i) { lnGo(j); return; }
+  const list = ln.items.map((it) => { const L = it.layers[ln.fid] || it.layers.h; return [scrSrc(L), L.w, L.h, it.title || '']; });
+  openLB(...list[j], { list, i: j });
+}
+lnTrack.addEventListener('scroll', () => { const j = lnNearest(); if (j !== ln.i) lnSet(j); }, { passive: true });
+lnBar.addEventListener('input', () => { const j = +lnBar.value; lnSet(j); lnGo(j); });
+let lnDrag = null;
+lnTrack.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; lnDrag = { x: e.clientX, s: lnTrack.scrollLeft, moved: false }; });
+lnTrack.addEventListener('pointermove', (e) => {
+  if (!lnDrag) return;
+  const dx = e.clientX - lnDrag.x;
+  if (!lnDrag.moved && Math.abs(dx) > 6) { lnDrag.moved = true; lnTrack.classList.add('dragging'); }
+  if (lnDrag.moved) lnTrack.scrollLeft = lnDrag.s - dx;
+});
+const lnUp = () => {
+  const d = lnDrag; lnDrag = null;
+  if (!d || !d.moved) return;
+  lnTrack.classList.remove('dragging');
+  lnTrack.dataset.dragged = '1';
+  setTimeout(() => { delete lnTrack.dataset.dragged; }, 80);
+  lnGo(lnNearest());
+};
+['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => lnTrack.addEventListener(ev, lnUp));
+const lnFit = () => { const el = $('#ssLine'); el.style.setProperty('--pad', Math.max(16, el.getBoundingClientRect().left) + 'px'); };
+lnFit();
+addEventListener('resize', () => { lnFit(); lnRender(); });
 const turnEl = $('#turn');
 function countDown() {
   const el = $('#tNew');
@@ -1354,7 +1364,7 @@ function countDown() {
   requestAnimationFrame(tick);
 }
 new IntersectionObserver(([en], ob) => { if (!en.isIntersecting) return; ob.disconnect(); turnEl.classList.add('play'); countDown(); }, { threshold: 0.4 }).observe(turnEl);
-fetch('screens.json').then((r) => r.json()).then((d) => { SCR = d; $$('.ss-film').forEach(buildFilm); }).catch(() => { $$('.ss-film').forEach((f) => { f.textContent = 'Screens could not load. Refresh the page to try again.'; }); });
+fetch('screens.json').then((r) => r.json()).then((d) => { SCR = d; lnRender(); }).catch(() => { lnTrack.textContent = 'Screens could not load. Refresh the page to try again.'; });
 
 /* ======================================================= Usability testing: what testers said */
 const AV = { P1: ['#d9497a', 'Participant 1'], P2: ['#2f7fd1', 'Participant 2'], P3: ['#d9822b', 'Participant 3'], IN: ['#8a6d12', 'Course instructor'] };
@@ -1481,44 +1491,26 @@ const FEAT = [
   ['mine', 'Try your own test case', 'Write a case in plain words, or pick from options. SpecSight runs it like the others, and you can add it to the task’s tests.', 'Why', 'The same requirement gets read differently. Your own case covers what the specs missed.'],
   ['summary', 'Proof Capsule and pull request', 'A summary of every spec, test and fix, including what was not tested. Export it, or create the pull request with it attached.', 'Why', 'Evidence matters at handoff, and the summary was what testers liked most.'],
 ];
-// Every moment opens up to the full width of the window as it scrolls in. Clips play while on screen; tap one to pause it.
-const reelHost = $('#reel');
-const reelItems = FEAT.map(([key, t, d, wk, wd], k) => {
-  const v = h('video', { src: `assets/clips/${key}.mp4`, poster: `assets/clips/${key}-poster.jpg`, muted: '', loop: '', playsinline: '', preload: 'metadata', 'aria-label': t });
+// Every feature gets a full screen of its own; the bar on top turns the same colour while you are in it.
+const imm = $('#imm');
+FEAT.forEach(([key, title, d, wk, wd], k) => {
+  const v = h('video', { src: `assets/clips/${key}.mp4`, poster: `assets/clips/${key}-poster.jpg`, muted: '', loop: '', playsinline: '', preload: 'metadata', 'aria-label': title });
   v.muted = true;
-  const tap = h('button', { class: 'sv-tap', 'aria-label': `Pause video: ${t}` }, h('span', { 'aria-hidden': 'true' }, '❚❚ Pause'));
-  const frame = h('div', { class: 'rl-frame' }, v, tap);
+  const tap = h('button', { class: 'sv-tap', 'aria-label': `Play video: ${title}` }, h('span', { 'aria-hidden': 'true' }, '▶'));
+  const box = h('div', { class: 'im-vid paused' }, v, tap);
+  v.addEventListener('loadedmetadata', () => { if (v.videoWidth) box.style.setProperty('--ar', (v.videoWidth / v.videoHeight).toFixed(4)); });
   let userPaused = false;
   tap.addEventListener('click', () => { if (v.paused) { userPaused = false; const p = v.play(); p && p.catch(() => {}); } else { userPaused = true; v.pause(); } });
-  v.addEventListener('play', () => { frame.classList.remove('paused'); tap.setAttribute('aria-label', `Pause video: ${t}`); tap.firstChild.textContent = '❚❚ Pause'; });
-  v.addEventListener('pause', () => { frame.classList.add('paused'); tap.setAttribute('aria-label', `Play video: ${t}`); tap.firstChild.textContent = '▶ Play'; });
+  v.addEventListener('play', () => { box.classList.remove('paused'); tap.setAttribute('aria-label', `Pause video: ${title}`); tap.firstChild.textContent = '❚❚'; });
+  v.addEventListener('pause', () => { box.classList.add('paused'); tap.setAttribute('aria-label', `Play video: ${title}`); tap.firstChild.textContent = '▶'; });
   new IntersectionObserver(([en]) => { if (en.isIntersecting && !userPaused && !reduce) { const p = v.play(); p && p.catch(() => {}); } else v.pause(); }, { threshold: 0.3 }).observe(v);
-  const item = h('section', { class: 'rl-item' },
-    h('div', { class: 'rl-head' }, h('span', { class: 'rl-no', 'aria-hidden': 'true' }, pad2(k)), h('h3', {}, t), h('div', {}, h('p', {}, d), h('p', { class: 'why', html: `<b>${esc(wk)}</b>${esc(wd)}` }))),
-    h('div', { class: 'rl-bleed' }, frame));
-  reelHost.append(item);
-  return { item, frame };
+  const panel = h('section', { class: 'im-panel' },
+    h('div', { class: 'im-text' }, h('span', { class: 'im-no', 'aria-hidden': 'true' }, pad2(k)), h('h3', {}, title), h('p', {}, d), h('p', { class: 'why', html: `<b>${esc(wk)}</b>${esc(wd)}` })),
+    h('div', { class: 'im-media' }, box));
+  imm.append(panel);
+  new IntersectionObserver(([en], ob) => { if (en.isIntersecting) { panel.classList.add('in'); ob.disconnect(); } }, { threshold: 0.25 }).observe(panel);
 });
-let reelRaf = 0;
-const reelOn = () => {
-  cancelAnimationFrame(reelRaf);
-  reelRaf = requestAnimationFrame(() => {
-    const vh = innerHeight, small = reduce || innerWidth < 700;
-    const s0 = Math.min(0.92, ($('#features .wrap').clientWidth || innerWidth * 0.86) / innerWidth);
-    reelItems.forEach(({ item, frame }) => {
-      if (small) { frame.style.setProperty('--s', 1); frame.style.setProperty('--rad', '0px'); return; }
-      const r = item.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
-      const p = 1 - Math.pow(1 - clamp01((vh - r.top) / (vh * 0.85)), 3);
-      const s = s0 + (1 - s0) * p;
-      frame.style.setProperty('--s', s.toFixed(4));
-      frame.style.setProperty('--rad', `${(28 * (1 - p)) / s}px`);
-    });
-  });
-};
-addEventListener('scroll', reelOn, { passive: true });
-addEventListener('resize', reelOn);
-reelOn();
+new IntersectionObserver(([en]) => { document.documentElement.classList.toggle('im-on', en.isIntersecting); }, { rootMargin: '-45% 0px -50% 0px' }).observe(imm);
 
 /* ======================================================= Demo */
 $('#demoStart').addEventListener('click', () => {
@@ -1558,7 +1550,7 @@ $('#lbNext').addEventListener('click', () => lbStep(1));
 function closeLB() {
   lb.classList.remove('open');
   document.body.style.overflow = '';
-  if (lbList && lbI !== scI) stShow(lbI, lbI > scI ? 1 : -1);
+  if (lbList && typeof scI !== 'undefined' && lbList.stage && lbI !== scI) stShow(lbI, lbI > scI ? 1 : -1);
   lbList = null;
   lbReturn && lbReturn.focus && lbReturn.focus({ preventScroll: true });
 }

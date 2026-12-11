@@ -216,6 +216,7 @@ export const projects = [
           { t: 'p', text: 'As our understanding of Aisha’s responsibilities evolved, we realized that her work extended across three distinct but interconnected activities. Rather than designing one large interface, we reorganized the workflow into focused segments that reflected how she actually approached report dissemination.' },
           { t: 'flow', items: ['Customer Management', 'Aisha’s understanding of the Report', 'Team’s understanding of Aisha’s Feedback'] },
           { t: 'img', src: m('workflow.webp'), caption: 'Refining the workflow' },
+          { t: 'img', src: m('workshop.webp'), caption: 'Working through the workflow together' },
         ],
       },
       {
@@ -369,38 +370,37 @@ export const projects = [
           { t: 'p', text: 'I led the design of the interactive interface that accompanies each preserved butterfly specimen. My goal was to create an interface that felt immersive and futuristic without distracting from the specimen itself.' },
           { t: 'p', text: 'After exploring visual references from museums, science exhibits, and futuristic interfaces, I developed a visual language that balanced scientific information with engaging interactions. The interface uses subtle motion, layered information, and clear navigation to encourage exploration while maintaining focus on the butterfly.' },
           { t: 'p', text: 'Rather than overwhelming visitors with lengthy descriptions, information is revealed gradually through interaction, allowing visitors to explore topics that interest them at their own pace.' },
-          { t: 'displaywalk', groups: [
-            { title: 'Home Page', items: [
-              { src: b('kiosk/home-1.webp'), alt: 'Home page of the interactive display, showing the Monarch butterfly' },
-              { src: b('kiosk/home-2.webp'), alt: 'Home page, zoomed in on the butterfly’s wing' },
+          { t: 'line', dark: true, tall: true, label: 'Interface screens', sets: [
+            { key: 'home', label: 'Home Page', items: [
+              { src: b('kiosk/home-1.webp'), ar: 800 / 1247, alt: 'Home page of the interactive display, showing the Monarch butterfly' },
+              { src: b('kiosk/home-2.webp'), ar: 800 / 1247, alt: 'Home page, zoomed in on the butterfly’s wing' },
             ] },
-            { title: 'Stories of Fragility', items: [0, 1, 2, 3].map((i) => ({ src: b(`kiosk/story-${i}.webp`), alt: `Stories of Fragility, screen ${i + 1}` })) },
-            { title: 'Magic Sliders', items: [
-              { states: ['slide-0', 'slide-c1', 'slide-c2', 'slide-e1', 'slide-e2', 'slide-m1', 'slide-m2', 'slide-p1', 'slide-p2'].map((n) => b(`kiosk/${n}.webp`)), alt: 'Magic Sliders: moving the sliders changes how the butterfly looks' },
-            ] },
+            { key: 'stories', label: 'Stories of Fragility', items: [0, 1, 2, 3].map((i) => ({ src: b(`kiosk/story-${i}.webp`), ar: 800 / 1247, alt: `Stories of Fragility, screen ${i + 1}` })) },
           ] },
+          { t: 'magic', base: b('kiosk') },
         ],
       },
       {
         id: 'beyond', title: 'Beyond the Screen', nav: 'Beyond',
         blocks: [
-          { t: 'corridor', items: [
-            { title: 'Projection Mapping', video: b('wall.mp4'), text: 'Projection mapping transforms the walls into an ambient visual landscape, extending the experience beyond the digital interface and surrounding visitors with subtle butterfly movement and atmospheric visuals.' },
-            { title: 'Motion Tracking', videos: [{ src: b('leg1.mp4'), caption: 'When a visitor remains in one place while interacting with the exhibit, a gentle projection of butterflies gradually forms a circle around their feet.' }, { src: b('leg2.mp4'), caption: 'As soon as they begin walking again, the butterflies disperse and continue flying through the corridor.' }], text: 'To encourage visitors to slow down and spend more time exploring, we designed an ambient motion-tracking interaction that responds to prolonged engagement.' },
-            { title: 'Gesture Tracking', video: b('touch.mp4'), text: 'Gesture-based interaction through pointing towards a butterfly triggers projection mapping that causes the selected butterfly specimen to softly glow and gently flap its wings, symbolically bringing the preserved specimen back to life.' },
+          { t: 'features', butterflies: true, items: [
+            { title: 'Projection Mapping', blend: true, video: b('wall.mp4'), text: 'Projection mapping transforms the walls into an ambient visual landscape, extending the experience beyond the digital interface and surrounding visitors with subtle butterfly movement and atmospheric visuals.' },
+            { title: 'Motion Tracking', blend: true, videos: [{ src: b('leg1.mp4'), caption: 'When a visitor remains in one place while interacting with the exhibit, a gentle projection of butterflies gradually forms a circle around their feet.' }, { src: b('leg2.mp4'), caption: 'As soon as they begin walking again, the butterflies disperse and continue flying through the corridor.' }], text: 'To encourage visitors to slow down and spend more time exploring, we designed an ambient motion-tracking interaction that responds to prolonged engagement.' },
+            { title: 'Gesture Tracking', blend: true, video: b('touch.mp4'), text: 'Gesture-based interaction through pointing towards a butterfly triggers projection mapping that causes the selected butterfly specimen to softly glow and gently flap its wings, symbolically bringing the preserved specimen back to life.' },
           ] },
         ],
       },
       {
         id: 'model', title: 'Bringing the Space to Life', nav: '3D model',
         blocks: [
-          { t: 'blueprint', video: b('model-walkthrough.mp4'), caption: 'Corridor 3D Model', items: [1, 2, 3, 4, 5].map((i) => ({ src: b(`model-${i}.webp`), wide: i === 3 })) },
+          { t: 'features', butterflies: true, items: [{ video: b('model-walkthrough.mp4'), title: 'Corridor 3D Model' }] },
+          { t: 'film', label: '3D model views', frames: [1, 2, 3, 4, 5].map((i) => ({ src: b(`model-${i}.webp`), ar: [1.534, 1.528, 3.162, 1.378, 1.597][i - 1], alt: `3D model of the corridor, view ${i}` })) },
         ],
       },
       {
         id: 'prototype', title: 'Prototype of Screens', nav: 'Prototype',
         blocks: [
-          { t: 'display', video: b('prototype-screens.mp4'), text: 'As the butterfly responds to the visitor’s pointing gesture, the adjacent interactive display activates, presenting species-specific information and conservation stories through an immersive digital interface.' },
+          { t: 'features', butterflies: true, items: [{ portrait: true, video: b('prototype-screens.mp4'), text: 'As the butterfly responds to the visitor’s pointing gesture, the adjacent interactive display activates, presenting species-specific information and conservation stories through an immersive digital interface.' }] },
         ],
       },
       {
@@ -642,7 +642,7 @@ export const projects = [
   {
     id: 'accessibility',
     title: 'Designing for Access',
-    hook: 'Three projects. One question: who gets left out?',
+    hook: 'Can everyone use it?',
     summary:
       'Three accessibility projects from GD 575 Accessible Design, each looking at a different barrier and a different group of people: an accessibility audit of an e-commerce site, a data visualization for people with CVI, and a board game redesigned for players with Retinitis Pigmentosa.',
     thumb: 'work/accessibility/thumb.webp',
