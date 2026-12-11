@@ -65,6 +65,21 @@ export const featured = [
     project: 'merlin',
   },
   {
+    source: 'UX Y’all Conference · LinkedIn & Instagram',
+    date: 'September 24, 2026',
+    title: 'UX Y’all’s inaugural graduate research and design showcase',
+    note: 'Mia Biehler, Tushita Kaul, and Sean Ren created an intelligence platform for tiered reporting analysis.',
+    href: 'https://www.linkedin.com/posts/uxyall2026-designconference-ugcPost-7508934879573798913-snxH/',
+    links: [
+      { label: 'LinkedIn post', href: 'https://www.linkedin.com/posts/uxyall2026-designconference-ugcPost-7508934879573798913-snxH/' },
+      { label: 'Instagram post', href: 'https://www.instagram.com/p/DdrWVLZHPFi/?img_index=3' },
+    ],
+    thumb: 'work/featured/uxyall-linkedin.webp',
+    thumb2: 'work/featured/uxyall-instagram.webp',
+    project: 'merlin',
+    caseLabel: 'shared our Merlin work from their graduate showcase',
+  },
+  {
     source: 'NC State College of Design',
     date: 'GD 571 · Design Research Methods',
     title: 'Re-envisioning the Design Library',

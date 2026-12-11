@@ -540,7 +540,7 @@ export default function CaseStudy() {
   if (!project) return <Navigate to="/" replace />;
   if (project.external) return <div className="redirecting">Opening {project.title}…</div>;
   const p = project;
-  const feature = featured.find((f) => f.project === p.id);
+  const features = featured.filter((f) => f.project === p.id);
 
   return (
     <article className={`cs tone-${p.color}`}>
@@ -555,14 +555,16 @@ export default function CaseStudy() {
             ))}
           </Reveal>
         </div>
-        {feature && (
-          <Reveal>
-            <a className="cs-featured" href={feature.href} target="_blank" rel="noreferrer">
-              <img src={asset(feature.thumb)} alt="" className="cs-featured-img" />
-              <span className="cs-featured-badge">Featured</span>
-              <span className="cs-featured-text"><b>{feature.source}</b> wrote about this project: “{feature.title}”</span>
-              <span className="cs-featured-go">Read it <Arrow dir="up-right" /></span>
-            </a>
+        {features.length > 0 && (
+          <Reveal className="cs-featured-list">
+            {features.map((f) => (
+              <a key={f.href} className="cs-featured" href={f.href} target="_blank" rel="noreferrer">
+                <img src={asset(f.thumb)} alt="" className="cs-featured-img" />
+                <span className="cs-featured-badge">Featured</span>
+                <span className="cs-featured-text"><b>{f.source.split(' · ')[0]}</b> {f.caseLabel || 'wrote about this project'}: “{f.title}”</span>
+                <span className="cs-featured-go">{f.links ? 'See the LinkedIn post' : 'Read it'} <Arrow dir="up-right" /></span>
+              </a>
+            ))}
           </Reveal>
         )}
       </div>

@@ -293,31 +293,49 @@ function Featured() {
           onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); } }}
         >
           <div className="fc-track" ref={track} aria-live={running ? 'off' : 'polite'}>
-            {[...featured, featured[0]].map((f, i) => (
-              <a
-                key={i === n ? 'loop' : f.href}
-                className={`fc-slide t${i % n} ${i === active || (i === n && active === 0) ? 'on' : ''}`}
-                href={f.href}
-                target="_blank"
-                rel="noreferrer"
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${(i % n) + 1} of ${n}: ${f.title}`}
-                aria-hidden={i !== active}
-                tabIndex={i === active ? 0 : -1}
-              >
-                <div className={`fc-img ${f.square ? 'sq' : ''}`}>
-                  {f.square && <img className="fc-blur" src={asset(f.thumb)} alt="" aria-hidden="true" />}
-                  <img src={asset(f.thumb)} alt="" loading="lazy" draggable="false" />
-                </div>
-                <div className="fc-text">
-                  <span className="fc-n">{String((i % n) + 1).padStart(2, '0')}</span>
-                  <span className="feat-src">{f.source} · {f.date}</span>
-                  <h3>{f.title}</h3>
-                  <p>{f.note}</p>
-                  <span className="fc-go">{f.square ? 'See the post' : 'Read the article'} <Arrow dir="up-right" /></span>
-                </div>
-              </a>
+            {[...featured, featured[0]].map((f, i) => {
+              const off = i !== active && !(i === n && active === 0);
+              const body = (
+                <>
+                  <div className={`fc-img ${f.square ? 'sq' : ''} ${f.thumb2 ? 'pair' : ''}`}>
+                    {f.square && <img className="fc-blur" src={asset(f.thumb)} alt="" aria-hidden="true" />}
+                    <img src={asset(f.thumb)} alt="" loading="lazy" draggable="false" />
+                    {f.thumb2 && (
+                      <>
+                        <span className="fc-tag a">LinkedIn</span>
+                        <span className="fc-second"><img src={asset(f.thumb2)} alt="" loading="lazy" draggable="false" /><span className="fc-tag b">Instagram</span></span>
+                      </>
+                    )}
+                  </div>
+                  <div className="fc-text">
+                    <span className="fc-n">{String((i % n) + 1).padStart(2, '0')}</span>
+                    <span className="feat-src">{f.source} · {f.date}</span>
+                    <h3>{f.title}</h3>
+                    <p>{f.note}</p>
+                    {f.links ? (
+                      <span className="fc-links">
+                        {f.links.map((l) => (
+                          <a key={l.href} className="fc-go" href={l.href} target="_blank" rel="noreferrer" tabIndex={off ? -1 : 0}>{l.label} <Arrow dir="up-right" /></a>
+                        ))}
+                      </span>
+                    ) : (
+                      <span className="fc-go">{f.square ? 'See the post' : 'Read the article'} <Arrow dir="up-right" /></span>
+                    )}
+                  </div>
+                </>
+              );
+              const common = {
+                className: `fc-slide t${(i % n) % 4} ${off ? '' : 'on'} ${f.links ? 'multi' : ''}`,
+                role: 'group',
+                'aria-roledescription': 'slide',
+                'aria-label': `${(i % n) + 1} of ${n}: ${f.title}`,
+                'aria-hidden': i !== active,
+              };
+              const key = i === n ? 'loop' : f.href;
+              return f.links
+                ? <div key={key} {...common}>{body}</div>
+                : <a key={key} {...common} href={f.href} target="_blank" rel="noreferrer" tabIndex={i === active ? 0 : -1}>{body}</a>;
+            })}
             ))}
           </div>
           <div className="fc-bar">

@@ -301,3 +301,26 @@
 .nm-orig:hover { background: var(--maroon); color: var(--ntx); transform: translateY(-2px); }
 @media (max-width: 980px) { .nm-body { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .nm-l { stroke-dashoffset: 0; animation: none !important; } }
+
+/* ───────── featured: one event, two posts ───────── */
+.fc-slide.t3 { background: #f3f0fa; box-shadow: inset 0 0 0 1px #e2dcf1; }
+.fc-slide.multi { cursor: default; }
+.fc-img.pair { overflow: visible; background: transparent; }
+.fc-img.pair > img { border-radius: 22px; width: 88%; height: 88%; object-fit: cover; }
+.fc-second { position: absolute; right: 0; bottom: 0; width: 52%; aspect-ratio: 5 / 4; border-radius: 16px; overflow: hidden; border: 5px solid #fff; transform: rotate(3deg); box-shadow: 0 24px 40px -22px rgba(58, 29, 35, 0.6); transition: transform 0.5s var(--ease); }
+.fc-second img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fc-slide:hover .fc-second { transform: rotate(0deg) translateY(-6px) scale(1.04); }
+.fc-tag { position: absolute; padding: 4px 10px; border-radius: 99px; font: 600 11px var(--mono); letter-spacing: 0.04em; background: rgba(40, 14, 20, 0.82); color: var(--ntx); }
+.fc-tag.a { left: 12px; top: 12px; }
+.fc-tag.b { left: 8px; bottom: 8px; }
+.fc-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.fc-slide.multi .fc-go::after { transform: scaleX(0.25); }
+.fc-slide.multi .fc-go:hover::after, .fc-slide.multi .fc-go:focus-visible::after { transform: scaleX(1); }
+.fc-slide.multi .fc-go:hover .arrow, .fc-slide.multi .fc-go:focus-visible .arrow { transform: translate(3px, -3px); }
+.fc-slide.multi:hover .fc-go::after { transform: scaleX(0.25); }
+.fc-slide.multi .fc-go:hover::after { transform: scaleX(1); }
+.fc-slide.multi:hover .fc-go .arrow { transform: none; }
+.fc-slide.multi .fc-go:hover .arrow { transform: translate(3px, -3px); }
+/* case page: more than one feature */
+.cs-featured-list { display: grid; gap: 10px; margin-top: 30px; }
+.cs-featured-list .cs-featured { margin-top: 0; }
