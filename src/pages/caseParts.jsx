@@ -574,3 +574,128 @@ export function NeedsMap({ src }) {
     </figure>
   );
 }
+
+/* ───────────────────────── Feature deck ─────────────────────────
+   Features are dealt like cards. While you scroll, the stage stays put and each feature
+   is dealt on top of the last one, as big as the screen allows. The one before tilts back
+   into the pile. On small screens the cards simply stack, still full width. */
+export function FeatureShow({ items }) {
+  const wrap = useRef(null);
+  const vids = useRef([]);
+  const [i, setI] = useState(0);
+  const [pinned, setPinned] = useState(true);
+  const [ar, setAr] = useState({});
+  const n = items.length;
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 900px) and (min-height: 560px)');
+    const sync = () => setPinned(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+  useEffect(() => {
+    if (!pinned) return undefined;
+    let raf = 0;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = wrap.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const span = el.offsetHeight - window.innerHeight;
+        const p = Math.max(0, Math.min(0.9999, -r.top / span));
+        setI(Math.floor(p * n));
+        el.style.setProperty('--fp', ((p * n) % 1).toFixed(3));
+      });
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
+  }, [pinned, n]);
+  // only the card on top plays
+  useEffect(() => {
+    if (!pinned) return;
+    vids.current.forEach((list, k) => (list || []).forEach((v) => {
+      if (!v) return;
+      if (k === i && !reduceMotion()) { v.play().catch(() => {}); } else v.pause();
+    }));
+  }, [i, pinned]);
+  const jump = (k) => {
+    const el = wrap.current;
+    const span = el.offsetHeight - window.innerHeight;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + ((k + 0.08) / n) * span, behavior: reduceMotion() ? 'auto' : 'smooth' });
+  };
+  const media = (it, k) => {
+    const list = it.videos || (it.video ? [{ src: it.video }] : []);
+    return (
+      <div className={`fd-media n${list.length || 1}`}>
+        {list.map((v, j) => (
+          <figure key={v.src}>
+            <video
+              ref={(el) => { vids.current[k] = vids.current[k] || []; vids.current[k][j] = el; }}
+              src={asset(v.src)} muted loop playsInline preload="metadata" autoPlay={!pinned && !reduceMotion()}
+              aria-label={v.caption || it.title}
+              onLoadedMetadata={(e) => { const { videoWidth: w, videoHeight: h } = e.currentTarget; if (w && h && j === 0) setAr((o) => ({ ...o, [k]: w / h })); }}
+            />
+            {v.caption && <figcaption>{v.caption}</figcaption>}
+          </figure>
+        ))}
+        {it.img && <img src={asset(it.img)} alt={it.title} />}
+      </div>
+    );
+  };
+  const num = (k) => String(k + 1).padStart(2, '0');
+  if (!pinned) {
+    return (
+      <ol className="fd-list">
+        {items.map((it, k) => (
+          <li key={it.title} className="fd-item" style={{ '--r': `${k % 2 ? 1.2 : -1.2}deg` }}>
+            <div className="fd-item-head"><span className="fd-no">{num(k)}</span><h3>{it.title}</h3></div>
+            <div className="fd-card">{media(it, k)}</div>
+            <p>{it.text}</p>
+          </li>
+        ))}
+      </ol>
+    );
+  }
+  return (
+    <div className="fd" ref={wrap} style={{ height: `${n * 100}vh` }}>
+      <div className="fd-pin">
+        <div className="fd-stage">
+          {items.map((it, k) => (
+            <div key={it.title} style={{ '--ar': ar[k] || 1.6 }} className={`fd-card ${(it.videos || []).length > 1 ? 'wide ' : ''}${k === i ? 'on' : k < i ? (k === i - 1 ? 'past' : 'gone') : 'next'}`} aria-hidden={k !== i}>
+              {media(it, k)}
+            </div>
+          ))}
+        </div>
+        <aside className="fd-side">
+          <div className="fd-count" aria-hidden="true">
+            <span className="fd-roll"><span style={{ '--i': i }}>{items.map((it, k) => <b key={it.title}>{num(k)}</b>)}</span></span>
+            <small>/ {num(n - 1)}</small>
+          </div>
+          <div className="fd-words" aria-live="polite">
+            {items.map((it, k) => (
+              <div key={it.title} className={`fd-txt ${k === i ? 'on' : k < i ? 'up' : 'down'}`} aria-hidden={k !== i}>
+                <h3>{it.title}</h3>
+                <p>{it.text}</p>
+              </div>
+            ))}
+          </div>
+          <ol className="fd-index" aria-label="Jump to a feature">
+            {items.map((it, k) => (
+              <li key={it.title}>
+                <button className={k === i ? 'on' : k < i ? 'seen' : ''} onClick={() => jump(k)} aria-current={k === i ? 'step' : undefined}>
+                  <span className="fd-bud" aria-hidden="true">✿</span>{it.title}
+                  {k === i && <i className="fd-ink" aria-hidden="true" />}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <p className={`fd-hint ${i === n - 1 ? 'end' : ''}`} aria-hidden="true">{i === n - 1 ? 'that’s the whole deck!' : 'scroll to deal the next one ↓'}</p>
+        </aside>
+      </div>
+    </div>
+  );
+}

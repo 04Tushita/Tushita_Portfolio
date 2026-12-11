@@ -7,7 +7,7 @@ import { ProjectLink } from '../components/Layout';
 import { featured } from '../data/profile';
 import { AccessCover } from './Home';
 import { asset } from '../lib/asset';
-import { CaseHero, JourneyExplorer, Kiosk, NeedsMap, SketchStudio } from './caseParts';
+import { CaseHero, FeatureShow, JourneyExplorer, Kiosk, NeedsMap, SketchStudio } from './caseParts';
 
 /* Features: the screen stays pinned while each feature scrolls past and takes its turn. */
 function Features({ items }) {
@@ -315,7 +315,7 @@ function Block({ b }) {
         </figure>
       );
     case 'carousel': return <Carousel items={b.items} caption={b.caption} wide={b.wide} />;
-    case 'features': return <Features items={b.items} />;
+    case 'features': return <FeatureShow items={b.items} />;
     case 'subprojects': return <SubProjects items={b.project.subprojects} />;
     case 'themes': return <Themes items={b.items} />;
     case 'findingsviz': return <NeedsMap src={b.src} />;

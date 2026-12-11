@@ -188,6 +188,17 @@ export function Footer() {
               <button className="btn btn-ghost light" onClick={openBadge}><span className="nav-env sm" aria-hidden="true"><svg viewBox="0 0 22 18" width="22" height="18"><rect x="1" y="2" width="20" height="14" rx="3" fill="#fdf8f3" stroke="#7b2d3b" strokeWidth="1.4" /><path d="M2.5 4.5l8.5 6 8.5-6" fill="none" stroke="#7b2d3b" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg><i /></span> Open my note</button>
             </div>
           </Reveal>
+          <Reveal className="foot-post-wrap" delay={150}>
+            <button className="foot-post" onClick={openBadge} aria-label="Open my note">
+              <span className="fpo-card">
+                <span className="fpo-stamp" aria-hidden="true"><b>tk</b><small>✿ ✿ ✿</small></span>
+                <span className="fpo-mark" aria-hidden="true"><svg viewBox="0 0 120 60" width="120" height="60"><circle cx="30" cy="30" r="24" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="30" cy="30" r="18" fill="none" stroke="currentColor" strokeWidth="1.2" /><text x="30" y="34" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor" fontFamily="JetBrains Mono, monospace">HI!</text><path d="M58 18c8-6 14 6 22 0s14 6 22 0 M58 30c8-6 14 6 22 0s14 6 22 0 M58 42c8-6 14 6 22 0s14 6 22 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></span>
+                <span className="fpo-msg" aria-hidden="true">a little note,<br />just for you <span>♡</span></span>
+                <span className="fpo-to" aria-hidden="true"><span>to: you</span><i /><i /><i /></span>
+                <span className="fpo-open">Open me <Arrow size={12} /></span>
+              </span>
+            </button>
+          </Reveal>
         </div>
         <div className="footer-bottom">
           <div className="footer-links">

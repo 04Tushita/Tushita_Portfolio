@@ -369,18 +369,11 @@ export const projects = [
       {
         id: 'beyond', title: 'Beyond the Screen', nav: 'Beyond',
         blocks: [
-          { t: 'h3', text: 'Projection Mapping' },
-          { t: 'p', text: 'Projection mapping transforms the walls into an ambient visual landscape, extending the experience beyond the digital interface and surrounding visitors with subtle butterfly movement and atmospheric visuals.' },
-          { t: 'video', src: b('wall.mp4') },
-          { t: 'h3', text: 'Motion Tracking' },
-          { t: 'p', text: 'To encourage visitors to slow down and spend more time exploring, we designed an ambient motion-tracking interaction that responds to prolonged engagement.' },
-          { t: 'gallery', cols: 2, items: [
-            { video: b('leg1.mp4'), caption: 'When a visitor remains in one place while interacting with the exhibit, a gentle projection of butterflies gradually forms a circle around their feet.' },
-            { video: b('leg2.mp4'), caption: 'As soon as they begin walking again, the butterflies disperse and continue flying through the corridor.' },
+          { t: 'features', items: [
+            { title: 'Projection Mapping', video: b('wall.mp4'), text: 'Projection mapping transforms the walls into an ambient visual landscape, extending the experience beyond the digital interface and surrounding visitors with subtle butterfly movement and atmospheric visuals.' },
+            { title: 'Motion Tracking', videos: [{ src: b('leg1.mp4'), caption: 'When a visitor remains in one place while interacting with the exhibit, a gentle projection of butterflies gradually forms a circle around their feet.' }, { src: b('leg2.mp4'), caption: 'As soon as they begin walking again, the butterflies disperse and continue flying through the corridor.' }], text: 'To encourage visitors to slow down and spend more time exploring, we designed an ambient motion-tracking interaction that responds to prolonged engagement.' },
+            { title: 'Gesture Tracking', video: b('touch.mp4'), text: 'Gesture-based interaction through pointing towards a butterfly triggers projection mapping that causes the selected butterfly specimen to softly glow and gently flap its wings, symbolically bringing the preserved specimen back to life.' },
           ] },
-          { t: 'h3', text: 'Gesture Tracking' },
-          { t: 'p', text: 'Gesture-based interaction through pointing towards a butterfly triggers projection mapping that causes the selected butterfly specimen to softly glow and gently flap its wings, symbolically bringing the preserved specimen back to life.' },
-          { t: 'video', src: b('touch.mp4') },
         ],
       },
       {

@@ -111,7 +111,7 @@ function Hero() {
       <div className="wrap hero-in">
         <div className="hero-design">
           <div className="hero-text">
-            <Reveal as="p" className="hero-hi scribble">glad you’re here! <span aria-hidden="true">✿</span></Reveal>
+            <Reveal as="p" className="hero-hi scribble">namaste, and hello! <span aria-hidden="true">✿</span></Reveal>
             <Reveal as="h1" className="hero-title" delay={60}>I’m <span className="hero-name">Tushita Kaul</span></Reveal>
             <Reveal as="p" className="intro" delay={120}>
               A product designer with an engineer’s brain, making <span className="hl">AI</span> and <span className="hl hl2">enterprise tools</span> feel <span className="hl hl3">simple</span>.
@@ -336,7 +336,6 @@ function Featured() {
                 ? <div key={key} {...common}>{body}</div>
                 : <a key={key} {...common} href={f.href} target="_blank" rel="noreferrer" tabIndex={i === active ? 0 : -1}>{body}</a>;
             })}
-            ))}
           </div>
           <div className="fc-bar">
             <div className="fc-dots">

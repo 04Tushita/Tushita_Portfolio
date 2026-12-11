@@ -4,157 +4,166 @@ import { openBadge } from '../components/Layout';
 import { Arrow, Reveal } from '../components/ui';
 import { asset } from '../lib/asset';
 
-/* ───────── polaroids: a little strip of photos ───────── */
-function Polaroids() {
-  const track = useRef(null);
-  const [index, setIndex] = useState(0);
-  const sync = () => {
-    const el = track.current;
-    const mid = el.scrollLeft + el.clientWidth / 2;
-    let best = 0, dist = Infinity;
-    Array.from(el.children).forEach((c, i) => {
-      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
-      if (d < dist) { dist = d; best = i; }
-    });
-    setIndex(best);
-  };
-  const go = (dir) => {
-    const el = track.current;
-    const next = Math.max(0, Math.min(el.children.length - 1, index + dir));
-    const c = el.children[next];
-    el.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - el.clientWidth / 2, behavior: 'smooth' });
-    setIndex(next);
-  };
-  useEffect(() => {
-    const el = track.current;
-    let t;
-    const on = () => { clearTimeout(t); t = setTimeout(sync, 90); };
-    el.addEventListener('scroll', on, { passive: true });
-    return () => el.removeEventListener('scroll', on);
-  }, []);
-  return (
-    <div className="polas">
-      <div className="pola-track" ref={track} tabIndex={0} aria-label="Photos of me. Use the arrow keys to move."
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-          if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-        }}>
-        {photos.map((p, i) => (
-          <figure key={p.caption} aria-label={p.caption} className={`pola ${i === index ? 'on' : ''}`} style={{ '--r': `${[-3, 2, -1.5, 3, -2.5, 1.5][i % 6]}deg` }}>
-            <span className="pola-tape" aria-hidden="true" />
-            <div className={`pola-img f-${i % 4}`}>
-              {p.src ? <img src={asset(p.src)} alt={p.caption} loading="lazy" /> : (
-                <span className="frame-ph" role="img" aria-label={`Photo to come: ${p.caption}`}>
-                  <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="6" fill="none" stroke="currentColor" strokeWidth="2.2" /><circle cx="24" cy="25" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M17 12l3-5h8l3 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" /></svg>
-                  photo soon
-                </span>
-              )}
-            </div>
-          </figure>
-        ))}
-      </div>
-      <div className="carousel-controls">
-        <button className="round-btn" onClick={() => go(-1)} disabled={index === 0} aria-label="Previous photo"><Arrow dir="left" /></button>
-        <div className="dots" aria-hidden="true">{photos.map((p, i) => <span key={p.caption} className={i === index ? 'on' : ''} />)}</div>
-        <button className="round-btn" onClick={() => go(1)} disabled={index === photos.length - 1} aria-label="Next photo"><Arrow /></button>
-      </div>
-    </div>
-  );
-}
+const reduce = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const TRACK_MS = 6500;
 
-/* ───────── little things: cards that flip ───────── */
-function LittleThings() {
-  const [open, setOpen] = useState(-1);
+/* Roles that happened inside a stop of the path ride along with it, like a "feat." credit on a song. */
+const feats = (p) => experience
+  .filter((e) => e.org.includes(p.where) && e.title !== p.title)
+  .map((e) => e.title);
+
+/* Little things that the tracklist does not already say. */
+const NOT_IN_TRACKS = ['Moved across the world', 'Always singing'];
+
+/* ───────── the record: sleeve with my photo, a vinyl that slides out and spins ───────── */
+function Record({ spinning, side, onFlip }) {
+  const lines = side === 'A' ? twoSides.engineer : twoSides.designer;
   return (
-    <ul className="things">
-      {littleThings.map((t, i) => (
-        <Reveal as="li" key={t.front} delay={(i % 3) * 80}>
-          <button className={`thing c${i % 5} ${open === i ? 'flipped' : ''}`} onClick={() => setOpen(open === i ? -1 : i)} aria-pressed={open === i}>
-            <span className="thing-face thing-front" aria-hidden={open === i}>
-              <span className="thing-ic" aria-hidden="true">{t.icon}</span>
-              <b>{t.front}</b>
-              <span className="thing-tap">tap to flip ↻</span>
-            </span>
-            <span className="thing-face thing-back" aria-hidden={open !== i}>{t.back}</span>
+    <div className={`ab-rec ${spinning ? 'spin' : ''} side-${side}`}>
+      <div className="ab-deck">
+        <div className="ab-vinyl" aria-hidden="true">
+          <div className="ab-label" key={side}>
+            <b>tk</b>
+            <small>{side === 'A' ? 'Side A' : 'Side B'}</small>
+          </div>
+        </div>
+        <div className="ab-sleeve">
+          <div className="arch-photo big"><span>Photo soon</span></div>
+          <span className="ab-sticker">MGXD ’27</span>
+        </div>
+      </div>
+      <div className="ab-sides">
+        <div className="ab-side-head">
+          <p className="ab-side-name">
+            <span className="ab-k">Side {side}</span>
+            {side === 'A' ? <>{'<'}The engineer{' />'}</> : 'The designer'}
+          </p>
+          <button className="ab-flip" onClick={onFlip} aria-label={`Flip the record to side ${side === 'A' ? 'B, the designer' : 'A, the engineer'}`}>
+            <span aria-hidden="true">↻</span> Flip to side {side === 'A' ? 'B' : 'A'}
           </button>
-        </Reveal>
-      ))}
-    </ul>
-  );
-}
-
-/* ───────── engineer / designer: drag the divider ───────── */
-function TwoSides() {
-  const box = useRef(null);
-  const [x, setX] = useState(50);
-  const dragging = useRef(false);
-  const setFrom = (clientX) => {
-    const r = box.current.getBoundingClientRect();
-    setX(Math.max(6, Math.min(94, ((clientX - r.left) / r.width) * 100)));
-  };
-  return (
-    <div className="sides-wrap">
-      <div
-        className="sides"
-        ref={box}
-        onPointerDown={(e) => { dragging.current = true; e.currentTarget.setPointerCapture(e.pointerId); setFrom(e.clientX); }}
-        onPointerMove={(e) => dragging.current && setFrom(e.clientX)}
-        onPointerUp={() => (dragging.current = false)}
-        style={{ '--x': `${x}%` }}
-      >
-        <div className="side side-eng">
-          <span className="side-label">{'<'}The engineer{' />'}</span>
-          <ul>{twoSides.engineer.map((t) => <li key={t}><span className="c-pun">{'//'}</span> {t}</li>)}</ul>
         </div>
-        <div className="side side-des">
-          <span className="side-label">The designer</span>
-          <ul>{twoSides.designer.map((t) => <li key={t}>{t}</li>)}</ul>
-        </div>
-        <div className="sides-handle" role="slider" tabIndex={0} aria-label="Move between the engineer and the designer" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(x)}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowLeft') setX((v) => Math.max(6, v - 6));
-            if (e.key === 'ArrowRight') setX((v) => Math.min(94, v + 6));
-          }}
-        >
-          <span><Arrow dir="left" size={12} /><Arrow size={12} /></span>
-        </div>
+        <ol className="ab-side-list" key={side} aria-live="polite">
+          {lines.map((t, i) => <li key={t} style={{ '--d': `${i * 70}ms` }}><span>{side}{i + 1}</span>{t}</li>)}
+        </ol>
       </div>
-      <p className="hint sides-note">↔ Drag the handle. Same person, two ways of thinking.</p>
     </div>
   );
 }
 
-/* ───────── the path from code to design ───────── */
-function Path() {
-  const [open, setOpen] = useState(2);
+/* ───────── the tracklist: how I got here, one stop per track ───────── */
+function Tracklist({ playing, setPlaying }) {
+  const [auto, setAuto] = useState(false);
+  const [t0, setT0] = useState(0);
+  const box = useRef(null);
+  const seen = useRef(false);
+  // the first time the list is on screen, it starts playing from the top
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !seen.current) { seen.current = true; if (!reduce()) { setAuto(true); setPlaying(0); } }
+    }, { threshold: 0.5 });
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, [setPlaying]);
+  useEffect(() => { setT0(performance.now()); }, [playing]);
+  useEffect(() => {
+    if (!auto || playing < 0) return undefined;
+    const id = setTimeout(() => {
+      if (playing >= path.length - 1) setAuto(false);
+      else setPlaying(playing + 1);
+    }, TRACK_MS);
+    return () => clearTimeout(id);
+  }, [auto, playing, t0, setPlaying]);
+  const pick = (i) => { setAuto(false); setPlaying(playing === i ? -1 : i); };
   return (
-    <div className="path">
-      <ol className="path-line" role="tablist" aria-label="How I got here">
-        {path.map((p, i) => (
-          <li key={p.title}>
-            <button role="tab" aria-selected={open === i} className={`stop ${open === i ? 'on' : ''} ${i === path.length - 1 ? 'next' : ''}`} onClick={() => setOpen(i)}>
-              <span className="stop-dot" />
-              <span className="stop-when">{p.when}</span>
-              <span className="stop-where">{p.where}</span>
-            </button>
-          </li>
-        ))}
+    <div className="ab-tracks" ref={box}>
+      <div className="ab-tracks-top">
+        <button className="ab-playall" onClick={() => { if (auto) { setAuto(false); } else { setAuto(true); setPlaying(0); } }} aria-pressed={auto}>
+          <span aria-hidden="true">{auto ? '❚❚' : '▶'}</span>{auto ? 'Pause' : 'Play it all'}
+        </button>
+        <span className="ab-meta">{path.length} tracks · from code to design</span>
+      </div>
+      <ol className="ab-list">
+        {path.map((p, i) => {
+          const on = playing === i;
+          const f = feats(p);
+          const last = i === path.length - 1;
+          return (
+            <li key={p.title} className={`ab-track ${on ? 'on' : ''} ${last ? 'next' : ''}`}>
+              <button className="ab-row" onClick={() => pick(i)} aria-expanded={on}>
+                <span className="ab-no" aria-hidden="true">
+                  <span className="ab-num">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="ab-eq"><i /><i /><i /><i /></span>
+                </span>
+                <span className="ab-title">
+                  <b>{p.title}</b>
+                  <span>{p.where}{f.length > 0 && <em> · feat. {f.join(' & ')}</em>}</span>
+                </span>
+                <span className="ab-when">{p.when}</span>
+              </button>
+              <div className="ab-more">
+                <div>
+                  <p>{p.note}</p>
+                  {last && <button className="btn btn-dark" onClick={openBadge}>Open my note <Arrow /></button>}
+                </div>
+              </div>
+              <span className="ab-prog" aria-hidden="true" style={on && auto ? { animationDuration: `${TRACK_MS}ms` } : undefined} key={on ? `p${t0}` : 'off'} />
+            </li>
+          );
+        })}
       </ol>
-      <div className="path-card" key={open} role="tabpanel">
-        <span className="eyebrow">{path[open].when}</span>
-        <h3>{path[open].title}</h3>
-        <p>{path[open].note}</p>
-        {open === path.length - 1 && <button className="btn btn-dark" onClick={openBadge}>Open my note <Arrow /></button>}
+      <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-ghost ab-resume">Full resume <Arrow dir="up-right" /></a>
+    </div>
+  );
+}
+
+/* ───────── liner notes: credits, a few facts, the photo booklet ───────── */
+function LinerNotes() {
+  const facts = littleThings.filter((t) => NOT_IN_TRACKS.includes(t.front));
+  return (
+    <div className="ab-liner">
+      <div className="ab-credits">
+        <h3 className="ab-col-h">Credits</h3>
+        <dl>
+          {Object.entries(toolkit).map(([g, items]) => (
+            <div key={g}>
+              <dt>{g}</dt>
+              <dd>{items.map((t, i) => <span key={t}>{t}{i < items.length - 1 ? ' · ' : ''}</span>)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div className="ab-facts">
+        <h3 className="ab-col-h">Between the songs</h3>
+        <ul>
+          {facts.map((t) => (
+            <li key={t.front}><span className="ab-fact-ic" aria-hidden="true">{t.icon}</span><div><b>{t.front}</b><p>{t.back}</p></div></li>
+          ))}
+        </ul>
+      </div>
+      <div className="ab-booklet">
+        <h3 className="ab-col-h">From the booklet</h3>
+        <ul className="ab-photos">
+          {photos.map((p, i) => (
+            <li key={p.caption} style={{ '--r': `${[-4, 3, -2, 4, -3, 2][i % 6]}deg`, '--z': photos.length - i }}>
+              <figure className={`f-${i % 4}`}>
+                {p.src ? <img src={asset(p.src)} alt={p.caption} loading="lazy" /> : <span className="ab-ph" role="img" aria-label={`Photo to come: ${p.caption}`}>photo soon</span>}
+                <figcaption>{p.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
 }
 
 export default function About() {
+  const [playing, setPlaying] = useState(-1);
+  const [side, setSide] = useState('A');
   return (
-    <div className="about">
-      <section className="wrap about-hero">
-        <div className="about-hero-text">
+    <div className="about ab">
+      <section className="wrap ab-hero">
+        <div className="ab-hero-text">
           <Reveal as="p" className="scribble">hey there!</Reveal>
           <Reveal as="h1" className="about-title" delay={60}>I’m <span className="s">Tushita</span>.</Reveal>
           <Reveal as="p" className="about-lead" delay={120}>
@@ -164,33 +173,9 @@ export default function About() {
             I spent my first job writing code at Tech Mahindra, then moved across the world to study design at NC State.
             Now I design for the people at the other end of the screen, and I still love a good bug hunt.
           </Reveal>
+          <Reveal as="p" className="ab-avail" delay={220}><i aria-hidden="true" />{profile.availability}</Reveal>
         </div>
-        <Reveal className="about-portrait" delay={150}>
-          <div className="arch-photo big"><span>Photo soon</span></div>
-          <span className="arch-tag a">MGXD ’27</span>
-          <span className="arch-tag b">{profile.availability}</span>
-          <span className="arch-doodle" aria-hidden="true">✿</span>
-        </Reveal>
-      </section>
-
-      <Reveal as="section" className="wrap sec-tight" aria-label="Photos">
-        <Polaroids />
-      </Reveal>
-
-      <section className="wrap sec">
-        <Reveal className="sec-head">
-          <p className="scribble">a few</p>
-          <h2 className="h2">Little things <span className="s">about me</span></h2>
-        </Reveal>
-        <LittleThings />
-      </section>
-
-      <section className="wrap sec">
-        <Reveal className="sec-head">
-          <p className="scribble">both, really</p>
-          <h2 className="h2">The engineer and <span className="s">the designer</span></h2>
-        </Reveal>
-        <Reveal><TwoSides /></Reveal>
+        <Reveal delay={150}><Record spinning={playing >= 0} side={side} onFlip={() => setSide((s) => (s === 'A' ? 'B' : 'A'))} /></Reveal>
       </section>
 
       <section className="wrap sec">
@@ -198,33 +183,15 @@ export default function About() {
           <p className="scribble">so far</p>
           <h2 className="h2">How I <span className="s">got here</span></h2>
         </Reveal>
-        <Reveal><Path /></Reveal>
+        <Reveal><Tracklist playing={playing} setPlaying={setPlaying} /></Reveal>
       </section>
 
-      <section className="wrap sec cols">
-        <Reveal>
-          <h2 className="h3x">Experience</h2>
-          <ul className="timeline">
-            {experience.map((e) => (
-              <li key={e.title}>
-                <span className="t-when">{e.period}</span>
-                <span className="t-what"><b>{e.title}</b><i>{e.org}</i></span>
-              </li>
-            ))}
-          </ul>
-          <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-dark">Full resume <Arrow dir="up-right" /></a>
+      <section className="wrap sec">
+        <Reveal className="sec-head">
+          <p className="scribble">the fine print</p>
+          <h2 className="h2">Liner <span className="s">notes</span></h2>
         </Reveal>
-        <Reveal delay={100}>
-          <h2 className="h3x">Toolkit</h2>
-          <div className="toolkit">
-            {Object.entries(toolkit).map(([g, items]) => (
-              <div key={g}>
-                <h3>{g}</h3>
-                <ul className="chips">{items.map((t) => <li key={t}>{t}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-        </Reveal>
+        <Reveal><LinerNotes /></Reveal>
       </section>
 
       <Reveal as="p" className="wrap made-by">
