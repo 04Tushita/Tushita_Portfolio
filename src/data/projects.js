@@ -11,6 +11,8 @@ const b = (p) => `work/silent-wings/${p}`;
 const l = (p) => `work/design-library/${p}`;
 import { a11yProjects } from './a11y';
 
+const A11Y_NAV = { 'a11y-audit': 'Meesho audit', 'a11y-dataviz': 'Tree map', 'a11y-chowka': 'Chowka Bara' };
+
 export const projects = [
   /* ──────────────────────────── SPECSIGHT ──────────────────────────── */
   {
@@ -48,7 +50,7 @@ export const projects = [
         id: 'problem', title: 'The code looks right. Is it right?', nav: 'Problem',
         blocks: [
           { t: 'p', text: 'AI agents write a lot of code now, and developers are expected to check it before anyone else sees it. They do, carefully. But how confident they feel depends on things they don’t control: how clearly the story was written, how much context the AI had, and how much of their testing they can actually show afterwards.' },
-          { t: 'quote', label: 'How might we', text: 'How might we help developers confidently verify that AI-generated code meets the acceptance criteria of their task before sending it for peer review?' },
+          { t: 'quote', label: 'How might we', text: 'How might I help developers confidently verify that AI-generated code meets the acceptance criteria of their task before sending it for peer review?' },
         ],
       },
       {
@@ -177,14 +179,13 @@ export const projects = [
             'Identify workflow bottlenecks and repetitive tasks.',
             'Explore how AI could support, rather than replace, analyst decision-making.',
           ] },
-          { t: 'table', head: ['Insight', 'Observation & Detail'], rows: [
+          { t: 'insights', rows: [
             ['Accuracy takes priority over speed', 'Analysts consistently emphasized that they would rather delay a report than release information they could not fully trust.'],
             ['Revision tracking is highly manual', 'Comparing report versions often requires rereading entire documents to identify changes.'],
             ['Policy knowledge is largely experience-based', 'Many release decisions depend on institutional memory rather than centralized guidance.'],
             ['Coordination extends beyond the reporting tool', 'External approvals and communication frequently happen through email and phone calls, making progress difficult to track.'],
             ['Analysts need foresight, not just notifications', 'Understanding what work is approaching their queue helps them plan and prioritize more effectively.'],
           ] },
-          { t: 'img', src: m('interviews.webp'), caption: 'Interview insights' },
         ],
       },
       {
@@ -215,7 +216,29 @@ export const projects = [
         blocks: [
           { t: 'p', text: 'As our understanding of Aisha’s responsibilities evolved, we realized that her work extended across three distinct but interconnected activities. Rather than designing one large interface, we reorganized the workflow into focused segments that reflected how she actually approached report dissemination.' },
           { t: 'flow', items: ['Customer Management', 'Aisha’s understanding of the Report', 'Team’s understanding of Aisha’s Feedback'] },
-          { t: 'img', src: m('workflow.webp'), caption: 'Refining the workflow' },
+          { t: 'segments', photo: m('wf-notes.webp'), photoCaption: 'The first version on sticky notes', groups: [
+            { name: 'Management', segments: [
+              { name: 'Customer Management', steps: [
+                { text: 'Aisha reorganizes workflow for new reports and changing priorities' },
+                { ai: true, text: 'AI helps Aisha manage report prioritization of her own workflow, in regards to urgency and organizational/customer needs.' },
+                { text: 'Aisha sends info for external coordination and monitors for valid responses' },
+                { ai: true, text: 'AI prepares and monitors communication in regards to external coordination requirements' },
+              ] },
+            ] },
+            { name: 'Checks Report', segments: [
+              { name: 'Aisha’s Understanding of Report', steps: [
+                { text: 'Aisha reads report and checks analytical judgement, coherence, and consistency of report tiers and target knowledge' },
+                { ai: true, text: 'Using AI to compare and cross-check analytical intent changes across tiers.' },
+                { ai: true, text: 'Teaming up with AI to scan through and review classification accuracy.' },
+              ] },
+              { name: 'Team’s understanding of Aisha’s feedback', steps: [
+                { text: 'Aisha creates annotations of questions and feedback regarding report content and intent.' },
+                { ai: true, text: 'AI pulls out in depth version/tier changes for checking and verification.' },
+                { text: 'Aisha confirms customers and disseminates' },
+                { ai: true, text: 'AI generates “Task Completed check list” for Aisha. (Like a final heads up on “Report Ready for Release”)' },
+              ] },
+            ] },
+          ] },
           { t: 'img', src: m('workshop.webp'), caption: 'Working through the workflow together' },
         ],
       },
@@ -303,6 +326,7 @@ export const projects = [
     thumb: b('thumb.webp'),
     cover: b('cover.webp'),
     heroKiosks: [b('kiosk/story-2.webp'), b('kiosk/home-1.webp'), b('kiosk/slide-p2.webp')],
+    heroProjection: b('wall.mp4'),
     type: 'Immersive · Spatial',
     year: '2025',
     color: 'teal',
@@ -383,24 +407,25 @@ export const projects = [
       {
         id: 'beyond', title: 'Beyond the Screen', nav: 'Beyond',
         blocks: [
-          { t: 'features', butterflies: true, items: [
-            { title: 'Projection Mapping', blend: true, video: b('wall.mp4'), text: 'Projection mapping transforms the walls into an ambient visual landscape, extending the experience beyond the digital interface and surrounding visitors with subtle butterfly movement and atmospheric visuals.' },
-            { title: 'Motion Tracking', blend: true, videos: [{ src: b('leg1.mp4'), caption: 'When a visitor remains in one place while interacting with the exhibit, a gentle projection of butterflies gradually forms a circle around their feet.' }, { src: b('leg2.mp4'), caption: 'As soon as they begin walking again, the butterflies disperse and continue flying through the corridor.' }], text: 'To encourage visitors to slow down and spend more time exploring, we designed an ambient motion-tracking interaction that responds to prolonged engagement.' },
-            { title: 'Gesture Tracking', blend: true, video: b('touch.mp4'), text: 'Gesture-based interaction through pointing towards a butterfly triggers projection mapping that causes the selected butterfly specimen to softly glow and gently flap its wings, symbolically bringing the preserved specimen back to life.' },
+          { t: 'features', items: [
+            { title: 'Projection Mapping', full: true, side: 'bottom', fit: 'contain', blend: true, video: b('wall.mp4'), text: 'Projection mapping transforms the walls into an ambient visual landscape, extending the experience beyond the digital interface and surrounding visitors with subtle butterfly movement and atmospheric visuals.' },
+            { title: 'Motion Tracking', kicker: 'Standing still', full: true, side: 'left', blend: true, video: b('leg1.mp4'), text: 'To encourage visitors to slow down and spend more time exploring, we designed an ambient motion-tracking interaction that responds to prolonged engagement.', more: 'When a visitor remains in one place while interacting with the exhibit, a gentle projection of butterflies gradually forms a circle around their feet.' },
+            { title: 'Motion Tracking', kicker: 'Walking again', full: true, side: 'right', shift: '-10%', zoom: 1.2, blend: true, video: b('leg2.mp4'), text: 'To encourage visitors to slow down and spend more time exploring, we designed an ambient motion-tracking interaction that responds to prolonged engagement.', more: 'As soon as they begin walking again, the butterflies disperse and continue flying through the corridor.' },
+            { title: 'Gesture Tracking', full: true, side: 'left', shift: '16%', blend: true, video: b('touch.mp4'), text: 'Gesture-based interaction through pointing towards a butterfly triggers projection mapping that causes the selected butterfly specimen to softly glow and gently flap its wings, symbolically bringing the preserved specimen back to life.' },
           ] },
         ],
       },
       {
         id: 'model', title: 'Bringing the Space to Life', nav: '3D model',
         blocks: [
-          { t: 'features', butterflies: true, items: [{ video: b('model-walkthrough.mp4'), title: 'Corridor 3D Model' }] },
+          { t: 'features', items: [{ video: b('model-walkthrough.mp4'), title: 'Corridor 3D Model' }] },
           { t: 'film', label: '3D model views', frames: [1, 2, 3, 4, 5].map((i) => ({ src: b(`model-${i}.webp`), ar: [1.534, 1.528, 3.162, 1.378, 1.597][i - 1], alt: `3D model of the corridor, view ${i}` })) },
         ],
       },
       {
         id: 'prototype', title: 'Prototype of Screens', nav: 'Prototype',
         blocks: [
-          { t: 'features', butterflies: true, items: [{ portrait: true, video: b('prototype-screens.mp4'), text: 'As the butterfly responds to the visitor’s pointing gesture, the adjacent interactive display activates, presenting species-specific information and conservation stories through an immersive digital interface.' }] },
+          { t: 'features', items: [{ portrait: true, video: b('prototype-screens.mp4'), text: 'As the butterfly responds to the visitor’s pointing gesture, the adjacent interactive display activates, presenting species-specific information and conservation stories through an immersive digital interface.' }] },
         ],
       },
       {
@@ -428,7 +453,7 @@ export const projects = [
     tags: ['Academic Project', 'UX Research', 'Spatial Behavior Analysis'],
     hook: 'Flexible seating. Better group work.',
     summary:
-      'A ten-method research study for NC State’s Design Library on seating, space and group work, ending in prioritised recommendations, plus a modelling method we invented along the way.',
+      'A ten-method research study for NC State’s Design Library on seating, space and group work, ending in prioritised recommendations, plus a modelling method I invented along the way.',
     thumb: l('thumb.webp'),
     cover: l('cover.webp'),
     type: 'UX research',
@@ -489,14 +514,14 @@ export const projects = [
       {
         id: 'discovery', title: 'Phase 01: Discovery', nav: 'Discovery',
         blocks: [
-          { t: 'lead', text: 'Research foundation and early findings: how we analyzed the survey responses and derived themes and user behavior.' },
+          { t: 'lead', text: 'Research foundation and early findings: how I analyzed the survey responses and derived themes and user behavior.' },
           { t: 'method', n: 1, title: 'Open Coding & Affinity Clustering',
             approach: 'This involved a qualitative analysis of the student survey responses provided by the Design Library Committee. The main emphasis was on discovering similar patterns and themes in the responses through Open Coding and Affinity Clustering.',
             method: [
-              { k: 'Round 1 · Group-wise Coding', v: 'Each group was assigned a particular set of questions to analyze from the survey. The responses were broken down and grouped into clusters with relatable labels for each. The clusters under our group included “Seating”, “Spaces”, “Collaborative area/Group Work”, “Layout” etc.' },
+              { k: 'Round 1 · Group-wise Coding', v: 'Each group was assigned a particular set of questions to analyze from the survey. The responses were broken down and grouped into clusters with relatable labels for each. The clusters under my group included “Seating”, “Spaces”, “Collaborative area/Group Work”, “Layout” etc.' },
               { k: 'Round 2 · Whole-class Coding', v: 'This involved a collaborative thematic synthesis of the whole survey data. All the groups had to merge their respective themes and coding insights and create meta-themes and core-themes based on previous round output. Based on this analysis, 3 Meta-Themes and 6 Core-Themes were made.' },
             ],
-            outcome: 'Looking into the outputs from each round, “Space” held the highest number of responses, especially regarding limitations in seating and collaboration areas. This gave a clear direction and topic to formulate our final research question.',
+            outcome: 'Looking into the outputs from each round, “Space” held the highest number of responses, especially regarding limitations in seating and collaboration areas. This gave a clear direction and topic to formulate my final research question.',
             limits: [
               'Vague survey responses may be coded differently based on individual’s perception and assumption.',
               'Few survey questions had weak insights as they were charts.',
@@ -512,43 +537,43 @@ export const projects = [
           { t: 'method', n: 2, title: 'Thematic Analysis',
             approach: 'Qualitative & Quantitative Analysis of each response code.',
             method: [
-              'After setting up the final research question, we organized all the coded phrases in a spreadsheet. It included:',
+              'After setting up the final research question, I organized all the coded phrases in a spreadsheet. It included:',
               { list: ['Raw response text', 'Assigned codes', 'Code description', 'Number of snippets', 'Category of the theme'] },
             ],
-            outcome: 'Thematic analysis helped us in quantifying the frequency of the data and identifying the strong patterns in it.',
+            outcome: 'Thematic analysis helped me in quantifying the frequency of the data and identifying the strong patterns in it.',
             limits: ['Requires multiple readings and re-coding, especially difficult with large datasets.', 'There is a risk of forcing data to fit known ideas.'],
             imgs: [l('method-3.webp')] },
           { t: 'method', n: 3, title: 'Fly-on-the-Wall Observation',
             approach: 'This observation is a non-intrusive qualitative analysis, where a researcher observes the behavior of the user in the actual environment without interacting with them or influencing their behavior.',
             method: [
-              'We followed user’s natural workflow, observing:',
+              'I followed user’s natural workflow, observing:',
               { list: ['Where they were seated.', 'If there was any interaction with people.', 'How they navigated in the environment.', 'What kind of behavior was more prominent.'] },
               { k: 'Execution Details', v: 'Observations were conducted in various library zones, including study carrels, study tables, and the book stack area, with a focus on identifying patterns of space usage, seating preferences, movements within zones, and levels of interaction among the participants.' },
               'Participants consisted of seven students (student status unknown), observed during regular library hours across two periods on the weekdays — 9/10/25 (Wednesday) and 10/2/25 (Thursday) and no identifying information was recorded to maintain anonymity and privacy.',
               'Data were collected using detailed field notes and an observational coding chart, documenting behaviors such as seating selection, retrieval of resources, seating shifts, for how long they stayed, and whether they had any form of interaction with each other. The observations took place at 2 time periods between 12:00 pm - 12:20 pm and 10:05 am - 10:35 am the other day.',
             ],
             outcome: 'The goal of this method was to capture the authentic behavior and routine of the users and understand their pain points and decision-making patterns.',
-            limits: ['There can be cases where we do not quite get why someone behaves a certain way, as we are only observing and not interviewing.', 'Observations are time-bound and can miss certain rare behaviors and edge cases.'],
+            limits: ['There can be cases where I do not quite get why someone behaves a certain way, as I am only observing and not interviewing.', 'Observations are time-bound and can miss certain rare behaviors and edge cases.'],
             imgs: [l('method-4.webp')] },
           { t: 'method', n: 4, title: 'Empathy Mapping',
-            approach: 'This is a qualitative UX method used to synthesize what we heard and observed from users into a deeper understanding of their emotions, behaviors, frustrations and expectations. This approach allows us to understand not just what users do but what they feel while doing it and helps in identifying emotional perspective of the user.',
+            approach: 'This is a qualitative UX method used to synthesize what I heard and observed from users into a deeper understanding of their emotions, behaviors, frustrations and expectations. This approach allows me to understand not just what users do but what they feel while doing it and helps in identifying emotional perspective of the user.',
             method: [
-              'We followed a structured Empathy mapping method, using the four quadrants:',
+              'I followed a structured Empathy mapping method, using the four quadrants:',
               { list: ['Says: Quotes reflecting explicit expressions.', 'Thinks: Inferred thoughts that might remain unsaid.', 'Does: Physical routines and spatial movements.', 'Feels: Emotional responses and frustrations.'] },
-              'We identified pain points (what annoys, confuses, or slows the user down) and gain points (what does the user hope for, enjoy, or value most).',
+              'I identified pain points (what annoys, confuses, or slows the user down) and gain points (what does the user hope for, enjoy, or value most).',
             ],
-            outcome: 'This map gave us a structured view of the user’s internal and external experience and guided us for the later processes of the research.',
+            outcome: 'This map gave me a structured view of the user’s internal and external experience and guided me for the later processes of the research.',
             limits: ['There can be cases of researcher making assumptions on user’s feelings and thought process. So, this can leave out some edge cases.'],
             imgs: [l('method-5.webp')] },
           { t: 'method', n: 5, title: 'Journey Mapping',
             approach: 'This is a qualitative UX method used to visualize the user’s end-to-end experience across different stages of a task. It gives a deeper understanding into the user’s journey in performing a certain workflow.',
             method: [
-              'For analyzing the user’s workflow we first created a User Archetype named “Collaborative Learner”. This represented a collaborative and comfort-seeking undergraduate design student, who regularly visits the Design Library hoping to work with peers but often leaves disappointed by the lack of group-friendly spaces and varied seating.',
+              'For analyzing the user’s workflow I first created a User Archetype named “Collaborative Learner”. This represented a collaborative and comfort-seeking undergraduate design student, who regularly visits the Design Library hoping to work with peers but often leaves disappointed by the lack of group-friendly spaces and varied seating.',
               'The journey included 4 different stages:',
               { list: ['Space Identification', 'Collaboration Attempt', 'Adaptation', 'Completion'], ordered: true },
               'For each of these stages, steps were documented, which included the Touchpoints, Thoughts, Experience, Pains and Gains, and Objectives.',
             ],
-            outcome: 'This map helped us understand user’s overall experience and workflow and identify opportunities to design seating arrangements that fostered group work.',
+            outcome: 'This map helped me understand user’s overall experience and workflow and identify opportunities to design seating arrangements that fostered group work.',
             limits: ['User experiences can be non-linear as well, but journey maps often force a structured timeline.', 'The map may not capture the different variations and rare behaviors.'],
             imgs: [l('method-6.webp')] },
         ],
@@ -560,46 +585,46 @@ export const projects = [
           { t: 'method', n: 1, title: 'Poke Mapping',
             approach: 'This is a creative and qualitative user modeling method that assigns metaphorical “Character Types” to users based on their traits, behaviors and interaction patterns. Poke mapping helps you synthesize real user data into actionable user groups.',
             method: [
-              'We defined our focus as our research question, i.e., how can flexible and varied seating arrangements help in fostering connection and group work in the library. And then from each of our data points, such as the surveys, interview results and our observations, we created user cards which summarized one distinct use case. Each card was named with a memorable tag, i.e. not a person’s name but something creative and fun.',
-              'We grouped the cards into clusters based on emerging patterns (behaviors, goals and pain points) and repeated this process. Our clusters included:',
+              'I defined my focus as my research question, i.e., how can flexible and varied seating arrangements help in fostering connection and group work in the library. And then from each of my data points, such as the surveys, interview results and my observations, I created user cards which summarized one distinct use case. Each card was named with a memorable tag, i.e. not a person’s name but something creative and fun.',
+              'I grouped the cards into clusters based on emerging patterns (behaviors, goals and pain points) and repeated this process. My clusters included:',
               { chips: ['Vibe Seeker', 'I Want It All', 'Design Library Avoiders', 'Princess and the Pea'] },
-              'These clusters became our usable audience segments.',
+              'These clusters became my usable audience segments.',
             ],
-            outcome: 'This method helped us easily understand user motivations and highlighted the behavioral archetypes. In a way it inspired us in giving a direction to our design for our research.',
+            outcome: 'This method helped me easily understand user motivations and highlighted the behavioral archetypes. In a way it inspired me in giving a direction to my design for my research.',
             limits: ['Conventional personas give out more detailed information in comparison to poke mapping, which is mostly about the context.'],
             imgs: [l('method-7.webp')] },
           { t: 'method', n: 2, title: 'Dynamic Selves',
             approach: 'It is a qualitative method that helps you conceptualize how one student might act differently when performing different actions/tasks.',
-            method: ['We picked up a transcript from the Pop-up interview and then sorted cards with respective photos that represented the same user under different contexts.'],
+            method: ['I picked up a transcript from the Pop-up interview and then sorted cards with respective photos that represented the same user under different contexts.'],
             selves: [
               { text: 'Prefers bigger spaces', desc: 'When working in groups, this student seeks large tables that allow spreading out sketches and model parts.' },
               { text: 'Can’t work with distractions', desc: 'For individual focus sessions, the same student retreats to high-walled carrels to block out visual noise.' },
               { text: 'Studies privately', desc: 'Prefers cozy, tucked-away corners for independent review sessions, avoiding the main pathways.' },
             ],
-            outcome: 'This helped us in identifying events and situations that support motivation behind someone’s behavior. By adding in photos of the context, it gives out a feeling of the situation without introducing stereotypes about people.',
+            outcome: 'This helped me in identifying events and situations that support motivation behind someone’s behavior. By adding in photos of the context, it gives out a feeling of the situation without introducing stereotypes about people.',
             limits: ['Can become a little complex if too many selves are identified.'],
             imgs: [l('method-8.webp')] },
           { t: 'method', n: 3, title: '5 Why’s',
             approach: 'It is a qualitative root-cause analysis method used to get to the root of a problem quickly. The main strategy is to drill down by asking “Why” or “What caused the problem” and it goes on depending on the previous “Why”.',
-            method: ['We started with our primary research question and repeatedly asked “Why” to understand deeply the solution to a problem. This continued for 4-5 times until the root cause was clear. This analysis of the root cause directly informed our research question formation, analysis sentence and gave us insights for future design opportunities.'],
-            outcome: 'The method gave us a clear analysis on our problem and why this problem persisted and helped us frame more focused research moving forward.',
+            method: ['I started with my primary research question and repeatedly asked “Why” to understand deeply the solution to a problem. This continued for 4-5 times until the root cause was clear. This analysis of the root cause directly informed my research question formation, analysis sentence and gave me insights for future design opportunities.'],
+            outcome: 'The method gave me a clear analysis on my problem and why this problem persisted and helped me frame more focused research moving forward.',
             limits: ['Can unintentionally force a single root cause even if multiple exist.', 'Each problem/Why is highly dependent on the previous one, so it should be formulated clearly.'],
             imgs: [l('method-9.webp')] },
           { t: 'method', n: 4, title: 'Designing a New User Modeling Method: Thematic Archetype Mapping',
             approach: 'This is a qualitative user modeling method that clusters user data based on behavioral themes. Each behavioral theme is divided into a quadrant and the data is sorted into these quadrants accordingly.',
             method: [{ list: [
-              'We created and named user group archetypes based on user behavior.',
-              'Then we sorted the behaviors/responses into the quadrant that best represents them.',
-              'We analyzed each quadrant to understand which user group archetype has the most/least content and chose the quadrant(s) that best represent the data.',
-              'Lastly, we inferred most prominent behavior(s) and gave an overall result on them.',
+              'I created and named user group archetypes based on user behavior.',
+              'Then I sorted the behaviors/responses into the quadrant that best represents them.',
+              'I analyzed each quadrant to understand which user group archetype has the most/least content and chose the quadrant(s) that best represent the data.',
+              'Lastly, I inferred most prominent behavior(s) and gave an overall result on them.',
             ], ordered: true }],
             limits: ['Different researchers may interpret user behaviors differently; there is no clear criteria here.', 'There can be cases of multiple prominent archetypes.'],
             imgs: [l('method-10.webp')] },
           { t: 'method', n: 5, title: 'Epics & User Stories',
             approach: 'These are stories created by synthesizing qualitative insights on user behaviors, motivations and needs. It basically captures broad user goals, and the user stories describe the small tasks.',
             method: [
-              'We reviewed the thematic analysis and identified recurring goals and pain points. Each of these main themes converted into an Epic. Then we broke each epic down into multiple small user stories representing user needs and actual tasks.',
-              'We came up with two Broad Epics:',
+              'I reviewed the thematic analysis and identified recurring goals and pain points. Each of these main themes converted into an Epic. Then I broke each epic down into multiple small user stories representing user needs and actual tasks.',
+              'I came up with two Broad Epics:',
               { k: 'Epic 1', v: '“I want a collaborative space to connect with others.”' },
               { k: 'Epic 2', v: '“I want a comfortable environment for learning.”' },
             ],
@@ -609,7 +634,7 @@ export const projects = [
       },
       {
         id: 'timeframe', title: 'Research Timeframe', nav: 'Timeline',
-        blocks: [{ t: 'img', src: l('timeline.webp'), caption: 'Research timeframe' }],
+        blocks: [{ t: 'stairs', phases: [{ name: 'Discovery phase', from: 0, to: 8 }, { name: 'Definition phase', from: 8, to: 13 }], steps: ['Open Coding', 'Open Coding + Affinity Clustering (Round 1)', 'Open Coding + Affinity Clustering (Round 2)', 'Research Question + Analysis Sentence', 'Fly-on-the-wall Observation', 'Thematic Analysis', 'Empathy Mapping', 'Journey Mapping', 'PokeMapping', 'Dynamic Selves', '5 Why’s', 'New User Modeling Method', 'Epics & User Stories'] }],
       },
       {
         id: 'limitations', title: 'Overall Research Limitations', nav: 'Limits',
@@ -644,7 +669,7 @@ export const projects = [
     title: 'Designing for Access',
     hook: 'Can everyone use it?',
     summary:
-      'Three accessibility projects from GD 575 Accessible Design, each looking at a different barrier and a different group of people: an accessibility audit of an e-commerce site, a data visualization for people with CVI, and a board game redesigned for players with Retinitis Pigmentosa.',
+      'These three projects come from my Accessible Design seminar (GD 575), a class about understanding the accessibility standards and rules used in the industry by putting them into practice: an accessibility audit of an e-commerce site, a data visualization for people with CVI, and a board game redesigned for players with Retinitis Pigmentosa.',
     thumb: 'work/accessibility/thumb.webp',
     cover: 'work/accessibility/thumb.webp',
     type: 'Accessibility · Inclusive design',
@@ -658,15 +683,11 @@ export const projects = [
       Focus: 'Inclusive & accessible design',
       Tools: 'Keyboard navigation, VoiceOver, Colour Contrast Analyzer, Figma',
     },
-    sections: [
-      { id: 'why', title: 'Why accessibility', nav: 'Why', blocks: [
-        { t: 'lead', text: 'Up to one in four adults in the US has a disability, according to the CDC. Designing with them in mind makes things better for everyone.' },
-        { t: 'p', text: 'This page brings together three projects where accessibility was the starting point, not the last step.' },
-      ] },
-      { id: 'projects', title: 'The three projects', nav: 'Projects', blocks: [{ t: 'links', ids: ['a11y-audit', 'a11y-dataviz', 'a11y-chowka'] }] },
-    ],
+    sections: a11yProjects.flatMap((q, k) => [
+      { id: q.id, title: q.title, nav: A11Y_NAV[q.id], landing: q, n: k + 1, tone: q.color, blocks: [] },
+      ...q.sections.map((sec, j) => ({ ...sec, id: `${q.id}-${sec.id}`, sub: true, parent: q.id, tone: q.color, num: `${k + 1}.${j + 1}` })),
+    ]),
   },
-  ...a11yProjects,
 ];
 
-export const getProject = (id) => projects.find((p) => p.id === id);
+export const getProject = (id) => projects.find((p) => p.id === id) || (a11yProjects.some((q) => q.id === id) ? projects.find((p) => p.id === 'accessibility') : undefined);

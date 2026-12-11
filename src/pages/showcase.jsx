@@ -10,20 +10,24 @@ const pad = (k) => String(k + 1).padStart(2, '0');
 const poster = (src) => asset(src.replace(/\.mp4$/, '-poster.jpg'));
 
 /* A muted looping clip that plays while it is on screen. Tapping it pauses or plays it. */
-export function Vid({ src, label, className = '', blend = false }) {
+export function Vid({ src, label, className = '', blend = false, active = true }) {
   const ref = useRef(null);
   const [paused, setPaused] = useState(true);
   const user = useRef(false);
+  const seen = useRef(false);
   useEffect(() => {
     const v = ref.current;
     if (!v) return undefined;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !user.current && !reduceMotion()) v.play().catch(() => {});
+    const sync = () => {
+      if (seen.current && active && !user.current && !reduceMotion()) v.play().catch(() => {});
       else v.pause();
-    }, { threshold: 0.3 });
+    };
+    const io = new IntersectionObserver(([e]) => { seen.current = e.isIntersecting; sync(); }, { threshold: 0.3 });
     io.observe(v);
+    if (active) { try { v.currentTime = 0; } catch (e) { /* not loaded yet */ } }
+    sync();
     return () => io.disconnect();
-  }, [src]);
+  }, [src, active]);
   const toggle = () => {
     const v = ref.current;
     if (v.paused) { user.current = false; v.play().catch(() => {}); } else { user.current = true; v.pause(); }
@@ -188,61 +192,82 @@ export function Line({ sets, label = 'Screens', fidelity = false, tall = false, 
 
 /* ───────── Immersive: each feature gets a full screen in the project’s colour.
    While you are inside it, the project bar takes the same colour. ───────── */
-function Flies({ n = 7 }) {
-  return (
-    <div className="flies" aria-hidden="true">
-      {Array.from({ length: n }, (_, k) => (
-        <svg key={k} className={`fly f${k}`} viewBox="0 0 40 30" width="34" height="26">
-          <g className="w l"><path d="M20 15C14 3 4 0 2 5s5 10 18 10c-9 2-13 8-9 11s9-4 9-11z" /></g>
-          <g className="w r"><path d="M20 15c6-12 16-15 18-10s-5 10-18 10c9 2 13 8 9 11s-9-4-9-11z" /></g>
-        </svg>
-      ))}
-    </div>
-  );
-}
+const imOn = new Set();
+const markIm = (id, on) => { if (on) imOn.add(id); else imOn.delete(id); document.documentElement.classList.toggle('im-on', imOn.size > 0); };
 
-export function Immersive({ items, butterflies = false }) {
+/* Feature videos share one pinned screen. Scrolling swaps the feature in place instead of moving to a new page. */
+export function Immersive({ items }) {
   const box = useRef(null);
+  const [i, setI] = useState(0);
+  const n = items.length;
   useEffect(() => {
     const el = box.current;
     if (!el) return undefined;
-    const root = document.documentElement;
-    const io = new IntersectionObserver(([e]) => {
-      root.classList.toggle('im-on', e.isIntersecting);
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    io.observe(el);
-    const io2 = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) x.target.classList.add('in'); }), { threshold: 0.25 });
-    el.querySelectorAll('.im-panel').forEach((p) => io2.observe(p));
-    return () => { io.disconnect(); io2.disconnect(); root.classList.remove('im-on'); };
-  }, []);
+    const id = {};
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      markIm(id, r.top < vh * 0.5 && r.bottom > vh * 0.5);
+      const span = r.height - vh;
+      const prog = span > 0 ? Math.min(0.9999, Math.max(0, -r.top / span)) : 0;
+      setI(Math.floor(prog * n));
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    tick();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); markIm(id, false); };
+  }, [n]);
+  const go = (k) => {
+    const el = box.current;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const span = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + (span * (k + 0.5)) / n, behavior: reduceMotion() ? 'auto' : 'smooth' });
+  };
   return (
-    <div className={`im ${butterflies ? 'butterfly' : ''}`} ref={box}>
-      {items.map((it, k) => {
-        const list = it.videos || (it.video ? [{ src: it.video }] : []);
-        return (
-          <section key={it.title || k} className={`im-panel ${list.length > 1 ? 'two' : ''} ${it.portrait ? 'portrait' : ''}`}>
-            {butterflies && <Flies />}
-            <div className="im-text">
-              {items.length > 1 && <span className="im-no" aria-hidden="true">{pad(k)}</span>}
-              {it.title && <h3>{it.title}</h3>}
-              {it.text && <p>{it.text}</p>}
-            </div>
-            <div className="im-media">
-              {list.map((v) => (
-                <figure key={v.src}>
-                  <Vid src={v.src} label={v.caption || it.title || 'Video'} blend={it.blend} />
-                  {v.caption && <figcaption>{v.caption}</figcaption>}
-                </figure>
-              ))}
-            </div>
-          </section>
-        );
-      })}
+    <div className={`im ${n > 1 ? 'multi' : 'single'}`} ref={box} style={{ '--n': n }}>
+      <div className="im-stick">
+        {items.map((it, k) => {
+          const list = it.videos || (it.video ? [{ src: it.video }] : []);
+          const cls = [it.full ? `full side-${it.side || 'left'}` : '', list.length > 1 ? 'two' : '', it.portrait ? 'portrait' : '', k === i ? 'on' : k < i ? 'past' : ''].join(' ');
+          return (
+            <section key={(it.title || '') + k} className={`im-panel ${cls}`} aria-hidden={k !== i} style={{ ...(it.bg ? { '--im-bg': it.bg } : {}), ...(it.shift ? { '--shift': it.shift } : {}), ...(it.zoom ? { '--zoom': it.zoom } : {}), ...(it.fit ? { '--fit': it.fit } : {}) }}>
+              <div className="im-text">
+                {n > 1 && <span className="im-no" aria-hidden="true">{pad(k)}</span>}
+                {it.kicker && <span className="im-kick">{it.kicker}</span>}
+                {it.title && <h3>{it.title}</h3>}
+                {it.text && <p>{it.text}</p>}
+                {it.more && <p className="im-more">{it.more}</p>}
+              </div>
+              <div className="im-media">
+                {list.map((v) => (
+                  <figure key={v.src}>
+                    <Vid src={v.src} label={v.caption || it.title || 'Video'} blend={it.blend} active={k === i} />
+                    {v.caption && <figcaption>{v.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+        {n > 1 && (
+          <ol className="im-rail" aria-label="Features">
+            {items.map((it, k) => (
+              <li key={k}>
+                <button type="button" className={k === i ? 'on' : k < i ? 'done' : ''} onClick={() => go(k)} aria-current={k === i ? 'step' : undefined}>
+                  <span>{pad(k)}</span><em>{it.title}</em>
+                </button>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
     </div>
   );
 }
 
-/* ───────── Magic Sliders: the kiosk’s own sliders, working. Move one and the wings change. ───────── */
 const DAMAGE = [
   { key: 'p', label: 'Predation Damage' },
   { key: 'e', label: 'Environmental Fading' },
@@ -293,5 +318,183 @@ export function MagicSliders({ base, text }) {
         </div>
       </div>
     </div>
+  );
+}
+
+/* Sounds kept in Google Drive: each opens its own small player when chosen. */
+const drive = (id) => `https://drive.google.com/file/d/${id}/preview`;
+export function Sounds({ groups }) {
+  const [open, setOpen] = useState(null);
+  return (
+    <div className="snd">
+      {groups.map((g) => (
+        <div key={g.title} className="snd-g">
+          <div className="snd-h">
+            <h4>{g.title}</h4>
+            {g.text && <p>{g.text}</p>}
+          </div>
+          <ul className="snd-list">
+            {g.items.map((it) => (
+              <li key={it.id} className={`${it.chosen ? 'chosen' : ''} ${open === it.id ? 'open' : ''}`}>
+                <button type="button" onClick={() => setOpen(open === it.id ? null : it.id)} aria-expanded={open === it.id}>
+                  <span className="snd-wave" aria-hidden="true">{[5, 9, 14, 8, 12, 6, 10].map((h, k) => <i key={k} style={{ '--h': h, '--k': k }} />)}</span>
+                  <b>{it.name}</b>
+                  {it.chosen && <span className="snd-pick">Chosen</span>}
+                </button>
+                {open === it.id && <iframe src={drive(it.id)} title={`${g.title}: ${it.name}`} allow="autoplay" loading="lazy" />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* A film kept in Google Drive, loaded only when someone presses play. */
+export function DriveVideo({ id, poster, title }) {
+  const [on, setOn] = useState(false);
+  return (
+    <figure className="dvid">
+      <div className="dvid-box">
+        {on ? <iframe src={drive(id)} title={title} allow="autoplay; fullscreen" allowFullScreen /> : (
+          <button type="button" onClick={() => setOn(true)} aria-label={`Play video: ${title}`}>
+            {poster && <img src={asset(poster)} alt="" />}
+            <span className="dvid-play" aria-hidden="true">▶</span>
+          </button>
+        )}
+      </div>
+      <figcaption>{title}</figcaption>
+    </figure>
+  );
+}
+
+/* A persona as a card, built from the persona board. */
+export function PersonaCard({ b }) {
+  return (
+    <div className="pc">
+      <div className="pc-who">
+        {b.avatar && <img className="pc-av" src={asset(b.avatar)} alt="" />}
+        <div>
+          <h3>{b.name}</h3>
+          {b.bio && <p className="pc-bio">{b.bio}</p>}
+          {b.facts && (
+            <dl className="pc-facts">
+              {b.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+          )}
+        </div>
+      </div>
+      <div className="pc-cond">
+        <span className="pc-k">{b.condLabel || 'Condition'}</span>
+        <h4>{b.condition}</h4>
+        <ul>{b.signs.map((x) => <li key={x}>{x}</li>)}</ul>
+      </div>
+      <figure className="pc-note">
+        {b.image && <img src={asset(b.image)} alt={b.imageAlt || ''} />}
+        <blockquote>{b.note}</blockquote>
+        {b.source && <figcaption><a href={b.source} target="_blank" rel="noreferrer">Source: {b.sourceName || 'National Eye Institute'}</a></figcaption>}
+      </figure>
+    </div>
+  );
+}
+
+/* Keyboard rules as real keys. Press a key while the list is focused and its rules light up. */
+const KEYNAME = { ArrowUp: '▲', ArrowDown: '▼', ArrowLeft: '◀', ArrowRight: '▶', Tab: 'TAB', Enter: 'ENTER', Shift: 'SHIFT', Alt: 'OPTION' };
+export function KeyRules({ rows, title }) {
+  const [down, setDown] = useState(null);
+  const onKey = (e) => {
+    const k = KEYNAME[e.key] || (e.key.length === 1 ? e.key.toUpperCase() : null);
+    if (!k) return;
+    if (k === 'TAB') return;
+    if (e.key.startsWith('Arrow')) e.preventDefault();
+    setDown(k);
+  };
+  const isKey = (t) => t !== '+' && t !== 'or';
+  return (
+    <div className="kr" tabIndex={0} onKeyDown={onKey} onKeyUp={() => setDown(null)} onBlur={() => setDown(null)} aria-label={title}>
+      {rows.map((r) => {
+        const hit = down && r.keys.some((t) => t === down || (down === 'ENTER' && t === 'RETURN'));
+        return (
+          <div key={r.label} className={`kr-row ${hit ? 'hit' : ''}`}>
+            <span className="kr-label">{r.label}</span>
+            <span className="kr-keys">
+              {r.keys.map((t, k) => (isKey(t)
+                ? <kbd key={k} className={t.length === 1 && /[▲▼◀▶]/.test(t) ? 'arrow' : ''}>{t}</kbd>
+                : <i key={k}>{t}</i>))}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* A workflow tree: each segment, what Aisha does and how the AI helps. */
+export function Segments({ groups, photo, photoCaption }) {
+  return (
+    <div className={`seg2 ${photo ? 'with-photo' : ''}`}>
+      {photo && (
+        <figure className="seg2-photo">
+          <img src={asset(photo)} alt="" />
+          {photoCaption && <figcaption>{photoCaption}</figcaption>}
+        </figure>
+      )}
+      <div className="seg2-board">
+        {groups.map((g) => (
+          <div key={g.name} className="seg2-g" style={{ '--cols': g.segments.length }}>
+            <span className="seg2-top">{g.name}</span>
+            <div className="seg2-cols">
+              {g.segments.map((s) => (
+                <div key={s.name} className="seg2-col">
+                  <b className="seg2-name">{s.name}</b>
+                  {s.steps.map((st, k) => <span key={k} className={`seg2-step ${st.ai ? 'ai' : ''}`}>{st.ai && <em>AI</em>}{st.text}</span>)}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+        <p className="seg2-key"><span className="seg2-step mini" /> What Aisha does <span className="seg2-step mini ai" /> Where the AI helps</p>
+      </div>
+    </div>
+  );
+}
+
+/* The research timeline as a climbing staircase of methods across two phases. */
+export function Staircase({ phases, steps }) {
+  const n = steps.length;
+  return (
+    <div className="stair" style={{ '--n': n }}>
+      <div className="stair-phases">
+        {phases.map((p) => <span key={p.name} style={{ '--from': p.from, '--to': p.to }}>{p.name}</span>)}
+      </div>
+      <ol className="stair-steps">
+        {steps.map((s, k) => {
+          const ph = phases.findIndex((p) => k >= p.from && k < p.to);
+          return (
+            <li key={s} className={`ph${ph}`} style={{ '--k': k }}>
+              <span className="stair-bar" />
+              <span className="stair-n">{String(k + 1).padStart(2, '0')}</span>
+              <span className="stair-t">{s}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+/* Interview insights as cards: the finding in large type, what we heard under it. */
+export function Insights({ rows }) {
+  return (
+    <ol className="ins">
+      {rows.map(([title, text], k) => (
+        <li key={title} style={{ '--k': k }}>
+          <span className="ins-n">{String(k + 1).padStart(2, '0')}</span>
+          <h4>{title}</h4>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
   );
 }

@@ -64,6 +64,9 @@
 .ch-panel.k0 { transform-origin: 100% 50%; transform: rotateY(calc(34deg - var(--p) * 30deg)) scale(0.86); animation-delay: 0.5s; }
 .ch-panel.k1 { transform: translateZ(40px) rotateY(calc(var(--mx) * 4deg)); animation-delay: 0.3s; }
 .ch-panel.k2 { transform-origin: 0% 50%; transform: rotateY(calc(-34deg + var(--p) * 30deg)) scale(0.86); animation-delay: 0.6s; }
+.ch-stage:has(.ch-proj) { position: relative; isolation: isolate; }
+.ch-proj { position: absolute; left: 50%; top: -14%; z-index: -1; width: min(1700px, 120vw); height: 84%; translate: -50% 0; object-fit: cover; object-position: 50% 40%; opacity: 0.95; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(ellipse 50% 48% at 50% 56%, #000 48%, transparent 100%); mask-image: radial-gradient(ellipse 50% 48% at 50% 56%, #000 48%, transparent 100%); animation: chProj 1.6s 0.2s var(--ease) both; }
+@keyframes chProj { from { opacity: 0; } }
 .ch-floor { position: absolute; left: 10%; right: 10%; bottom: -30px; height: 80px; background: radial-gradient(closest-side, rgba(45, 230, 200, 0.22), transparent); filter: blur(12px); }
 .ch + .cs-hero .cs-intro { margin-top: clamp(10px, 2vw, 30px); }
 @media (max-width: 760px) {
@@ -71,6 +74,7 @@
   .ch-screen { height: 62vw; border-radius: 16px 16px 0 0; }
   .ch-hall { height: 92vw; gap: 6px; }
   .ch-panel.k0, .ch-panel.k2 { display: none; }
+  .ch-proj { width: 190%; height: 70%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ch-title .w > span { animation: none; transform: none; }

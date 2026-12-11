@@ -62,6 +62,7 @@ export function CaseHero({ p, cover }) {
         </div>
       </div>
       <div className="ch-stage">
+        {p.heroProjection && <video className="ch-proj" aria-hidden="true" src={asset(p.heroProjection)} poster={asset(p.heroProjection.replace(/\.mp4$/, '-poster.jpg'))} autoPlay muted loop playsInline />}
         {p.heroKiosks ? (
           <div className="ch-hall" aria-hidden="true">
             {p.heroKiosks.map((src, k) => (

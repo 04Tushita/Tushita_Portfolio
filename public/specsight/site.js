@@ -1491,26 +1491,68 @@ const FEAT = [
   ['mine', 'Try your own test case', 'Write a case in plain words, or pick from options. SpecSight runs it like the others, and you can add it to the task’s tests.', 'Why', 'The same requirement gets read differently. Your own case covers what the specs missed.'],
   ['summary', 'Proof Capsule and pull request', 'A summary of every spec, test and fix, including what was not tested. Export it, or create the pull request with it attached.', 'Why', 'Evidence matters at handoff, and the summary was what testers liked most.'],
 ];
-// Every feature gets a full screen of its own; the bar on top turns the same colour while you are in it.
+// The features share one pinned screen: scrolling swaps the feature in place, and the bar on top turns the same colour.
 const imm = $('#imm');
+imm.style.setProperty('--n', FEAT.length);
+const imStick = h('div', { class: 'im-stick' });
+imm.append(imStick);
+const imPanels = [];
+const imVids = [];
+const imRail = h('ol', { class: 'im-rail', 'aria-label': 'Features' });
 FEAT.forEach(([key, title, d, wk, wd], k) => {
   const v = h('video', { src: `assets/clips/${key}.mp4`, poster: `assets/clips/${key}-poster.jpg`, muted: '', loop: '', playsinline: '', preload: 'metadata', 'aria-label': title });
   v.muted = true;
   const tap = h('button', { class: 'sv-tap', 'aria-label': `Play video: ${title}` }, h('span', { 'aria-hidden': 'true' }, '▶'));
   const box = h('div', { class: 'im-vid paused' }, v, tap);
   v.addEventListener('loadedmetadata', () => { if (v.videoWidth) box.style.setProperty('--ar', (v.videoWidth / v.videoHeight).toFixed(4)); });
-  let userPaused = false;
-  tap.addEventListener('click', () => { if (v.paused) { userPaused = false; const p = v.play(); p && p.catch(() => {}); } else { userPaused = true; v.pause(); } });
+  const st = { v, user: false };
+  tap.addEventListener('click', () => { if (v.paused) { st.user = false; const p = v.play(); p && p.catch(() => {}); } else { st.user = true; v.pause(); } });
   v.addEventListener('play', () => { box.classList.remove('paused'); tap.setAttribute('aria-label', `Pause video: ${title}`); tap.firstChild.textContent = '❚❚'; });
   v.addEventListener('pause', () => { box.classList.add('paused'); tap.setAttribute('aria-label', `Play video: ${title}`); tap.firstChild.textContent = '▶'; });
-  new IntersectionObserver(([en]) => { if (en.isIntersecting && !userPaused && !reduce) { const p = v.play(); p && p.catch(() => {}); } else v.pause(); }, { threshold: 0.3 }).observe(v);
   const panel = h('section', { class: 'im-panel' },
     h('div', { class: 'im-text' }, h('span', { class: 'im-no', 'aria-hidden': 'true' }, pad2(k)), h('h3', {}, title), h('p', {}, d), h('p', { class: 'why', html: `<b>${esc(wk)}</b>${esc(wd)}` })),
     h('div', { class: 'im-media' }, box));
-  imm.append(panel);
-  new IntersectionObserver(([en], ob) => { if (en.isIntersecting) { panel.classList.add('in'); ob.disconnect(); } }, { threshold: 0.25 }).observe(panel);
+  imStick.append(panel);
+  imPanels.push(panel); imVids.push(st);
+  const btn = h('button', { type: 'button' }, h('span', {}, pad2(k)), h('em', {}, title));
+  btn.addEventListener('click', () => {
+    const top = imm.getBoundingClientRect().top + scrollY;
+    const span = imm.offsetHeight - innerHeight;
+    scrollTo({ top: top + (span * (k + 0.5)) / FEAT.length, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  imRail.append(h('li', {}, btn));
 });
-new IntersectionObserver(([en]) => { document.documentElement.classList.toggle('im-on', en.isIntersecting); }, { rootMargin: '-45% 0px -50% 0px' }).observe(imm);
+imStick.append(imRail);
+let imI = -1, imIn = false, imRaf = 0;
+function imSet(i) {
+  if (i === imI) return;
+  imI = i;
+  imPanels.forEach((p, k) => { p.classList.toggle('on', k === i); p.classList.toggle('past', k < i); p.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+  imRail.querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  imPlay();
+}
+function imPlay() {
+  imVids.forEach((st, k) => {
+    if (k === imI && imIn && !st.user && !reduce) { if (st.v.paused) { try { st.v.currentTime = 0; } catch (e) {} const p = st.v.play(); p && p.catch(() => {}); } }
+    else st.v.pause();
+  });
+}
+function imTick() {
+  imRaf = 0;
+  const r = imm.getBoundingClientRect();
+  const vh = innerHeight;
+  const on = r.top < vh * 0.5 && r.bottom > vh * 0.5;
+  document.documentElement.classList.toggle('im-on', on);
+  const nowIn = r.top < vh && r.bottom > 0;
+  const span = r.height - vh;
+  const prog = span > 0 ? Math.min(0.9999, Math.max(0, -r.top / span)) : 0;
+  const changed = nowIn !== imIn; imIn = nowIn;
+  imSet(Math.floor(prog * FEAT.length));
+  if (changed) imPlay();
+}
+addEventListener('scroll', () => { if (!imRaf) imRaf = requestAnimationFrame(imTick); }, { passive: true });
+addEventListener('resize', () => { if (!imRaf) imRaf = requestAnimationFrame(imTick); });
+imTick();
 
 /* ======================================================= Demo */
 $('#demoStart').addEventListener('click', () => {

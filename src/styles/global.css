@@ -1450,14 +1450,3 @@ a:active .tk-body { transform: scale(0.88, 0.92) rotate(-4deg); }
 .footer .foot-peek { transform: scale(1.5); transform-origin: bottom center; }
 @media (max-width: 899px) { .footer .foot-peek { transform: scale(1.25); } }
 
-/* footer: a hand of project cards on the right */
-.footer .foot-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 60px); align-items: center; }
-.foot-fan { position: relative; width: clamp(320px, 30vw, 440px); height: clamp(280px, 24vw, 340px); }
-.ff-card { position: absolute; left: 50%; bottom: 0; width: clamp(150px, 13vw, 190px); padding: 8px 8px 10px; border-radius: 14px; background: #fffaf5; color: var(--ink); box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.6); transform-origin: 50% 220%; transform: translateX(-50%) rotate(var(--a)) translateY(var(--y)); transition: transform 0.5s var(--ease), box-shadow 0.5s; }
-.ff-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; }
-.ff-card span { display: block; margin-top: 8px; font: 700 13.5px/1.2 var(--display); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.foot-fan:hover .ff-card { transform: translateX(-50%) rotate(calc(var(--a) * 1.35)) translateY(calc(var(--y) + 6px)); }
-.foot-fan .ff-card:hover, .foot-fan .ff-card:focus-visible { z-index: 5; transform: translateX(-50%) rotate(calc(var(--a) * 1.35)) translateY(-34px) scale(1.08); box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.7), 0 0 0 3px var(--apricot); }
-.ff-card:focus-visible { outline: none; }
-@media (max-width: 1000px) { .footer .foot-card { grid-template-columns: 1fr; } .foot-fan { justify-self: center; margin-top: 20px; } }
-@media (max-width: 520px) { .foot-fan { width: 300px; height: 250px; } .ff-card { width: 132px; } }

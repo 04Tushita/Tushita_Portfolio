@@ -15,20 +15,6 @@ export function ProjectLink({ p, children, ...rest }) {
 }
 
 /* A hand of project cards in the footer. Each one opens its project. */
-function FootFan() {
-  const list = projects.filter((p) => !p.comingSoon && !p.group && p.thumb);
-  const n = list.length;
-  return (
-    <nav className="foot-fan" aria-label="Projects">
-      {list.map((p, k) => (
-        <ProjectLink key={p.id} p={p} className={`ff-card tone-${p.color}`} style={{ '--a': `${(k - (n - 1) / 2) * 12}deg`, '--y': `${Math.abs(k - (n - 1) / 2) * 10}px` }}>
-          <img src={asset(p.thumb)} alt="" loading="lazy" />
-          <span>{p.title}</span>
-        </ProjectLink>
-      ))}
-    </nav>
-  );
-}
 
 export function CopyEmail({ className = 'btn btn-ghost' }) {
   const [copied, setCopied] = useState(false);
@@ -204,7 +190,6 @@ export function Footer() {
               <button className="btn btn-ghost light" onClick={openBadge}><span className="nav-env sm" aria-hidden="true"><svg viewBox="0 0 22 18" width="22" height="18"><rect x="1" y="2" width="20" height="14" rx="3" fill="#fdf8f3" stroke="#7b2d3b" strokeWidth="1.4" /><path d="M2.5 4.5l8.5 6 8.5-6" fill="none" stroke="#7b2d3b" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg><i /></span> Open my note</button>
             </div>
           </Reveal>
-          <FootFan />
         </div>
         <div className="footer-bottom">
           <div className="footer-links">

@@ -8,7 +8,7 @@ import { featured } from '../data/profile';
 import { AccessCover } from './Home';
 import { asset } from '../lib/asset';
 import { CaseHero, JourneyExplorer, NeedsMap } from './caseParts';
-import { Line, Immersive, MagicSliders } from './showcase';
+import { Line, Immersive, MagicSliders, Sounds, DriveVideo, PersonaCard, KeyRules, Segments, Staircase, Insights } from './showcase';
 import { sketchStages } from '../data/merlinSketches';
 
 /* Features: the screen stays pinned while each feature scrolls past and takes its turn. */
@@ -317,10 +317,17 @@ function Block({ b }) {
         </figure>
       );
     case 'carousel': return <Carousel items={b.items} caption={b.caption} wide={b.wide} />;
-    case 'features': return <Immersive items={b.items} butterflies={b.butterflies} />;
+    case 'features': return <Immersive items={b.items} />;
     case 'film': return <Line sets={[{ key: 'all', items: b.frames }]} label={b.label} tall={b.tall} />;
     case 'line': return <Line sets={b.sets} label={b.label} fidelity={b.fidelity} tall={b.tall} dark={b.dark} initial={b.initial} />;
     case 'magic': return <MagicSliders base={b.base} text={b.text} />;
+    case 'sounds': return <Sounds groups={b.groups} />;
+    case 'persona2': return <PersonaCard b={b} />;
+    case 'keys': return <KeyRules rows={b.rows} title={b.title} />;
+    case 'segments': return <Segments groups={b.groups} photo={b.photo} photoCaption={b.photoCaption} />;
+    case 'stairs': return <Staircase phases={b.phases} steps={b.steps} />;
+    case 'insights': return <Insights rows={b.rows} />;
+    case 'drive': return <DriveVideo id={b.id} poster={b.poster} title={b.title} />;
     case 'links': return (
       <div className="doors">
         {b.ids.map((id, k) => {
@@ -441,12 +448,15 @@ function useScrollSpy(ids) {
 }
 
 /* The case bar: project on top, every chapter visible underneath, one click away. */
-function CaseBar({ p, active, jump }) {
+function CaseBar({ p, active: spy, jump }) {
+  let active = spy;
   const strip = useRef(null);
   const [ind, setInd] = useState({ x: 0, w: 0 });
   const [prog, setProg] = useState(0);
   const [menu, setMenu] = useState(false);
-  const items = [{ id: 'top', nav: 'Intro' }, ...p.sections];
+  const items = [{ id: 'top', nav: 'Intro' }, ...p.sections.filter((x) => !x.sub)];
+  const cur = p.sections.find((x) => x.id === active);
+  if (cur && cur.parent) active = cur.parent;
   useEffect(() => {
     const on = () => {
       const h = document.documentElement;
@@ -566,11 +576,33 @@ function Next({ current }) {
   );
 }
 
-const WIDE = new Set(['links', 'swatches', 'photos', 'film', 'line', 'magic', 'img', 'video', 'gallery', 'carousel', 'features', 'method', 'findingsviz', 'themes', 'embed', 'subprojects', 'table', 'priority', 'persona', 'goals', 'flow', 'credit', 'sketches', 'journey', 'kiosk']);
+const WIDE = new Set(['links', 'swatches', 'photos', 'film', 'line', 'magic', 'img', 'video', 'gallery', 'carousel', 'features', 'method', 'findingsviz', 'themes', 'embed', 'subprojects', 'table', 'priority', 'persona', 'goals', 'flow', 'credit', 'sketches', 'journey', 'kiosk', 'sounds', 'drive', 'persona2', 'keys', 'segments', 'stairs', 'insights']);
 const isWide = (b) => WIDE.has(b.t) || (b.t === 'cards' && b.items.some((c) => c.kicker));
+
+/* The opening of one project inside a page that holds several. */
+function Landing({ s }) {
+  const q = s.landing;
+  return (
+    <section id={s.id} className={`cs-sec land tone-${q.color}`}>
+      <div className="land-in">
+        <Reveal className="land-text">
+          <span className="land-n">Project {String(s.n).padStart(2, '0')}</span>
+          <h2>{q.title}</h2>
+          <p className="land-hook">{q.hook}</p>
+          <p className="land-sum">{q.summary}</p>
+          <dl className="land-meta">
+            {Object.entries(q.meta || {}).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        </Reveal>
+        <Reveal className="land-pic"><img src={asset(q.thumb)} alt="" /></Reveal>
+      </div>
+    </section>
+  );
+}
 
 /* A chapter: the heading sits beside the writing; pictures and interactive pieces get the full width. */
 function Chapter({ s, i, p }) {
+  if (s.landing) return <Landing s={s} />;
   const groups = [];
   s.blocks.forEach((b) => {
     const wide = isWide(b);
@@ -580,13 +612,13 @@ function Chapter({ s, i, p }) {
   });
   const head = (
     <Reveal className="cs-sec-head">
-      <span className="cs-sec-n">{String(i + 1).padStart(2, '0')} · {s.nav}</span>
+      <span className="cs-sec-n">{s.num || String(i + 1).padStart(2, '0')} · {s.nav}</span>
       <h2>{s.title}</h2>
     </Reveal>
   );
   const firstNarrow = groups.length && !groups[0].wide;
   return (
-    <section id={s.id} className="cs-sec">
+    <section id={s.id} className={`cs-sec ${s.tone ? `tone-${s.tone} toned` : ''}`}>
       {!firstNarrow && <div className="cs-row solo">{head}</div>}
       {groups.map((g, gi) =>
         g.wide ? (
