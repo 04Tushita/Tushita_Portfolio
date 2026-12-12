@@ -130,7 +130,7 @@ export default function About() {
             A product and UX designer currently pursuing my Master’s in Graphic &amp; Experience Design at NC State University.
           </Reveal>
           <Reveal className="ab2-notes" delay={170}>
-            <p>My work so far has ranged from AI tools for intelligence analysts to an interactive butterfly exhibit and accessibility projects, and the part I enjoy most is always the same: sitting with people, listening closely and turning what I hear into something that feels calm and clear to use.</p>
+            <p>My work so far has ranged from AI tools for intelligence analysts and software developers to an interactive butterfly exhibit experience. What keeps me interested is the opportunity to ask questions, experiment with ideas and turn them into something meaningful.</p>
             <p>I’m looking for my first full-time product design role, on a team that cares about research, craft and accessibility, and where I can keep learning.</p>
           </Reveal>
           <Reveal className="ab2-music" delay={220}>
