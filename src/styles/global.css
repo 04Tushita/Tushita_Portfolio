@@ -1175,33 +1175,20 @@ a:hover .tk-spark { transform: rotate(90deg) scale(1.3); }
 /* ───────── v6 ───────── */
 /* logo: maroon tile, "tk", a music note that hops on hover */
 .tk-logo { overflow: visible; }
-.tk-body { transform-origin: 28px 28px; transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.5, 1); }
-.tk-tile { fill: var(--maroon); }
-.tk-cut { fill: url(#tkLetter); }
-.tk-side { fill: #3d121c; }
-.tk-side2 { fill: #4e1825; }
-.tk-shine { fill: rgba(255, 255, 255, 0.16); }
-.tk-depth path { fill: #3a111b; opacity: 0.55; }
-.tk-loop-sh { fill: none; stroke: #3a111b; stroke-width: 3.2; stroke-linecap: round; opacity: 0.5; }
-.tk-logo { filter: drop-shadow(0 6px 8px rgba(58, 29, 35, 0.28)); transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.5, 1); }
-a:hover .tk-logo, button:hover .tk-logo { transform: perspective(160px) rotateY(-16deg) rotateX(8deg); }
-.tk-rib { fill: #e9a0a9; }
-.tk-rib2 { fill: #f2c2c7; }
-.tk-loop { fill: none; stroke: #e9a0a9; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 0; }
-.tk-end { fill: #f3c77a; }
-.tk-ring { transform-origin: 28px 28px; transition: transform 0.9s var(--ease); }
-.tk-ring > circle:first-child { fill: none; stroke: #e9a0a9; stroke-width: 1.2; stroke-dasharray: 3 3; opacity: 0.8; }
-.tk-node { fill: var(--maroon); stroke: #f5ede4; stroke-width: 1; transition: fill 0.3s, filter 0.3s; }
-a:hover .tk-ring, button:hover .tk-ring { transform: rotate(120deg); }
-a:hover .tk-node, button:hover .tk-node { fill: #e9a0a9; filter: drop-shadow(0 0 3px #e9a0a9); }
-a:hover .tk-body, button:hover .tk-body { transform: scale(1.05) rotate(-4deg); }
-a:hover .tk-loop, button:hover .tk-loop { animation: tkDraw 0.9s var(--ease); }
-@keyframes tkDraw { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
-a:active .tk-body { transform: scale(0.9); }
+.tk-front { transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1); }
+.tk-ext-m { fill: #4a1622; }
+.tk-ext-r { fill: #b35f6c; }
+.tk-gloss { fill: rgba(255, 255, 255, 0.18); }
+.tk-wire path { fill: none; stroke: #e9a0a9; stroke-width: 0.6; stroke-dasharray: 1.6 1.4; opacity: 0.55; transition: opacity 0.4s, stroke-width 0.4s; }
+.tk-nodes circle { fill: #e9a0a9; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.4); transition: opacity 0.35s, transform 0.45s var(--ease); }
+a:hover .tk-front, button:hover .tk-front { transform: translate(-1.4px, -1.6px); }
+a:hover .tk-wire path, button:hover .tk-wire path { opacity: 1; stroke-width: 0.8; }
+a:hover .tk-nodes circle, button:hover .tk-nodes circle { opacity: 1; transform: none; filter: drop-shadow(0 0 2px #e9a0a9); }
+a:active .tk-front { transform: translate(1px, 1px); }
 .badge-head .tk-tile, .env-seal .tk-tile { fill: var(--ntx); }
 .badge-head .tk-cut, .env-seal .tk-cut { fill: var(--maroon); }
-.nav-id .tk-logo { width: 60px; height: 60px; }
-.cbar-brand .tk-logo { width: 48px; height: 48px; }
+.nav-id .tk-logo { width: 66px; height: 54px; }
+.cbar-brand .tk-logo { width: 52px; height: 43px; }
 .nav-id, .nav.is-glass .nav-id, .nav-id:hover { background: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding: 0 !important; }
 .nav-id::before, .nav-id::after { content: none !important; }
 .badge-head .tk-text, .env-seal .tk-text { fill: var(--maroon); }

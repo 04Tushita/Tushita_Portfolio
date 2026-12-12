@@ -1,45 +1,43 @@
 import React from 'react';
 
-/* TK mark: aperture ring with wireframe nodes, a ribbon T and a looping K, given real depth:
-   the disc and the letters are extruded like the dimensional concept.
-   Hover: it tilts in 3D, the ring turns, the nodes light up and the loop redraws. */
-const T = 'M17.8 17.5h5.2v22.5h-5.2z';
-const K = 'M29.5 17.5h5v22.5h-5z';
+/* TK on its own, no base shape: the ribbon interlock of concept 1 (bold maroon letters, the K's leg and a
+   slice through the T as pink ribbons) with the depth and wireframe of concept 2 (extruded blocks, edge lines, nodes).
+   Hover: the letters lift off their depth, the wireframe and its nodes light up. */
+const MAROON = ['M3 8h25v7.2h-8.8V47h-7.4V15.2H3z', 'M31.5 8h7.4v39h-7.4z', 'M38.9 27.6L52 8h9.2L45.4 31.4z'];
+const RIBBON = ['M40.2 25.4l5.2-5.4L63 47h-9.4z', 'M23.6 15.2h5.6L18.6 47h-5.4z'];
+const NODES = [[3, 8], [28, 8], [31.5, 8], [61.2, 8], [12.8, 47], [38.9, 47], [63, 47]];
 export default function Logo({ size = 40, className = '' }) {
+  const all = [...MAROON, ...RIBBON];
   return (
-    <svg className={`tk-logo ${className}`} width={size} height={size} viewBox="0 0 60 60" aria-hidden="true">
+    <svg className={`tk-logo ${className}`} width={(size * 68) / 56} height={size} viewBox="0 0 68 56" aria-hidden="true">
       <defs>
-        <radialGradient id="tkFace" cx="35%" cy="28%" r="80%">
-          <stop offset="0" stopColor="#a64457" />
-          <stop offset="0.55" stopColor="#7b2d3b" />
-          <stop offset="1" stopColor="#5a1d2a" />
-        </radialGradient>
-        <linearGradient id="tkLetter" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fffaf5" />
-          <stop offset="1" stopColor="#f1dfd6" />
+        <linearGradient id="tkRib" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f6c4c9" />
+          <stop offset="1" stopColor="#d9828e" />
+        </linearGradient>
+        <linearGradient id="tkMar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#8e3446" />
+          <stop offset="1" stopColor="#6a2231" />
         </linearGradient>
       </defs>
-      <g className="tk-ring">
-        <circle cx="28" cy="28" r="26" />
-        <circle className="tk-node" cx="28" cy="2" r="2.2" />
-        <circle className="tk-node" cx="54" cy="28" r="2.2" />
-        <circle className="tk-node" cx="9.6" cy="46.4" r="2.2" />
+      <g className="tk-wire" transform="translate(3.6 3.6)">
+        {all.map((d) => <path key={d} d={d} />)}
       </g>
-      <g className="tk-body">
-        <circle className="tk-side" cx="30.6" cy="30.8" r="21.5" />
-        <circle className="tk-side2" cx="29.4" cy="29.5" r="21.5" />
-        <circle cx="28" cy="28" r="21.5" fill="url(#tkFace)" />
-        <ellipse className="tk-shine" cx="21" cy="16" rx="10" ry="5" transform="rotate(-25 21 16)" />
-        <g className="tk-depth" transform="translate(1.4 1.6)">
-          <path d="M13 17.5h16.5l-2.6 5H13z" /><path d={T} /><path d={K} /><path d="M34.5 28.5l6.2-11h5.6l-7.6 13z" />
-        </g>
-        <path className="tk-rib" d="M13 17.5h16.5l-2.6 5H13z" />
-        <path className="tk-cut" d={T} />
-        <path className="tk-cut" d={K} />
-        <path className="tk-rib2" d="M34.5 28.5l6.2-11h5.6l-7.6 13z" />
-        <path className="tk-loop-sh" d="M34.6 28.6c4.2 1.4 6 5.2 5 8.2-.9 2.6-4.2 2.9-4.9.7-.8-2.4 2.6-4.5 6.8-2.6 1.5.7 2.6 1.8 3.4 3" transform="translate(1 1.3)" />
-        <path className="tk-loop" d="M34.6 28.6c4.2 1.4 6 5.2 5 8.2-.9 2.6-4.2 2.9-4.9.7-.8-2.4 2.6-4.5 6.8-2.6 1.5.7 2.6 1.8 3.4 3" />
-        <circle className="tk-end" cx="45.2" cy="38.2" r="1.9" />
+      <g className="tk-ext">
+        {[2.8, 2.1, 1.4, 0.7].map((o) => (
+          <g key={o} transform={`translate(${o} ${o})`}>
+            {MAROON.map((d) => <path key={d} d={d} className="tk-ext-m" />)}
+            {RIBBON.map((d) => <path key={d} d={d} className="tk-ext-r" />)}
+          </g>
+        ))}
+      </g>
+      <g className="tk-front">
+        {MAROON.map((d) => <path key={d} d={d} fill="url(#tkMar)" />)}
+        {RIBBON.map((d) => <path key={d} d={d} fill="url(#tkRib)" className="tk-rib" />)}
+        <path className="tk-gloss" d="M3 8h25v2.2H3zM31.5 8h7.4v2.2h-7.4z" />
+      </g>
+      <g className="tk-nodes">
+        {NODES.map(([x, y]) => <circle key={`${x}-${y}`} cx={x + 3.6} cy={y + 3.6} r="1.3" />)}
       </g>
     </svg>
   );
