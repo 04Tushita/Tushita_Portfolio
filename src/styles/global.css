@@ -1489,3 +1489,8 @@ a:active .tk-body { transform: scale(0.9); }
 .foot-social a:hover em { opacity: 1; transform: none; }
 .footer .foot-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 60px); align-items: center; }
 @media (max-width: 900px) { .footer .foot-card { grid-template-columns: 1fr; } .foot-social { justify-self: start; } }
+/* nav: logo left, links on the right */
+.nav-row { grid-template-columns: auto 1fr; }
+.nav-links { justify-self: end; gap: 6px; padding-left: 10px; padding-right: 10px; }
+.nav-links a { padding-left: 22px; padding-right: 22px; }
+@media (max-width: 900px) { .nav-row { grid-template-columns: auto 1fr; } .nav-links { justify-self: end; } .nav-links a { padding: 0 14px; } }
