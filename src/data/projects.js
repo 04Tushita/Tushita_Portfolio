@@ -659,7 +659,7 @@ export const projects = [
   /* ─────────────────────────── ACCESSIBILITY ─────────────────────────── */
   {
     id: 'accessibility',
-    title: 'Designing for Access',
+    title: 'Designing for Accessibility',
     hook: 'Can everyone use it?',
     summary:
       'These three projects come from my Accessible Design seminar (GD 575), a class about understanding the accessibility standards and rules used in the industry by putting them into practice: an accessibility audit of an e-commerce site, a data visualization for people with CVI, and a board game redesigned for players with Retinitis Pigmentosa.',

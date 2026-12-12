@@ -1177,7 +1177,14 @@ a:hover .tk-spark { transform: rotate(90deg) scale(1.3); }
 .tk-logo { overflow: visible; }
 .tk-body { transform-origin: 28px 28px; transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.5, 1); }
 .tk-tile { fill: var(--maroon); }
-.tk-cut { fill: var(--ntx); }
+.tk-cut { fill: url(#tkLetter); }
+.tk-side { fill: #3d121c; }
+.tk-side2 { fill: #4e1825; }
+.tk-shine { fill: rgba(255, 255, 255, 0.16); }
+.tk-depth path { fill: #3a111b; opacity: 0.55; }
+.tk-loop-sh { fill: none; stroke: #3a111b; stroke-width: 3.2; stroke-linecap: round; opacity: 0.5; }
+.tk-logo { filter: drop-shadow(0 6px 8px rgba(58, 29, 35, 0.28)); transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.5, 1); }
+a:hover .tk-logo, button:hover .tk-logo { transform: perspective(160px) rotateY(-16deg) rotateX(8deg); }
 .tk-rib { fill: #e9a0a9; }
 .tk-rib2 { fill: #f2c2c7; }
 .tk-loop { fill: none; stroke: #e9a0a9; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 0; }
@@ -1193,8 +1200,10 @@ a:hover .tk-loop, button:hover .tk-loop { animation: tkDraw 0.9s var(--ease); }
 a:active .tk-body { transform: scale(0.9); }
 .badge-head .tk-tile, .env-seal .tk-tile { fill: var(--ntx); }
 .badge-head .tk-cut, .env-seal .tk-cut { fill: var(--maroon); }
-.nav-id .tk-logo { width: 50px; height: 50px; }
-.cbar-brand .tk-logo { width: 42px; height: 42px; }
+.nav-id .tk-logo { width: 60px; height: 60px; }
+.cbar-brand .tk-logo { width: 48px; height: 48px; }
+.nav-id, .nav.is-glass .nav-id, .nav-id:hover { background: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding: 0 !important; }
+.nav-id::before, .nav-id::after { content: none !important; }
 .badge-head .tk-text, .env-seal .tk-text { fill: var(--maroon); }
 
 /* project colours taken from each project's own screens */
@@ -1471,11 +1480,12 @@ a:active .tk-body { transform: scale(0.9); }
 .foot-peek:hover .fp-face b { width: 18px; height: 9px; margin-left: -9px; border-bottom-width: 3px; }
 .foot-peek:hover .fp-hand { animation: wave 0.5s ease-in-out infinite; }
 
-/* footer: profiles stacked on the right */
-.foot-social { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; justify-self: end; align-self: center; }
-.foot-social a { display: flex; align-items: center; gap: 14px; min-width: 220px; padding: 12px 18px 12px 12px; border-radius: 18px; background: rgba(255, 255, 255, 0.6); box-shadow: inset 0 0 0 1px rgba(123, 45, 59, 0.14); color: var(--ink); font: 700 16px var(--display); text-decoration: none; transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.5, 1), background-color 0.3s; }
-.foot-social a:hover, .foot-social a:focus-visible { transform: translateX(-6px); background: #fff; }
-.foot-social svg { width: 38px; height: 38px; flex: none; border-radius: 11px; }
-.foot-social em { margin-left: auto; font-style: normal; color: var(--maroon); }
+/* footer: profiles stacked on the right, quiet and outlined */
+.foot-social { list-style: none; margin: 0; padding: 0 0 0 clamp(20px, 3vw, 40px); display: grid; gap: 4px; justify-self: end; align-self: center; border-left: 1px solid rgba(123, 45, 59, 0.2); }
+.foot-social a { display: flex; align-items: center; gap: 14px; padding: 9px 4px; color: var(--ink); font: 600 16px var(--sans); text-decoration: none; transition: color 0.3s, transform 0.35s var(--ease); }
+.foot-social a:hover, .foot-social a:focus-visible { color: var(--maroon); transform: translateX(4px); }
+.foot-social svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--maroon); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.foot-social em { font-style: normal; font-size: 13px; color: var(--maroon); opacity: 0; transform: translate(-4px, 2px); transition: opacity 0.3s, transform 0.3s; }
+.foot-social a:hover em { opacity: 1; transform: none; }
 .footer .foot-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 60px); align-items: center; }
 @media (max-width: 900px) { .footer .foot-card { grid-template-columns: 1fr; } .foot-social { justify-self: start; } }

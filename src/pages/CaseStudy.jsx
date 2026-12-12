@@ -436,7 +436,7 @@ function useScrollSpy(ids) {
   // so the position is corrected a few times unless the reader starts scrolling.
   const jump = (id) => {
     setActive(id);
-    lock.current = Date.now() + 1300;
+    lock.current = Date.now() + 2600;
     let cancelled = false;
     const stop = () => { cancelled = true; };
     window.addEventListener('wheel', stop, { once: true, passive: true });
@@ -448,7 +448,10 @@ function useScrollSpy(ids) {
       window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
     };
     go();
-    [120, 400, 900].forEach((t) => setTimeout(go, t));
+    // load every picture above the target first, so nothing moves after the jump
+    const target = id === 'top' ? null : document.getElementById(id);
+    if (target) document.querySelectorAll('img[loading="lazy"]').forEach((im) => { if (im.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING) im.loading = 'eager'; });
+    [120, 400, 900, 1500, 2300].forEach((t) => setTimeout(go, t));
     const sec = document.getElementById(id);
     if (sec) { sec.classList.remove('just-jumped'); void sec.offsetWidth; sec.classList.add('just-jumped'); }
   };
@@ -462,6 +465,7 @@ function CaseBar({ p, active: spy, jump }) {
   const [ind, setInd] = useState({ x: 0, w: 0 });
   const [prog, setProg] = useState(0);
   const [menu, setMenu] = useState(false);
+  const [drop, setDrop] = useState(null);
   const items = [{ id: 'top', nav: 'Intro' }, ...p.sections.filter((x) => !x.sub)];
   const cur = p.sections.find((x) => x.id === active);
   if (cur && cur.parent) active = cur.parent;
@@ -472,7 +476,7 @@ function CaseBar({ p, active: spy, jump }) {
     };
     on();
     window.addEventListener('scroll', on, { passive: true });
-    const close = (e) => { if (!e.target.closest('.cbar-more')) setMenu(false); };
+    const close = (e) => { if (!e.target.closest('.cbar-more')) setMenu(false); if (!e.target.closest('.cbar-drop') && !e.target.closest('.strip-caret')) setDrop(null); };
     document.addEventListener('click', close);
     return () => { window.removeEventListener('scroll', on); document.removeEventListener('click', close); };
   }, []);
@@ -517,13 +521,24 @@ function CaseBar({ p, active: spy, jump }) {
       </div>
       <nav className="cbar-strip" ref={strip} aria-label="Chapters">
         <span className="strip-ind" style={{ transform: `translateX(${ind.x}px)`, width: ind.w }} aria-hidden="true" />
-        {items.map((s, k) => (
-          <a key={s.id} href={`#${s.id}`} data-id={s.id} className={`${s.id === active ? 'on' : ''} ${k < ai ? 'past' : ''}`}
-            onClick={(e) => { e.preventDefault(); jump(s.id); }} title={s.title || 'Introduction'}>
-            {s.nav}
-          </a>
-        ))}
+        {items.map((s, k) => {
+          const subs = p.sections.filter((x) => x.parent === s.id);
+          return (
+            <a key={s.id} href={`#${s.id}`} data-id={s.id} className={`${s.id === active ? 'on' : ''} ${k < ai ? 'past' : ''} ${subs.length ? 'has-drop' : ''}`}
+              onClick={(e) => { e.preventDefault(); if (subs.length && e.target.closest('.strip-caret')) { const r = e.currentTarget.getBoundingClientRect(); setDrop(drop && drop.id === s.id ? null : { id: s.id, x: r.left, subs }); return; } setDrop(null); jump(s.id); }} title={s.title || 'Introduction'}>
+              {s.nav}
+              {subs.length > 0 && <span className="strip-caret" role="button" aria-label={`Sections in ${s.nav}`} aria-expanded={drop?.id === s.id}>▾</span>}
+            </a>
+          );
+        })}
       </nav>
+      {drop && (
+        <ul className="cbar-drop" style={{ left: Math.max(12, Math.min(drop.x, window.innerWidth - 332)) }}>
+          {drop.subs.map((x) => (
+            <li key={x.id}><a href={`#${x.id}`} onClick={(e) => { e.preventDefault(); setDrop(null); jump(x.id); }}><i>{x.num}</i>{x.title}</a></li>
+          ))}
+        </ul>
+      )}
       <div className="cbar-prog" style={{ transform: `scaleX(${prog})` }} />
     </header>
   );
@@ -603,14 +618,6 @@ function Landing({ s, subs = [] }) {
           <dl className="land-meta">
             {Object.entries(q.meta || {}).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
-          {subs.length > 0 && (
-            <details className="land-jump" ref={box}>
-              <summary>Jump to a section <span aria-hidden="true">▾</span></summary>
-              <ol>
-                {subs.map((x) => <li key={x.id}><a href={`#${x.id}`} onClick={go(x.id)}><i>{x.num}</i>{x.title}</a></li>)}
-              </ol>
-            </details>
-          )}
         </Reveal>
         <Reveal className="land-pic"><img src={asset(q.thumb)} alt="" /></Reveal>
       </div>

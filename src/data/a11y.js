@@ -580,7 +580,35 @@ export const a11yProjects = [
     "title": "Our User Persona",
     "nav": "Persona",
     "blocks": [
-     {"t": "persona2", "avatar": "work/a11y-dataviz/jamie.webp", "name": "Jamie", "bio": "Jamie is a freshmen in high school. She typically uses her phone, tablet, and computer to access information and communicate. In her free time, she listens to audio books and music on Spotify.", "facts": [["Age", "14"], ["Occupation", "Full time Student"]], "condition": "Cerebral/Cortical Visual Impairment (CVI)", "signs": ["Difficulty processing and interpreting visual information", "Inconsistent visual attention and recognition", "Reduced visual acuity causing blurred vision and difficulty seeing fine details", "Involuntary eye movements (nystagmus) affecting focus and stability", "Optic nerve damage leading to decreased visual signal transmission", "May rely more on movement, color, or familiar objects for visual recognition"], "image": "work/a11y-dataviz/brain.webp", "imageAlt": "A brain scan with the visual pathways highlighted in colour", "note": "Cerebral (Cortical) Visual Impairment (CVI) is a brain-based visual disorder caused by damage to the parts of the brain that process visual information, rather than a problem with the eyes themselves. It affects how the brain interprets signals sent from the eyes, making it difficult to understand and respond to what is seen", "source": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/cerebral-visual-impairment-cvi"}
+     {
+      "t": "persona2",
+      "avatar": "work/a11y-dataviz/jamie.webp",
+      "name": "Jamie",
+      "bio": "Jamie is a freshmen in high school. She typically uses her phone, tablet, and computer to access information and communicate. In her free time, she listens to audio books and music on Spotify.",
+      "facts": [
+       [
+        "Age",
+        "14"
+       ],
+       [
+        "Occupation",
+        "Full time Student"
+       ]
+      ],
+      "condition": "Cerebral/Cortical Visual Impairment (CVI)",
+      "signs": [
+       "Difficulty processing and interpreting visual information",
+       "Inconsistent visual attention and recognition",
+       "Reduced visual acuity causing blurred vision and difficulty seeing fine details",
+       "Involuntary eye movements (nystagmus) affecting focus and stability",
+       "Optic nerve damage leading to decreased visual signal transmission",
+       "May rely more on movement, color, or familiar objects for visual recognition"
+      ],
+      "image": "work/a11y-dataviz/brain.webp",
+      "imageAlt": "A brain scan with the visual pathways highlighted in colour",
+      "note": "Cerebral (Cortical) Visual Impairment (CVI) is a brain-based visual disorder caused by damage to the parts of the brain that process visual information, rather than a problem with the eyes themselves. It affects how the brain interprets signals sent from the eyes, making it difficult to understand and respond to what is seen",
+      "source": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/cerebral-visual-impairment-cvi"
+     }
     ]
    },
    {
@@ -679,13 +707,128 @@ export const a11yProjects = [
     "title": "Final Design",
     "nav": "Final",
     "blocks": [
-     {"t": "avideo", "src": "work/a11y-dataviz/final.mp4", "title": "The final tree map with voice-over and sounds"},
      {
       "t": "img",
       "src": "work/a11y-dataviz/final.webp",
       "caption": "Final design"
      },
-     {"t": "keys", "title": "Tree map navigation rules", "rows": [{"label": "To enter data viz from the drop down menu", "keys": ["TAB"]}, {"label": "To enter the first genre category", "keys": ["TAB"]}, {"label": "To enter from genre to song", "keys": ["ENTER", "or", "RETURN"]}, {"label": "Within a category (arrow keys)", "keys": ["▲", "▼", "◀", "▶"]}, {"label": "To get to know the overall stream number", "keys": ["SHIFT", "+", "M"]}, {"label": "To get to know the abbreviated stream number", "keys": ["SHIFT", "+", "L"]}, {"label": "To enter into the dropdown menu", "keys": ["ENTER", "or", "RETURN"]}, {"label": "To skip forward a category", "keys": ["OPTION", "+", "▶"]}, {"label": "To skip back a category", "keys": ["OPTION", "+", "◀"]}, {"label": "If at the very end, it would take you to the beginning of the loop (i.e. Pop - Brazilian Funk)", "keys": ["OPTION", "+", "▶"]}, {"label": "If at the very beginning, it would take you to the end of the loop (i.e. Brazilian Funk - Pop)", "keys": ["OPTION", "+", "◀"]}, {"label": "To navigate through the dropdown menu", "keys": ["TAB"]}, {"label": "To select an artist from the dropdown menu", "keys": ["ENTER", "or", "RETURN"]}]}
+     {
+      "t": "keys",
+      "title": "Tree map navigation rules",
+      "rows": [
+       {
+        "label": "To enter data viz from the drop down menu",
+        "keys": [
+         "TAB"
+        ]
+       },
+       {
+        "label": "To enter the first genre category",
+        "keys": [
+         "TAB"
+        ]
+       },
+       {
+        "label": "To enter from genre to song",
+        "keys": [
+         "ENTER",
+         "or",
+         "RETURN"
+        ]
+       },
+       {
+        "label": "Within a category (arrow keys)",
+        "keys": [
+         "▲",
+         "▼",
+         "◀",
+         "▶"
+        ]
+       },
+       {
+        "label": "To get to know the overall stream number",
+        "keys": [
+         "SHIFT",
+         "+",
+         "M"
+        ]
+       },
+       {
+        "label": "To get to know the abbreviated stream number",
+        "keys": [
+         "SHIFT",
+         "+",
+         "L"
+        ]
+       },
+       {
+        "label": "To enter into the dropdown menu",
+        "keys": [
+         "ENTER",
+         "or",
+         "RETURN"
+        ]
+       },
+       {
+        "label": "To skip forward a category",
+        "keys": [
+         "OPTION",
+         "+",
+         "▶"
+        ]
+       },
+       {
+        "label": "To skip back a category",
+        "keys": [
+         "OPTION",
+         "+",
+         "◀"
+        ]
+       },
+       {
+        "label": "If at the very end, it would take you to the beginning of the loop (i.e. Pop - Brazilian Funk)",
+        "keys": [
+         "OPTION",
+         "+",
+         "▶"
+        ]
+       },
+       {
+        "label": "If at the very beginning, it would take you to the end of the loop (i.e. Brazilian Funk - Pop)",
+        "keys": [
+         "OPTION",
+         "+",
+         "◀"
+        ]
+       },
+       {
+        "label": "To navigate through the dropdown menu",
+        "keys": [
+         "TAB"
+        ]
+       },
+       {
+        "label": "To select an artist from the dropdown menu",
+        "keys": [
+         "ENTER",
+         "or",
+         "RETURN"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "video",
+    "title": "Final Prototype Video",
+    "nav": "Video",
+    "blocks": [
+     {
+      "t": "avideo",
+      "src": "work/a11y-dataviz/final.mp4",
+      "title": "The final tree map with voice-over and sounds"
+     }
     ]
    },
    {
@@ -700,24 +843,49 @@ export const a11yProjects = [
         "title": "Alert sound",
         "text": "Played when you navigate to another genre category. Seven options were tested with users.",
         "items": [
-         { "id": "1KQ4lGOum3NSFaazrCO8dgPygsIaEPo-D", "name": "Sound 1" },
-         { "id": "1IauNjjoTxnaRcdnMbvGi3buryIrLcp2C", "name": "Sound 2" },
-         { "id": "1zceU_1-XHRBNUfb_3gjpBjpEqxHJie4e", "name": "Sound 3" },
-         { "id": "1SwmvC-U06K7iajnRpiX2EGe5IAKsw03b", "name": "Sound 4" },
-         { "id": "1B55BRbyg4kV_ECyK_H0GaP1P58ylejUk", "name": "Sound 5" },
-         { "id": "11jiqlPIngeIKLTpSlyBqf-7Yu5rOaBbE", "name": "Sound 6" },
-         { "id": "1C_XgA2IFOR-0OJ2ruBXcJwupaWdAUjyH", "name": "Sound 7", "chosen": true }
+         {
+          "id": "1KQ4lGOum3NSFaazrCO8dgPygsIaEPo-D",
+          "name": "Sound 1"
+         },
+         {
+          "id": "1IauNjjoTxnaRcdnMbvGi3buryIrLcp2C",
+          "name": "Sound 2"
+         },
+         {
+          "id": "1zceU_1-XHRBNUfb_3gjpBjpEqxHJie4e",
+          "name": "Sound 3"
+         },
+         {
+          "id": "1SwmvC-U06K7iajnRpiX2EGe5IAKsw03b",
+          "name": "Sound 4"
+         },
+         {
+          "id": "1B55BRbyg4kV_ECyK_H0GaP1P58ylejUk",
+          "name": "Sound 5"
+         },
+         {
+          "id": "11jiqlPIngeIKLTpSlyBqf-7Yu5rOaBbE",
+          "name": "Sound 6"
+         },
+         {
+          "id": "1C_XgA2IFOR-0OJ2ruBXcJwupaWdAUjyH",
+          "name": "Sound 7",
+          "chosen": true
+         }
         ]
        },
        {
         "title": "Buzz sound",
         "text": "Played when a user tries to navigate to places where you cannot go.",
         "items": [
-         { "id": "10hVAdBTgimqmSIFKsBmnajIU4pQY76Hr", "name": "Buzz", "chosen": true }
+         {
+          "id": "10hVAdBTgimqmSIFKsBmnajIU4pQY76Hr",
+          "name": "Buzz",
+          "chosen": true
+         }
         ]
        }
       ]
-     
      },
      {
       "t": "h3",
@@ -914,7 +1082,29 @@ export const a11yProjects = [
     "title": "Persona",
     "nav": "Persona",
     "blocks": [
-     {"t": "persona2", "avatar": "work/a11y-chowka/rachael.webp", "name": "Rachael McKinley", "bio": "A 53-year-old mom. She typically uses a smart phone to access information online. Owns and uses an Apple Watch, as well.", "facts": [["Occupation", "Software Engineer"]], "condLabel": "Eye condition", "condition": "Retinitis Pigmentosa and dry macular degeneration", "signs": ["Loss of peripheral & night vision", "Blurred vision, reduced color perception, reduced ability to read low contrast images", "Can see some details in small area of usable vision near the middle of visual field"], "image": "work/a11y-chowka/eye.webp", "imageAlt": "A diagram of the eye showing the cornea, pupil, lens and retina", "note": "“Retinitis pigmentosa (RP) is a group of rare, genetic disorders that involve a breakdown and loss of cells in the retina—which is the light sensitive tissue that lines the back of the eye. Common symptoms include difficulty seeing at night and a loss of side (peripheral) vision...The retina is the light-sensitive tissue at the back of the eye that contains photoreceptors and other cell types.”", "source": "https://nei.nih.gov/health/pigmentosa/pigmentosa_facts"},
+     {
+      "t": "persona2",
+      "avatar": "work/a11y-chowka/rachael.webp",
+      "name": "Rachael McKinley",
+      "bio": "A 53-year-old mom. She typically uses a smart phone to access information online. Owns and uses an Apple Watch, as well.",
+      "facts": [
+       [
+        "Occupation",
+        "Software Engineer"
+       ]
+      ],
+      "condLabel": "Eye condition",
+      "condition": "Retinitis Pigmentosa and dry macular degeneration",
+      "signs": [
+       "Loss of peripheral & night vision",
+       "Blurred vision, reduced color perception, reduced ability to read low contrast images",
+       "Can see some details in small area of usable vision near the middle of visual field"
+      ],
+      "image": "work/a11y-chowka/eye.webp",
+      "imageAlt": "A diagram of the eye showing the cornea, pupil, lens and retina",
+      "note": "“Retinitis pigmentosa (RP) is a group of rare, genetic disorders that involve a breakdown and loss of cells in the retina—which is the light sensitive tissue that lines the back of the eye. Common symptoms include difficulty seeing at night and a loss of side (peripheral) vision...The retina is the light-sensitive tissue at the back of the eye that contains photoreceptors and other cell types.”",
+      "source": "https://nei.nih.gov/health/pigmentosa/pigmentosa_facts"
+     },
      {
       "t": "h3",
       "text": "Vision"

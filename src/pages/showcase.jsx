@@ -320,14 +320,14 @@ export function Sounds({ groups }) {
   const [on, setOn] = useState(null);
   const audio = useRef(null);
   useEffect(() => () => audio.current && audio.current.pause(), []);
-  const play = (id) => {
+  const play = (id, src) => {
     if (audio.current) audio.current.pause();
     if (on === id) { setOn(null); return; }
-    const a = new Audio(`https://drive.google.com/uc?export=download&id=${id}`);
+    const a = new Audio(src ? asset(src) : `https://drive.google.com/uc?export=download&id=${id}`);
     a.onended = () => setOn(null);
     audio.current = a;
     setOn(id);
-    a.play().catch(() => { setOn(null); window.open(`https://drive.google.com/file/d/${id}/view`, '_blank', 'noopener'); });
+    a.play().catch(() => setOn(null));
   };
   return (
     <div className="snd">
@@ -340,7 +340,7 @@ export function Sounds({ groups }) {
           <ul className="snd-list">
             {g.items.map((it) => (
               <li key={it.id} className={`${it.chosen ? 'chosen' : ''} ${on === it.id ? 'open' : ''}`}>
-                <button type="button" onClick={() => play(it.id)} aria-pressed={on === it.id}>
+                <button type="button" onClick={() => play(it.id, it.src)} aria-pressed={on === it.id}>
                   <span className="snd-play" aria-hidden="true">{on === it.id ? '❚❚' : '▶'}</span>
                   <b>{it.name}</b>
                   {it.chosen && <span className="snd-pick">Chosen</span>}
