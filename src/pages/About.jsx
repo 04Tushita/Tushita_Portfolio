@@ -17,15 +17,10 @@ const SNAPS = [
   { src: 'about/concert.webp', alt: 'Tushita in a red satin top holding a glowing light stick on a rooftop at night' },
   { src: 'about/autumn-friend.webp', alt: 'A selfie of Tushita and a friend among autumn trees' },
   { src: 'about/explore.webp', alt: 'Tushita peeking through the round O of the Exploratorium sign' },
-  { src: 'about/bridge.webp', alt: 'Tushita walking across a mountain suspension bridge, arms on the rails' },
   { src: 'about/red.webp', alt: 'Tushita in a red dress against a bright yellow wall' },
   { src: 'about/winery.webp', alt: 'Tushita with family in a barrel-lined wine cave' },
-  { src: 'about/leaf.webp', alt: 'A hand holding up a red maple leaf in a car, a small-town street behind it' },
-  { src: 'about/friends.webp', alt: 'Tushita in a yellow T-shirt with two friends pulling faces' },
-  { src: 'about/glass.webp', alt: 'Tushita shrugging playfully in front of a glass office tower' },
   { src: 'about/trio.webp', alt: 'A selfie of Tushita with two friends under an autumn tree' },
   { src: 'about/shrug.webp', alt: 'Tushita in a cream sweater dress, hands raised in a shrug' },
-  { src: 'about/selfie.webp', alt: 'A close-up selfie of Tushita, hair blowing across her face' },
 ];
 
 /* A wheel of photos that turns as you scroll past it. Nothing to click. */
@@ -71,7 +66,7 @@ function PhotoWheel() {
     el.addEventListener('pointercancel', up);
     return () => { el.removeEventListener('wheel', onWheel); el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
   }, []);
-  const RING = [...SNAPS, ...SNAPS];
+  const RING = Array.from({ length: Math.ceil(27 / SNAPS.length) }, () => SNAPS).flat();
   const n = RING.length;
   const step = 360 / n;
   return (
@@ -150,12 +145,6 @@ export default function About() {
         </Reveal>
       </section>
 
-      <section className="ab2-snaps" aria-labelledby="snaps-h">
-        <div className="wrap">
-          <h2 id="snaps-h" className="ab2-h">Off the clock</h2>
-        </div>
-        <PhotoWheel />
-      </section>
 
       <section className="wrap ab2-xp" aria-labelledby="xp-h">
         <h2 id="xp-h" className="ab2-h">Where I’ve been</h2>
@@ -165,6 +154,13 @@ export default function About() {
       </section>
 
       <Featured />
+
+      <section className="ab2-snaps" aria-labelledby="snaps-h">
+        <div className="wrap">
+          <h2 id="snaps-h" className="ab2-h">Off the clock</h2>
+        </div>
+        <PhotoWheel />
+      </section>
     </div>
   );
 }

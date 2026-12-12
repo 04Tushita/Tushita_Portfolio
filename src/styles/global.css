@@ -1494,3 +1494,5 @@ a:active .tk-body { transform: scale(0.9); }
 .nav-links { justify-self: end; gap: 6px; padding-left: 10px; padding-right: 10px; }
 .nav-links a { padding-left: 22px; padding-right: 22px; }
 @media (max-width: 900px) { .nav-row { grid-template-columns: auto 1fr; } .nav-links { justify-self: end; } .nav-links a { padding: 0 14px; } }
+.nav-links a.nav-talk { margin-left: 4px; background: var(--maroon); color: var(--ntx); transition: background-color 0.3s, transform 0.3s var(--ease); }
+.nav-links a.nav-talk:hover { background: #5e1f2c; color: var(--ntx); transform: translateY(-1px); }

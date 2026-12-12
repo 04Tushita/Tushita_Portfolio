@@ -158,6 +158,7 @@ export function Nav() {
               <Link to="/#work" data-k="work" className={`${sec === 'work' ? 'on' : ''}`} onClick={(e) => goTo(e, 'work')}>Work</Link>
               <Link to="/about" data-k="about" className={`${sec === 'about' ? 'on' : ''}`}>About</Link>
               <a href={profile.resume} target="_blank" rel="noreferrer" className="hide-sm">Resume <Arrow dir="up-right" size={12} /></a>
+              <a href={`mailto:${profile.email}`} className="nav-talk">Let’s talk?</a>
             </nav>
           </div>
           <div className="nav-prog" style={{ transform: `scaleX(${prog})` }} />
