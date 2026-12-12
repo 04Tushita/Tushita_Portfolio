@@ -10,7 +10,7 @@ const pad = (k) => String(k + 1).padStart(2, '0');
 const poster = (src) => asset(src.replace(/\.mp4$/, '-poster.jpg'));
 
 /* A muted looping clip that plays while it is on screen. Tapping it pauses or plays it. */
-export function Vid({ src, label, className = '', blend = false, active = true }) {
+export function Vid({ src, label, className = '', blend = false, active = true, tap = true }) {
   const ref = useRef(null);
   const [paused, setPaused] = useState(true);
   const user = useRef(false);
@@ -37,9 +37,9 @@ export function Vid({ src, label, className = '', blend = false, active = true }
       <video ref={ref} src={asset(src)} poster={poster(src)} muted loop playsInline preload="metadata"
         onLoadedMetadata={(e) => { const v = e.currentTarget; if (v.videoWidth) v.parentElement.style.setProperty('--ar', (v.videoWidth / v.videoHeight).toFixed(4)); }}
         onPlay={() => setPaused(false)} onPause={() => setPaused(true)} aria-label={label} />
-      <button className="sv-tap" onClick={toggle} aria-label={`${paused ? 'Play' : 'Pause'} video: ${label}`}>
+      {tap && <button className="sv-tap" onClick={toggle} aria-label={`${paused ? 'Play' : 'Pause'} video: ${label}`}>
         <span aria-hidden="true">{paused ? '▶' : '❚❚'}</span>
-      </button>
+      </button>}
     </div>
   );
 }
@@ -237,7 +237,7 @@ export function Immersive({ items }) {
               <div className="im-media">
                 {list.map((v) => (
                   <figure key={v.src}>
-                    <Vid src={v.src} label={v.caption || it.title || 'Video'} blend={it.blend} active={k === i} />
+                    <Vid src={v.src} label={v.caption || it.title || 'Video'} blend={it.blend} active={k === i} tap={false} />
                     {v.caption && <figcaption>{v.caption}</figcaption>}
                   </figure>
                 ))}
@@ -326,8 +326,8 @@ export function Sounds({ groups }) {
     const a = new Audio(`https://drive.google.com/uc?export=download&id=${id}`);
     a.onended = () => setOn(null);
     audio.current = a;
-    a.play().catch(() => setOn(null));
     setOn(id);
+    a.play().catch(() => { setOn(null); window.open(`https://drive.google.com/file/d/${id}/view`, '_blank', 'noopener'); });
   };
   return (
     <div className="snd">
@@ -499,5 +499,24 @@ export function Insights({ rows }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+/* The display's screens as an exhibit: slim panels side by side; the one you point at opens up. */
+export function Exhibit({ items }) {
+  const [open, setOpen] = useState(0);
+  return (
+    <div className="exh">
+      <ul className="exh-row" onMouseLeave={() => {}}>
+        {items.map((it, k) => (
+          <li key={it.src} className={k === open ? 'on' : ''} onMouseEnter={() => setOpen(k)} onFocus={() => setOpen(k)}>
+            <button type="button" onClick={() => setOpen(k)} aria-pressed={k === open} aria-label={`${it.group}: ${it.label}`}>
+              <img src={asset(it.src)} alt="" loading="lazy" />
+              <span className="exh-tag"><i>{it.group}</i>{it.label}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

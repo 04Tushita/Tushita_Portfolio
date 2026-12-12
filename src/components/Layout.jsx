@@ -6,6 +6,8 @@ import { Arrow, Reveal } from './ui';
 import Logo from './Logo';
 import { asset } from '../lib/asset';
 
+const SOCIAL_ICONS = {"LinkedIn": "<svg viewBox=\"0 0 38 38\"><rect width=\"38\" height=\"38\" rx=\"10\" fill=\"#0a66c2\"/><path fill=\"#fff\" d=\"M11 15h3.8v12H11zM12.9 9.2a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4zM17.2 15h3.6v1.7c.5-1 1.8-2 3.7-2 3.9 0 4.6 2.6 4.6 5.9V27h-3.8v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V27h-3.8z\"/></svg>", "GitHub": "<svg viewBox=\"0 0 38 38\"><rect width=\"38\" height=\"38\" rx=\"10\" fill=\"#24292f\"/><path fill=\"#fff\" d=\"M19 8.5a10.5 10.5 0 00-3.3 20.5c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.2-3.5-1.2-.5-1.2-1.2-1.5-1.2-1.5-.9-.7.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.1 3.1.9.1-.7.4-1.1.6-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 015.3 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5A10.5 10.5 0 0019 8.5z\"/></svg>", "Behance": "<svg viewBox=\"0 0 38 38\"><rect width=\"38\" height=\"38\" rx=\"10\" fill=\"#1769ff\"/><path fill=\"#fff\" d=\"M8 12.5h6.1c2.5 0 4 1.2 4 3.2 0 1.3-.7 2.2-1.8 2.6 1.5.4 2.4 1.5 2.4 3.1 0 2.4-1.8 3.8-4.6 3.8H8zm3 2.4v3h2.7c1 0 1.6-.5 1.6-1.5s-.6-1.5-1.6-1.5zm0 5.2v3.4h3c1.2 0 1.8-.6 1.8-1.7s-.7-1.7-1.9-1.7zM22 13.3h6.2v1.5H22zm3.2 2.6c2.9 0 4.6 2 4.4 5.3h-6.6c.1 1.5 1 2.3 2.3 2.3 1 0 1.6-.4 1.9-1.1h2.3c-.5 1.9-2.1 3.1-4.2 3.1-2.8 0-4.7-1.9-4.7-4.8s1.8-4.8 4.6-4.8zm-2.2 3.8h4.2c-.1-1.2-.9-1.9-2-1.9s-2 .7-2.2 1.9z\"/></svg>", "Resume": "<svg viewBox=\"0 0 38 38\"><rect width=\"38\" height=\"38\" rx=\"10\" fill=\"#7b2d3b\"/><path fill=\"#fdf8f3\" d=\"M12 8h10l6 6v16a2 2 0 01-2 2H12a2 2 0 01-2-2V10a2 2 0 012-2zm9 1.8V15h5.2z\"/><path stroke=\"#7b2d3b\" stroke-width=\"1.6\" stroke-linecap=\"round\" d=\"M14 19h10M14 23h10M14 27h6\"/></svg>"};
+
 export const openBadge = () => window.dispatchEvent(new Event('open-badge'));
 
 /* Link to a project: SpecSight is its own full interactive page, the rest are routes. */
@@ -149,8 +151,7 @@ export function Nav() {
         <header className={`nav ${hidden && !open ? 'is-hidden' : ''} ${glass ? 'is-glass' : ''}`}>
           <div className="nav-row" onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--gx', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--gy', `${e.clientY - r.top}px`); }}>
             <Link to="/" className="nav-id" aria-label="Tushita Kaul, home">
-              <Logo size={36} />
-              <span className="nav-id-text"><b>Tushita Kaul</b><small>Product &amp; UX Designer</small></span>
+              <Logo size={50} />
             </Link>
             <nav className="nav-links" aria-label="Primary" ref={links}>
               <span className="nav-ind" style={ind ? { transform: `translateX(${ind.x}px)`, width: ind.w, opacity: 1 } : { opacity: 0 }} />
@@ -160,10 +161,6 @@ export function Nav() {
               <a href={profile.resume} target="_blank" rel="noreferrer" className="hide-sm">Resume <Arrow dir="up-right" size={12} /></a>
             </nav>
             <div className="nav-right">
-              <button className="nav-cta" onClick={() => setOpen(true)}>
-                <span className="nav-env" aria-hidden="true"><svg viewBox="0 0 22 18" width="22" height="18"><rect x="1" y="2" width="20" height="14" rx="3" fill="#fdf8f3" stroke="#7b2d3b" strokeWidth="1.4" /><path d="M2.5 4.5l8.5 6 8.5-6" fill="none" stroke="#7b2d3b" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg><i /></span>
-                <span>Hiring? Open my note</span>
-              </button>
             </div>
           </div>
           <div className="nav-prog" style={{ transform: `scaleX(${prog})` }} />
@@ -187,17 +184,15 @@ export function Footer() {
             <div className="footer-actions">
               <a href={`mailto:${profile.email}`} className="btn btn-light">Email me <Arrow /></a>
               <CopyEmail className="btn btn-ghost light" />
-              <button className="btn btn-ghost light" onClick={openBadge}><span className="nav-env sm" aria-hidden="true"><svg viewBox="0 0 22 18" width="22" height="18"><rect x="1" y="2" width="20" height="14" rx="3" fill="#fdf8f3" stroke="#7b2d3b" strokeWidth="1.4" /><path d="M2.5 4.5l8.5 6 8.5-6" fill="none" stroke="#7b2d3b" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg><i /></span> Open my note</button>
             </div>
           </Reveal>
+          <ul className="foot-social" aria-label="Find me online">
+            {[...profile.links, { label: 'Resume', href: profile.resume }].map((l) => (
+              <li key={l.label}><a href={l.href} target="_blank" rel="noreferrer"><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: SOCIAL_ICONS[l.label] || '' }} />{l.label}<em aria-hidden="true">↗</em></a></li>
+            ))}
+          </ul>
         </div>
         <div className="footer-bottom">
-          <div className="footer-links">
-            {profile.links.map((l) => (
-              <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="u-link">{l.label} <Arrow dir="up-right" size={12} /></a>
-            ))}
-            <a href={profile.resume} target="_blank" rel="noreferrer" className="u-link">Resume <Arrow dir="up-right" size={12} /></a>
-          </div>
           <p className="footer-meta">© {new Date().getFullYear()} Tushita Kaul</p>
         </div>
       </div>

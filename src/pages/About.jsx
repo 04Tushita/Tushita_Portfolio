@@ -55,7 +55,7 @@ function PhotoWheel() {
   }, []);
   // Sideways scroll, swipe or drag turns the wheel to bring the other photos round.
   const LIM = 75;
-  const nudge = (d) => { extra.current = Math.max(-LIM, Math.min(LIM, extra.current + d)); if (wheel.current) wheel.current.style.setProperty('--turn', `${extra.current}deg`); redraw.current(); };
+  const nudge = (d) => { extra.current += d; if (wheel.current) wheel.current.style.setProperty('--turn', `${extra.current}deg`); redraw.current(); };
   useEffect(() => {
     const el = box.current;
     if (!el) return undefined;
@@ -71,12 +71,14 @@ function PhotoWheel() {
     el.addEventListener('pointercancel', up);
     return () => { el.removeEventListener('wheel', onWheel); el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
   }, []);
-  const n = SNAPS.length;
+  const RING = [...SNAPS, ...SNAPS];
+  const n = RING.length;
+  const step = 360 / n;
   return (
     <div className="ab-wheel" ref={box}>
       <ul className="ab-ring" ref={wheel} aria-label="Photos of me">
-        {SNAPS.map((s, i) => (
-          <li key={s.src} style={{ '--a': `${(i - (n - 1) / 2) * 11}deg`, '--t': `${[-3, 2, -2, 3, -1, 2][i % 6]}deg` }}>
+        {RING.map((s, i) => (
+          <li key={s.src + i} style={{ '--a': `${(i - (SNAPS.length - 1) / 2) * step}deg`, '--t': `${[-3, 2, -2, 3, -1, 2][i % 6]}deg` }}>
             <img src={asset(s.src)} alt={s.alt} loading="lazy" />
           </li>
         ))}
@@ -128,21 +130,18 @@ export default function About() {
       <section className="wrap ab2-hero">
         <div className="ab2-text">
           <Reveal as="p" className="eyebrow">About me</Reveal>
-          <Reveal as="h1" className="ab2-title" delay={60}>I’m <span className="s">Tushita</span>.</Reveal>
+          <Reveal as="h1" className="ab2-title" delay={60}>I’m <span className="s">Tushita</span></Reveal>
           <Reveal as="p" className="ab2-body big" delay={120}>
             A product and UX designer currently pursuing my Master’s in Graphic &amp; Experience Design at NC State University.
           </Reveal>
           <Reveal className="ab2-notes" delay={170}>
-            <p><span className="ab2-k">What I love</span>My work so far has ranged from AI tools for intelligence analysts to an interactive butterfly exhibit and accessibility projects, and the part I enjoy most is always the same: sitting with people, listening closely and turning what I hear into something that feels calm and clear to use.</p>
-            <p><span className="ab2-k">What’s next</span>I’m looking for my first full-time product design role, on a team that cares about research, craft and accessibility, and where I can keep learning.</p>
+            <p>My work so far has ranged from AI tools for intelligence analysts to an interactive butterfly exhibit and accessibility projects, and the part I enjoy most is always the same: sitting with people, listening closely and turning what I hear into something that feels calm and clear to use.</p>
+            <p>I’m looking for my first full-time product design role, on a team that cares about research, craft and accessibility, and where I can keep learning.</p>
           </Reveal>
           <Reveal className="ab2-music" delay={220}>
             <span className="ab2-eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-            <p><span className="ab2-k">Outside of design</span>music is a big part of my life, and I sing whenever I get the chance.</p>
+            <p>Outside of design, music is a big part of my life, and I sing whenever I get the chance.</p>
             <span className="ab2-notesym" aria-hidden="true">♪</span>
-          </Reveal>
-          <Reveal className="ab2-ctas" delay={240}>
-            <button className="btn btn-dark" onClick={openBadge}>Open my note <Arrow /></button>
           </Reveal>
         </div>
         <Reveal className="ab2-photo" delay={120}>

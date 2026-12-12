@@ -679,12 +679,7 @@ export const a11yProjects = [
     "title": "Final Design",
     "nav": "Final",
     "blocks": [
-     {
-      "t": "drive",
-      "id": "1r938zXqWJIjEom822Jp7SsFlvAWNlGnd",
-      "poster": "work/a11y-dataviz/final.webp",
-      "title": "The final tree map with voice-over and sounds"
-     },
+     {"t": "avideo", "src": "work/a11y-dataviz/final.mp4", "title": "The final tree map with voice-over and sounds"},
      {
       "t": "img",
       "src": "work/a11y-dataviz/final.webp",

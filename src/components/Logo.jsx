@@ -1,17 +1,25 @@
 import React from 'react';
 
-/* TK cut out of a maroon disc, with the K's leg as a pink ribbon (inspired by the aperture and ribbon ideas).
-   Hover: a ring glows around it, the disc turns a little and the ribbon slides out. Press: it squishes. */
+/* TK mark drawing on all four ideas: an aperture ring with wireframe nodes, a ribbon T,
+   and a K whose leg is one looping line, like a user flow.
+   Hover: the ring turns, the nodes light up and the loop draws itself again. */
 export default function Logo({ size = 40, className = '' }) {
   return (
-    <svg className={`tk-logo ${className}`} width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
-      <circle className="tk-ring" cx="24" cy="24" r="23" />
+    <svg className={`tk-logo ${className}`} width={size} height={size} viewBox="0 0 56 56" aria-hidden="true">
+      <g className="tk-ring">
+        <circle cx="28" cy="28" r="26" />
+        <circle className="tk-node" cx="28" cy="2" r="2.2" />
+        <circle className="tk-node" cx="54" cy="28" r="2.2" />
+        <circle className="tk-node" cx="9.6" cy="46.4" r="2.2" />
+      </g>
       <g className="tk-body">
-        <circle className="tk-tile" cx="24" cy="24" r="20.5" />
-        <path className="tk-cut" d="M10.5 13.2h17v4.6h-6.1V35.5h-4.8V17.8h-6.1z" />
-        <path className="tk-cut" d="M25.4 13.2h4.8v8.9l6.6-8.9h5.6l-8.3 10.6z" />
-        <path className="tk-leg" d="M29.6 24.6l3.6-3.2 8.6 14.1h-5.7z" />
-        <circle className="tk-dot" cx="14.2" cy="30.6" r="2.4" />
+        <circle className="tk-tile" cx="28" cy="28" r="21.5" />
+        <path className="tk-rib" d="M13 17.5h16.5l-2.6 5H13z" />
+        <path className="tk-cut" d="M17.8 17.5h5.2v22.5h-5.2z" />
+        <path className="tk-cut" d="M29.5 17.5h5v22.5h-5z" />
+        <path className="tk-rib2" d="M34.5 28.5l6.2-11h5.6l-7.6 13z" />
+        <path className="tk-loop" d="M34.6 28.6c4.2 1.4 6 5.2 5 8.2-.9 2.6-4.2 2.9-4.9.7-.8-2.4 2.6-4.5 6.8-2.6 1.5.7 2.6 1.8 3.4 3" />
+        <circle className="tk-end" cx="45.2" cy="38.2" r="1.9" />
       </g>
     </svg>
   );

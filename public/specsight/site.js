@@ -1503,7 +1503,7 @@ FEAT.forEach(([key, title, d, wk, wd], k) => {
   const v = h('video', { src: `assets/clips/${key}.mp4`, poster: `assets/clips/${key}-poster.jpg`, muted: '', loop: '', playsinline: '', preload: 'metadata', 'aria-label': title });
   v.muted = true;
   const tap = h('button', { class: 'sv-tap', 'aria-label': `Play video: ${title}` }, h('span', { 'aria-hidden': 'true' }, '▶'));
-  const box = h('div', { class: 'im-vid paused' }, v, tap);
+  const box = h('div', { class: 'im-vid' }, v);
   v.addEventListener('loadedmetadata', () => { if (v.videoWidth) box.style.setProperty('--ar', (v.videoWidth / v.videoHeight).toFixed(4)); });
   const st = { v, user: false };
   tap.addEventListener('click', () => { if (v.paused) { st.user = false; const p = v.play(); p && p.catch(() => {}); } else { st.user = true; v.pause(); } });

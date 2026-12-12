@@ -8,7 +8,7 @@ import { featured } from '../data/profile';
 import { AccessCover } from './Home';
 import { asset } from '../lib/asset';
 import { CaseHero, JourneyExplorer, NeedsMap, Kiosk } from './caseParts';
-import { Line, Immersive, MagicSliders, Sounds, DriveVideo, PersonaCard, KeyRules, Segments, Staircase, Insights } from './showcase';
+import { Line, Immersive, MagicSliders, Sounds, DriveVideo, Exhibit, PersonaCard, KeyRules, Segments, Staircase, Insights } from './showcase';
 import { sketchStages } from '../data/merlinSketches';
 
 /* Features: the screen stays pinned while each feature scrolls past and takes its turn. */
@@ -323,6 +323,13 @@ function Block({ b }) {
     case 'magic': return <MagicSliders base={b.base} text={b.text} />;
     case 'sounds': return <Sounds groups={b.groups} />;
     case 'kiosk': return <Kiosk video={b.video} />;
+    case 'exhibit': return <Exhibit items={b.items} />;
+    case 'avideo': return (
+      <figure className="dvid">
+        <div className="dvid-box"><video src={asset(b.src)} poster={asset(b.src.replace(/\.mp4$/, '-poster.jpg'))} controls playsInline preload="metadata" /></div>
+        <figcaption>{b.title}</figcaption>
+      </figure>
+    );
     case 'persona2': return <PersonaCard b={b} />;
     case 'keys': return <KeyRules rows={b.rows} title={b.title} />;
     case 'segments': return <Segments groups={b.groups} photo={b.photo} photoCaption={b.photoCaption} />;
@@ -577,7 +584,7 @@ function Next({ current }) {
   );
 }
 
-const WIDE = new Set(['links', 'swatches', 'photos', 'film', 'line', 'magic', 'img', 'video', 'gallery', 'carousel', 'features', 'method', 'findingsviz', 'themes', 'embed', 'subprojects', 'table', 'priority', 'persona', 'goals', 'flow', 'credit', 'sketches', 'journey', 'kiosk', 'sounds', 'drive', 'persona2', 'keys', 'segments', 'stairs', 'insights']);
+const WIDE = new Set(['links', 'swatches', 'photos', 'film', 'line', 'magic', 'img', 'video', 'gallery', 'carousel', 'features', 'method', 'findingsviz', 'themes', 'embed', 'subprojects', 'table', 'priority', 'persona', 'goals', 'flow', 'credit', 'sketches', 'journey', 'kiosk', 'sounds', 'drive', 'persona2', 'keys', 'segments', 'stairs', 'insights', 'exhibit', 'avideo']);
 const isWide = (b) => WIDE.has(b.t) || (b.t === 'cards' && b.items.some((c) => c.kicker));
 
 /* The opening of one project inside a page that holds several. */

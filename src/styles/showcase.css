@@ -343,3 +343,18 @@ html.im-on .cbar-brand:hover { background: rgba(255, 255, 255, 0.08); }
 .land-jump a { display: flex; gap: 12px; padding: 10px 12px; border-radius: 12px; color: var(--ink); font-size: 15px; text-decoration: none; }
 .land-jump a:hover, .land-jump a:focus-visible { background: var(--tone); }
 .land-jump a i { font: 600 12px var(--mono); font-style: normal; color: var(--tone-ink); min-width: 28px; padding-top: 2px; }
+
+/* ── interface screens as an exhibit: slim panels, the one you point at opens ── */
+.exh { width: 100vw; margin-left: calc(50% - 50vw); padding: clamp(40px, 6vw, 80px) clamp(16px, 4vw, 48px); background: radial-gradient(ellipse 70% 80% at 50% 0%, #1f4c48 0%, #0b1f1e 55%, #050d0d 100%); }
+.exh-row { list-style: none; margin: 0 auto; padding: 0; display: flex; gap: 10px; height: min(72vh, 660px); max-width: 1440px; }
+.exh-row li { flex: 0 0 clamp(40px, 4.4vw, 70px); min-width: 0; transition: flex-basis 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.exh-row li.on { flex: 0 0 calc(min(72vh, 660px) * 800 / 1247); }
+.exh-row button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #000; cursor: pointer; box-shadow: 0 0 0 1px rgba(110, 230, 214, 0.35), 0 30px 50px -30px #000; transition: box-shadow 0.5s; }
+.exh-row li.on button { box-shadow: 0 0 0 2px rgba(110, 230, 214, 0.7), 0 0 60px rgba(76, 214, 196, 0.35), 0 40px 70px -30px #000; }
+.exh-row img { position: absolute; left: 50%; top: 0; height: 100%; width: auto; max-width: none; translate: -50% 0; }
+.exh-tag { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; rotate: -90deg; transform-origin: 50% 50%; white-space: nowrap; font: 600 12px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: #9ff3e4; transition: opacity 0.3s; display: none; }
+.exh-row li:not(.on) button::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.35)); }
+.exh-row li.on .exh-tag { display: block; rotate: none; left: 16px; right: 16px; translate: none; bottom: 16px; padding: 10px 14px; border-radius: 12px; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px); white-space: normal; text-align: left; font: 600 15px var(--sans); letter-spacing: 0; text-transform: none; color: #fff; }
+.exh-tag i { display: block; font: 600 11px var(--mono); font-style: normal; letter-spacing: 0.12em; text-transform: uppercase; color: #9ff3e4; margin-bottom: 2px; }
+.exh-row button:focus-visible { outline: 3px solid #9ff3e4; outline-offset: 3px; }
+@media (max-width: 760px) { .exh-row { overflow-x: auto; height: 70vh; scrollbar-width: none; } .exh-row li { flex-basis: 38px; } .exh-row li.on { flex-basis: calc(70vh * 800 / 1247); } }
