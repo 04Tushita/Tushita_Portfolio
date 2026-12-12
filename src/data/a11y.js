@@ -845,32 +845,39 @@ export const a11yProjects = [
         "items": [
          {
           "id": "1KQ4lGOum3NSFaazrCO8dgPygsIaEPo-D",
-          "name": "Sound 1"
+          "name": "Sound 1",
+          "src": "work/a11y-dataviz/sounds/s1.mp3"
          },
          {
           "id": "1IauNjjoTxnaRcdnMbvGi3buryIrLcp2C",
-          "name": "Sound 2"
+          "name": "Sound 2",
+          "src": "work/a11y-dataviz/sounds/s2.mp3"
          },
          {
           "id": "1zceU_1-XHRBNUfb_3gjpBjpEqxHJie4e",
-          "name": "Sound 3"
+          "name": "Sound 3",
+          "src": "work/a11y-dataviz/sounds/s3.mp3"
          },
          {
           "id": "1SwmvC-U06K7iajnRpiX2EGe5IAKsw03b",
-          "name": "Sound 4"
+          "name": "Sound 4",
+          "src": "work/a11y-dataviz/sounds/s4.mp3"
          },
          {
           "id": "1B55BRbyg4kV_ECyK_H0GaP1P58ylejUk",
-          "name": "Sound 5"
+          "name": "Sound 5",
+          "src": "work/a11y-dataviz/sounds/s5.mp3"
          },
          {
           "id": "11jiqlPIngeIKLTpSlyBqf-7Yu5rOaBbE",
-          "name": "Sound 6"
+          "name": "Sound 6",
+          "src": "work/a11y-dataviz/sounds/s6.mp3"
          },
          {
           "id": "1C_XgA2IFOR-0OJ2ruBXcJwupaWdAUjyH",
           "name": "Sound 7",
-          "chosen": true
+          "chosen": true,
+          "src": "work/a11y-dataviz/sounds/s7.mp3"
          }
         ]
        },
@@ -881,7 +888,8 @@ export const a11yProjects = [
          {
           "id": "10hVAdBTgimqmSIFKsBmnajIU4pQY76Hr",
           "name": "Buzz",
-          "chosen": true
+          "chosen": true,
+          "src": "work/a11y-dataviz/sounds/buzz.mp3"
          }
         ]
        }
