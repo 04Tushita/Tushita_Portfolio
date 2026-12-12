@@ -303,11 +303,11 @@ export const projects = [
         ],
       },
       {
-        id: 'day', title: 'Presentation Day', nav: 'The day',
+        id: 'day', title: 'Presentation Images', nav: 'Images',
         blocks: [
           { t: 'photos', items: [
-            { src: m('day/presentation.webp'), alt: 'Sean Ren, Mia Biehler and Tushita Kaul holding certificates in front of the Merlin title slide', caption: 'Mia Biehler, Tushita Kaul and Sean Ren on presentation day' },
-            { src: m('day/poster.webp'), alt: 'Tushita standing beside the Merlin poster', caption: 'Beside our Merlin poster' },
+            { src: m('day/presentation.webp'), alt: 'Sean Ren, Mia Biehler and Tushita Kaul holding certificates in front of the Merlin title slide' },
+            { src: m('day/poster.webp'), alt: 'Tushita standing beside the Merlin poster' },
           ] },
         ],
       },
@@ -394,14 +394,7 @@ export const projects = [
           { t: 'p', text: 'I led the design of the interactive interface that accompanies each preserved butterfly specimen. My goal was to create an interface that felt immersive and futuristic without distracting from the specimen itself.' },
           { t: 'p', text: 'After exploring visual references from museums, science exhibits, and futuristic interfaces, I developed a visual language that balanced scientific information with engaging interactions. The interface uses subtle motion, layered information, and clear navigation to encourage exploration while maintaining focus on the butterfly.' },
           { t: 'p', text: 'Rather than overwhelming visitors with lengthy descriptions, information is revealed gradually through interaction, allowing visitors to explore topics that interest them at their own pace.' },
-          { t: 'line', dark: true, tall: true, label: 'Interface screens', sets: [
-            { key: 'home', label: 'Home Page', items: [
-              { src: b('kiosk/home-1.webp'), ar: 800 / 1247, alt: 'Home page of the interactive display, showing the Monarch butterfly' },
-              { src: b('kiosk/home-2.webp'), ar: 800 / 1247, alt: 'Home page, zoomed in on the butterfly’s wing' },
-            ] },
-            { key: 'stories', label: 'Stories of Fragility', items: [0, 1, 2, 3].map((i) => ({ src: b(`kiosk/story-${i}.webp`), ar: 800 / 1247, alt: `Stories of Fragility, screen ${i + 1}` })) },
-          ] },
-          { t: 'magic', base: b('kiosk') },
+          { t: 'kiosk', video: b('prototype-screens.mp4') },
         ],
       },
       {

@@ -7,7 +7,7 @@ import { ProjectLink } from '../components/Layout';
 import { featured } from '../data/profile';
 import { AccessCover } from './Home';
 import { asset } from '../lib/asset';
-import { CaseHero, JourneyExplorer, NeedsMap } from './caseParts';
+import { CaseHero, JourneyExplorer, NeedsMap, Kiosk } from './caseParts';
 import { Line, Immersive, MagicSliders, Sounds, DriveVideo, PersonaCard, KeyRules, Segments, Staircase, Insights } from './showcase';
 import { sketchStages } from '../data/merlinSketches';
 
@@ -322,6 +322,7 @@ function Block({ b }) {
     case 'line': return <Line sets={b.sets} label={b.label} fidelity={b.fidelity} tall={b.tall} dark={b.dark} initial={b.initial} />;
     case 'magic': return <MagicSliders base={b.base} text={b.text} />;
     case 'sounds': return <Sounds groups={b.groups} />;
+    case 'kiosk': return <Kiosk video={b.video} />;
     case 'persona2': return <PersonaCard b={b} />;
     case 'keys': return <KeyRules rows={b.rows} title={b.title} />;
     case 'segments': return <Segments groups={b.groups} photo={b.photo} photoCaption={b.photoCaption} />;
@@ -580,8 +581,10 @@ const WIDE = new Set(['links', 'swatches', 'photos', 'film', 'line', 'magic', 'i
 const isWide = (b) => WIDE.has(b.t) || (b.t === 'cards' && b.items.some((c) => c.kicker));
 
 /* The opening of one project inside a page that holds several. */
-function Landing({ s }) {
+function Landing({ s, subs = [] }) {
   const q = s.landing;
+  const box = useRef(null);
+  const go = (id) => (e) => { e.preventDefault(); if (box.current) box.current.open = false; const el = document.getElementById(id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 118, behavior: 'smooth' }); };
   return (
     <section id={s.id} className={`cs-sec land tone-${q.color}`}>
       <div className="land-in">
@@ -593,6 +596,14 @@ function Landing({ s }) {
           <dl className="land-meta">
             {Object.entries(q.meta || {}).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
+          {subs.length > 0 && (
+            <details className="land-jump" ref={box}>
+              <summary>Jump to a section <span aria-hidden="true">▾</span></summary>
+              <ol>
+                {subs.map((x) => <li key={x.id}><a href={`#${x.id}`} onClick={go(x.id)}><i>{x.num}</i>{x.title}</a></li>)}
+              </ol>
+            </details>
+          )}
         </Reveal>
         <Reveal className="land-pic"><img src={asset(q.thumb)} alt="" /></Reveal>
       </div>
@@ -602,7 +613,7 @@ function Landing({ s }) {
 
 /* A chapter: the heading sits beside the writing; pictures and interactive pieces get the full width. */
 function Chapter({ s, i, p }) {
-  if (s.landing) return <Landing s={s} />;
+  if (s.landing) return <Landing s={s} subs={p.sections.filter((x) => x.parent === s.id)} />;
   const groups = [];
   s.blocks.forEach((b) => {
     const wide = isWide(b);

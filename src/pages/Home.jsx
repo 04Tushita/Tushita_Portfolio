@@ -204,7 +204,7 @@ function Work() {
 
 const FEAT_MS = 4500;
 
-function Featured() {
+export function Featured() {
   const n = featured.length;
   const track = useRef(null);
   const [active, setActive] = useState(0);
@@ -346,7 +346,6 @@ export default function Home() {
     <>
       <Hero />
       <Work />
-      <Featured />
     </>
   );
 }

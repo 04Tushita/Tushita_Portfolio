@@ -1,23 +1,17 @@
 import React from 'react';
 
-/* A soft maroon tile with "tk" and a little music note sitting on its corner.
-   Hover: the tile tilts, the note hops and a second note pops out. Press: the tile squishes. */
+/* TK cut out of a maroon disc, with the K's leg as a pink ribbon (inspired by the aperture and ribbon ideas).
+   Hover: a ring glows around it, the disc turns a little and the ribbon slides out. Press: it squishes. */
 export default function Logo({ size = 40, className = '' }) {
   return (
     <svg className={`tk-logo ${className}`} width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+      <circle className="tk-ring" cx="24" cy="24" r="23" />
       <g className="tk-body">
-        <rect className="tk-tile" x="3" y="8" width="38" height="37" rx="13" />
-        <text className="tk-text" x="21.5" y="34" textAnchor="middle">tk</text>
-        <circle className="tk-dot" cx="33" cy="16" r="2" />
-      </g>
-      <g className="tk-note">
-        <ellipse cx="37.6" cy="12.4" rx="3.7" ry="2.9" transform="rotate(-20 37.6 12.4)" />
-        <rect x="40.1" y="1.6" width="1.8" height="11" rx="0.9" />
-        <path d="M41.9 1.6c2.6 1 3.9 2.7 3.5 5.2-.6-1.5-1.8-2.4-3.5-2.8z" />
-      </g>
-      <g className="tk-note2">
-        <ellipse cx="7.5" cy="6.8" rx="2.5" ry="1.9" transform="rotate(-20 7.5 6.8)" />
-        <rect x="9.2" y="0" width="1.2" height="7" rx="0.6" />
+        <circle className="tk-tile" cx="24" cy="24" r="20.5" />
+        <path className="tk-cut" d="M10.5 13.2h17v4.6h-6.1V35.5h-4.8V17.8h-6.1z" />
+        <path className="tk-cut" d="M25.4 13.2h4.8v8.9l6.6-8.9h5.6l-8.3 10.6z" />
+        <path className="tk-leg" d="M29.6 24.6l3.6-3.2 8.6 14.1h-5.7z" />
+        <circle className="tk-dot" cx="14.2" cy="30.6" r="2.4" />
       </g>
     </svg>
   );

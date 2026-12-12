@@ -179,13 +179,6 @@ export function Line({ sets, label = 'Screens', fidelity = false, tall = false, 
           })}
         </ol>
       </div>
-      {items.length > 1 && (
-        <div className="ln-bar">
-          <input type="range" min="0" max={items.length - 1} value={i} onChange={(e) => { const j = +e.target.value; setI(j); go(j); }}
-            aria-label={`${label}: choose a screen`} aria-valuetext={`${i + 1} of ${items.length}${cur.title ? `, ${cur.title}` : ''}`}
-            style={{ '--p': items.length > 1 ? i / (items.length - 1) : 1 }} />
-        </div>
-      )}
     </div>
   );
 }
@@ -324,7 +317,18 @@ export function MagicSliders({ base, text }) {
 /* Sounds kept in Google Drive: each opens its own small player when chosen. */
 const drive = (id) => `https://drive.google.com/file/d/${id}/preview`;
 export function Sounds({ groups }) {
-  const [open, setOpen] = useState(null);
+  const [on, setOn] = useState(null);
+  const audio = useRef(null);
+  useEffect(() => () => audio.current && audio.current.pause(), []);
+  const play = (id) => {
+    if (audio.current) audio.current.pause();
+    if (on === id) { setOn(null); return; }
+    const a = new Audio(`https://drive.google.com/uc?export=download&id=${id}`);
+    a.onended = () => setOn(null);
+    audio.current = a;
+    a.play().catch(() => setOn(null));
+    setOn(id);
+  };
   return (
     <div className="snd">
       {groups.map((g) => (
@@ -335,13 +339,12 @@ export function Sounds({ groups }) {
           </div>
           <ul className="snd-list">
             {g.items.map((it) => (
-              <li key={it.id} className={`${it.chosen ? 'chosen' : ''} ${open === it.id ? 'open' : ''}`}>
-                <button type="button" onClick={() => setOpen(open === it.id ? null : it.id)} aria-expanded={open === it.id}>
-                  <span className="snd-wave" aria-hidden="true">{[5, 9, 14, 8, 12, 6, 10].map((h, k) => <i key={k} style={{ '--h': h, '--k': k }} />)}</span>
+              <li key={it.id} className={`${it.chosen ? 'chosen' : ''} ${on === it.id ? 'open' : ''}`}>
+                <button type="button" onClick={() => play(it.id)} aria-pressed={on === it.id}>
+                  <span className="snd-play" aria-hidden="true">{on === it.id ? '❚❚' : '▶'}</span>
                   <b>{it.name}</b>
                   {it.chosen && <span className="snd-pick">Chosen</span>}
                 </button>
-                {open === it.id && <iframe src={drive(it.id)} title={`${g.title}: ${it.name}`} allow="autoplay" loading="lazy" />}
               </li>
             ))}
           </ul>

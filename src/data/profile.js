@@ -149,7 +149,7 @@ export const photos = [
 ];
 
 export const experience = [
-  { period: '2026 – now', title: 'Teaching Assistant, GD 400 Advanced Graphic Design Studio', org: 'NC State University' },
+  { period: '2026 – now', title: 'Teaching Assistant', org: 'NC State University' },
   { period: '2025 – now', title: 'Master of Graphic & Experience Design', org: 'NC State University' },
   { period: '2025 – 2026', title: 'Lead Social Media Content Creator, MGXD', org: 'NC State University' },
   { period: '2024 – 2025', title: 'Associate Software Engineer', org: 'Tech Mahindra' },

@@ -3,6 +3,7 @@ import { profile, experience, toolkit } from '../data/profile';
 import { openBadge } from '../components/Layout';
 import { Arrow, Reveal } from '../components/ui';
 import { asset } from '../lib/asset';
+import { Featured } from './Home';
 import { Motif, MOTIFS } from '../components/Motif';
 
 const LOGOS = { 'NC State University': 'logos/nc-state.png', 'Tech Mahindra': 'logos/tech-mahindra.png' };
@@ -31,6 +32,8 @@ const SNAPS = [
 function PhotoWheel() {
   const box = useRef(null);
   const wheel = useRef(null);
+  const extra = useRef(0);
+  const redraw = useRef(() => {});
   useEffect(() => {
     if (reduce()) return undefined;
     let raf = 0;
@@ -41,13 +44,32 @@ function PhotoWheel() {
         if (!el || !wheel.current) return;
         const r = el.getBoundingClientRect();
         const p = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (window.innerHeight + r.height)));
-        wheel.current.style.setProperty('--turn', `${(0.5 - p) * 70}deg`);
+        wheel.current.style.setProperty('--turn', `${(0.5 - p) * 70 + extra.current}deg`);
       });
     };
     on();
+    redraw.current = on;
     window.addEventListener('scroll', on, { passive: true });
     window.addEventListener('resize', on);
     return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
+  }, []);
+  // Sideways scroll, swipe or drag turns the wheel to bring the other photos round.
+  const LIM = 75;
+  const nudge = (d) => { extra.current = Math.max(-LIM, Math.min(LIM, extra.current + d)); if (wheel.current) wheel.current.style.setProperty('--turn', `${extra.current}deg`); redraw.current(); };
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return undefined;
+    const onWheel = (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); nudge(-e.deltaX * 0.08); } };
+    let x0 = null;
+    const down = (e) => { x0 = e.clientX; el.setPointerCapture?.(e.pointerId); el.classList.add('drag'); };
+    const move = (e) => { if (x0 === null) return; nudge((e.clientX - x0) * 0.12); x0 = e.clientX; };
+    const up = () => { x0 = null; el.classList.remove('drag'); };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    return () => { el.removeEventListener('wheel', onWheel); el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
   }, []);
   const n = SNAPS.length;
   return (
@@ -108,18 +130,16 @@ export default function About() {
           <Reveal as="p" className="eyebrow">About me</Reveal>
           <Reveal as="h1" className="ab2-title" delay={60}>I’m <span className="s">Tushita</span>.</Reveal>
           <Reveal as="p" className="ab2-body big" delay={120}>
-            I design for the moments where people slow down, second-guess or quietly work around a tool.
+            A product and UX designer currently pursuing my Master’s in Graphic &amp; Experience Design at NC State University.
           </Reveal>
-          <Reveal as="p" className="ab2-body" delay={170}>
-            I’m a product and UX designer in NC State’s Master of Graphic &amp; Experience Design program. My work so far
-            has ranged from AI tools for intelligence analysts to an interactive butterfly exhibit and accessibility
-            projects, and the part I enjoy most is always the same: sitting with people, listening closely and turning
-            what I hear into something that feels calm and clear to use.
+          <Reveal className="ab2-notes" delay={170}>
+            <p><span className="ab2-k">What I love</span>My work so far has ranged from AI tools for intelligence analysts to an interactive butterfly exhibit and accessibility projects, and the part I enjoy most is always the same: sitting with people, listening closely and turning what I hear into something that feels calm and clear to use.</p>
+            <p><span className="ab2-k">What’s next</span>I’m looking for my first full-time product design role, on a team that cares about research, craft and accessibility, and where I can keep learning.</p>
           </Reveal>
-          <Reveal as="p" className="ab2-body" delay={210}>
-            I’m looking for my first full-time product design role, on a team that cares about research, craft and
-            accessibility, and where I can keep learning. Outside of design, music is a big part of my life, and I sing
-            whenever I get the chance.
+          <Reveal className="ab2-music" delay={220}>
+            <span className="ab2-eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+            <p><span className="ab2-k">Outside of design</span>music is a big part of my life, and I sing whenever I get the chance.</p>
+            <span className="ab2-notesym" aria-hidden="true">♪</span>
           </Reveal>
           <Reveal className="ab2-ctas" delay={240}>
             <button className="btn btn-dark" onClick={openBadge}>Open my note <Arrow /></button>
@@ -145,19 +165,7 @@ export default function About() {
         </ol>
       </section>
 
-      <section className="wrap ab2-tools-sec">
-        <Reveal>
-          <h2 className="ab2-h">Toolkit</h2>
-          <div className="ab2-tools">
-            {Object.entries(toolkit).map(([g, items]) => (
-              <div key={g}>
-                <h3>{g}</h3>
-                <ul>{items.map((t) => <li key={t}>{t}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-      </section>
+      <Featured />
     </div>
   );
 }

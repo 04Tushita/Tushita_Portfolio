@@ -107,7 +107,7 @@ export function Nav() {
   const onCase = pathname.startsWith('/work/');
   // On the home page, jump to the section directly (a link to the same #hash would do nothing).
   const goTo = (e, id) => {
-    const el = pathname === '/' && document.getElementById(id);
+    const el = (id === 'featured' ? pathname === '/about' : pathname === '/') && document.getElementById(id);
     if (!el) return;
     e.preventDefault();
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
@@ -155,7 +155,7 @@ export function Nav() {
             <nav className="nav-links" aria-label="Primary" ref={links}>
               <span className="nav-ind" style={ind ? { transform: `translateX(${ind.x}px)`, width: ind.w, opacity: 1 } : { opacity: 0 }} />
               <Link to="/#work" data-k="work" className={`${sec === 'work' ? 'on' : ''}`} onClick={(e) => goTo(e, 'work')}>Work</Link>
-              <Link to="/#featured" data-k="featured" className={`${sec === 'featured' ? 'on' : ''} hide-sm`} onClick={(e) => goTo(e, 'featured')}>Featured</Link>
+              <Link to="/about#featured" data-k="featured" className={`${sec === 'featured' ? 'on' : ''} hide-sm`} onClick={(e) => goTo(e, 'featured')}>Featured</Link>
               <Link to="/about" data-k="about" className={`${sec === 'about' ? 'on' : ''}`}>About</Link>
               <a href={profile.resume} target="_blank" rel="noreferrer" className="hide-sm">Resume <Arrow dir="up-right" size={12} /></a>
             </nav>
