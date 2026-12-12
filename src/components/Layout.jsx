@@ -156,12 +156,9 @@ export function Nav() {
             <nav className="nav-links" aria-label="Primary" ref={links}>
               <span className="nav-ind" style={ind ? { transform: `translateX(${ind.x}px)`, width: ind.w, opacity: 1 } : { opacity: 0 }} />
               <Link to="/#work" data-k="work" className={`${sec === 'work' ? 'on' : ''}`} onClick={(e) => goTo(e, 'work')}>Work</Link>
-              <Link to="/about#featured" data-k="featured" className={`${sec === 'featured' ? 'on' : ''} hide-sm`} onClick={(e) => goTo(e, 'featured')}>Featured</Link>
               <Link to="/about" data-k="about" className={`${sec === 'about' ? 'on' : ''}`}>About</Link>
               <a href={profile.resume} target="_blank" rel="noreferrer" className="hide-sm">Resume <Arrow dir="up-right" size={12} /></a>
             </nav>
-            <div className="nav-right">
-            </div>
           </div>
           <div className="nav-prog" style={{ transform: `scaleX(${prog})` }} />
         </header>
