@@ -7,7 +7,7 @@ export const profile = {
   location: 'North Carolina',
   timezone: 'America/New_York',
   email: 'tushitakaul04@gmail.com',
-  resume: 'https://drive.google.com/file/d/1vhreGv1FomimCEWrwvKZPIEP8FFatQdM/view?usp=sharing',
+  resume: 'https://drive.google.com/file/d/1cDMkIGpVQKDaKF9iaOm6ZznC2z5XC6X4/view?usp=sharing',
   availability: 'Open to full-time roles',
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tushita-kaul-2151a1209/' },
