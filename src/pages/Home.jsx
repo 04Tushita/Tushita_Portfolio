@@ -132,6 +132,8 @@ export function AccessCover() {
 
 /* The last sentence of the catchy line gets the accent. */
 function Catchy({ text }) {
+  const b = text.match(/^(.*)\{(.+)\}(.*)$/);
+  if (b) return <>{b[1]}<em>{b[2]}</em>{b[3]}</>;
   const m = text.match(/^(.*[.:]\s)(.+)$/);
   if (!m) return <>{text}</>;
   return <>{m[1]}<em>{m[2]}</em></>;
@@ -144,7 +146,7 @@ function Card({ p, i }) {
         <span className="wcard-in">
           <span className="wcard-head">
             <span className="wcard-name"><i>{String(i + 1).padStart(2, '0')}</i>{p.title}</span>
-            <span className="wcard-line"><Catchy text={p.hook} /></span>
+            <span className="wcard-line"><Catchy text={p.cardLine || p.hook} /></span>
             <span className="wcard-tags">{p.cardTags.map((t) => <span key={t}>{t}</span>)}</span>
             <span className="wcard-open">{p.comingSoon ? 'Take a peek' : 'Open project'} <Arrow /></span>
           </span>
