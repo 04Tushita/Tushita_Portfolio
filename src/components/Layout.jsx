@@ -127,7 +127,7 @@ export function Nav() {
         const mid = window.innerHeight * 0.4;
         const f = document.getElementById('featured')?.getBoundingClientRect();
         const w = document.getElementById('work')?.getBoundingClientRect();
-        setSec(f && f.top < mid && f.bottom > 0 ? 'featured' : w && w.top < mid && w.bottom > mid ? 'work' : '');
+        setSec(w && w.top < mid && w.bottom > mid ? 'work' : w && w.top >= mid ? 'home' : '');
       } else setSec(pathname === '/about' ? 'about' : '');
     };
     const o = () => setOpen(true);
@@ -155,7 +155,7 @@ export function Nav() {
             </Link>
             <nav className="nav-links" aria-label="Primary" ref={links}>
               <span className="nav-ind" style={ind ? { transform: `translateX(${ind.x}px)`, width: ind.w, opacity: 1 } : { opacity: 0 }} />
-              <Link to="/" data-k="home" onClick={(e) => { if (pathname === '/') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}>Home</Link>
+              <Link to="/" data-k="home" className={sec === 'home' ? 'on' : ''} onClick={(e) => { if (pathname === '/') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}>Home</Link>
               <Link to="/#work" data-k="work" className={`${sec === 'work' ? 'on' : ''}`} onClick={(e) => goTo(e, 'work')}>Work</Link>
               <Link to="/about" data-k="about" className={`${sec === 'about' ? 'on' : ''}`}>About</Link>
               <a href={profile.resume} target="_blank" rel="noreferrer" className="hide-sm">Resume <Arrow dir="up-right" size={12} /></a>

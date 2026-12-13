@@ -13,18 +13,15 @@ const reduce = () => typeof window !== 'undefined' && window.matchMedia?.('(pref
 /* Photos for the wheel. Alt text says what is in each picture. */
 const SNAPS = [
   { src: 'about/specsight-demo.webp', alt: 'Tushita walking a visitor through her SpecSight prototype at a showcase' },
-  { src: 'about/affinity.webp', alt: 'Tushita sorting research notes on a table with a classmate' },
-  { src: 'about/lights.webp', alt: 'Tushita in front of a tall Christmas tree covered in lights and red ornaments' },
-  { src: 'about/presenting.webp', alt: 'Tushita presenting her project to a group of visitors by the windows' },
-  { src: 'about/podium.webp', alt: 'Tushita presenting at a podium with her team' },
-  { src: 'about/explore.webp', alt: 'Tushita peeking through the round O of the Exploratorium sign' },
   { src: 'about/exhibit-demo.webp', alt: 'Tushita demonstrating an interactive exhibit at a museum event' },
-  { src: 'about/museum-talk.webp', alt: 'Tushita talking with a visitor at a museum showcase' },
   { src: 'about/lights.webp', alt: 'Tushita in front of a tall Christmas tree covered in lights and red ornaments' },
+  { src: 'about/affinity.webp', alt: 'Tushita sorting research notes on a table with a classmate' },
+  { src: 'about/museum-talk.webp', alt: 'Tushita talking with a visitor at a museum showcase' },
+  { src: 'about/explore.webp', alt: 'Tushita peeking through the round O of the Exploratorium sign' },
+  { src: 'about/presenting.webp', alt: 'Tushita presenting her project to a group of visitors by the windows' },
   { src: 'about/laptop.webp', alt: 'Tushita typing on her laptop during a class session' },
   { src: 'about/scenario.webp', alt: 'Tushita with her team beside their project screens at a showcase' },
-  { src: 'about/explore.webp', alt: 'Tushita peeking through the round O of the Exploratorium sign' },
-  { src: 'about/showing.webp', alt: 'Tushita showing a visitor a result on the screen at a showcase' },
+  { src: 'about/podium.webp', alt: 'Tushita presenting at a podium with her team' },
 ];
 
 /* A wheel of photos that turns as you scroll past it. Nothing to click. */
@@ -70,7 +67,7 @@ function PhotoWheel() {
     el.addEventListener('pointercancel', up);
     return () => { el.removeEventListener('wheel', onWheel); el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
   }, []);
-  const RING = Array.from({ length: Math.ceil(27 / SNAPS.length) }, () => SNAPS).flat();
+  const RING = [...SNAPS, ...SNAPS];
   const n = RING.length;
   const step = 360 / n;
   return (
