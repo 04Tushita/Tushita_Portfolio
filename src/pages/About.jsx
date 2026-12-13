@@ -67,7 +67,7 @@ function PhotoWheel() {
     el.addEventListener('pointercancel', up);
     return () => { el.removeEventListener('wheel', onWheel); el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
   }, []);
-  const RING = [...SNAPS, ...SNAPS];
+  const RING = Array.from({ length: 26 }, (_, k) => SNAPS[k % SNAPS.length]);
   const n = RING.length;
   const step = 360 / n;
   return (
