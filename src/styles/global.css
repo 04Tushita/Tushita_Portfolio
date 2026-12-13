@@ -38,7 +38,7 @@
 
   --display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --mono: 'Inter', system-ui, sans-serif;
   --hand: 'Caveat', 'Bricolage Grotesque', 'Inter', sans-serif;
 
   --ease: cubic-bezier(0.22, 0.9, 0.24, 1);
@@ -1483,3 +1483,6 @@ a:active .tk-front { transform: translate(1px, 1px); }
 @media (max-width: 900px) { .nav-row { grid-template-columns: auto 1fr; } .nav-links { justify-self: end; } .nav-links a { padding: 0 14px; } }
 .nav-links a.nav-talk { margin-left: 4px; background: var(--maroon); color: var(--ntx); transition: background-color 0.3s, transform 0.3s var(--ease); }
 .nav-links a.nav-talk:hover { background: #5e1f2c; color: var(--ntx); transform: translateY(-1px); }
+
+/* numbers and small labels use Inter with even-width figures, so a zero is a plain 0 */
+[class*='-n'], [class*='num'], .ins-n, .im-no, .stair-n, .xpt-years, .land-n { font-variant-numeric: tabular-nums; }

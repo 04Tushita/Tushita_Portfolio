@@ -33,20 +33,20 @@ function Journey() {
   return (
     <div className="journey-wrap">
       <ol className="trail" aria-label="My journey so far">
-        <li className="trail-stop">
+        <li className="trail-stop next">
           <span className="trail-dot" aria-hidden="true" />
-          <span className="trail-when">Previously · 2024 – 2025</span>
-          <span className="trail-what">Associate Software Engineer at <OrgLogo it={then} className="inline" /></span>
+          <span className="trail-when">Next</span>
+          <span className="trail-what">Looking for a full-time <span className="trail-hl">Product Designer</span> role ✦</span>
         </li>
         <li className="trail-stop">
           <span className="trail-dot" aria-hidden="true" />
           <span className="trail-when">Currently · 2025 – now</span>
           <span className="trail-what">Master’s in Graphic &amp; Experience Design at <OrgLogo it={now} className="inline" /></span>
         </li>
-        <li className="trail-stop next">
+        <li className="trail-stop">
           <span className="trail-dot" aria-hidden="true" />
-          <span className="trail-when">Next</span>
-          <span className="trail-what">Looking for a full-time <span className="trail-hl">Product Designer</span> role ✦</span>
+          <span className="trail-when">Previously · 2024 – 2025</span>
+          <span className="trail-what">Associate Software Engineer at <OrgLogo it={then} className="inline" /></span>
         </li>
       </ol>
       <div className="partners">

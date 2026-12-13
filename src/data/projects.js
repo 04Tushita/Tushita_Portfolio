@@ -320,7 +320,7 @@ export const projects = [
     title: 'Reviving the Silent Wings',
     subtitle: 'Transforming Preserved Butterfly Specimens into an Immersive Conservation Experience',
     tags: ['Studio Project', 'Immersive Experience Design', 'Interactive Museum Experience'],
-    hook: 'A museum corridor worth slowing down for.',
+    hook: 'Designing the interactive UI and experience for a butterfly exhibit.',
     summary:
       'For the Museum of Life and Science in Durham, we turned preserved butterfly specimens into an immersive conservation experience, with projection, motion and gesture tracking. I led the interface design.',
     thumb: b('thumb.webp'),
@@ -444,7 +444,7 @@ export const projects = [
     caseTitle: 'NC State Design Library Research',
     subtitle: 'Understanding Student Collaboration: An Analysis of Seating, Space and Study Behavior',
     tags: ['Academic Project', 'UX Research', 'Spatial Behavior Analysis'],
-    hook: 'Flexible seating. Better group work.',
+    hook: 'Researching how students study and work together in the Design Library.',
     summary:
       'A ten-method research study for NC State’s Design Library on seating, space and group work, ending in prioritised recommendations, plus a modelling method I invented along the way.',
     thumb: l('thumb.webp'),

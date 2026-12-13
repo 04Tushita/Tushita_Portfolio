@@ -155,10 +155,11 @@ export function Nav() {
             </Link>
             <nav className="nav-links" aria-label="Primary" ref={links}>
               <span className="nav-ind" style={ind ? { transform: `translateX(${ind.x}px)`, width: ind.w, opacity: 1 } : { opacity: 0 }} />
+              <Link to="/" data-k="home" onClick={(e) => { if (pathname === '/') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}>Home</Link>
               <Link to="/#work" data-k="work" className={`${sec === 'work' ? 'on' : ''}`} onClick={(e) => goTo(e, 'work')}>Work</Link>
               <Link to="/about" data-k="about" className={`${sec === 'about' ? 'on' : ''}`}>About</Link>
               <a href={profile.resume} target="_blank" rel="noreferrer" className="hide-sm">Resume <Arrow dir="up-right" size={12} /></a>
-              <a href={`mailto:${profile.email}`} className="nav-talk">Let’s talk?</a>
+              <a href={`mailto:${profile.email}`} className="nav-talk">Drop an email!</a>
             </nav>
           </div>
           <div className="nav-prog" style={{ transform: `scaleX(${prog})` }} />

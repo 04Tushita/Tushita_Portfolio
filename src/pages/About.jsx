@@ -12,15 +12,16 @@ const reduce = () => typeof window !== 'undefined' && window.matchMedia?.('(pref
 
 /* Photos for the wheel. Alt text says what is in each picture. */
 const SNAPS = [
-  { src: 'about/jacket.webp', alt: 'A close-up selfie of Tushita in a black puffer jacket on a sunny day' },
+  { src: 'about/specsight-demo.webp', alt: 'Tushita walking a visitor through her SpecSight prototype at a showcase' },
   { src: 'about/lights.webp', alt: 'Tushita in front of a tall Christmas tree covered in lights and red ornaments' },
-  { src: 'about/concert.webp', alt: 'Tushita in a red satin top holding a glowing light stick on a rooftop at night' },
-  { src: 'about/autumn-friend.webp', alt: 'A selfie of Tushita and a friend among autumn trees' },
+  { src: 'about/affinity.webp', alt: 'Tushita sorting research notes on a table with a classmate' },
+  { src: 'about/presenting.webp', alt: 'Tushita presenting her project to a group of visitors by the windows' },
+  { src: 'about/exhibit-demo.webp', alt: 'Tushita demonstrating an interactive exhibit at a museum event' },
   { src: 'about/explore.webp', alt: 'Tushita peeking through the round O of the Exploratorium sign' },
-  { src: 'about/red.webp', alt: 'Tushita in a red dress against a bright yellow wall' },
-  { src: 'about/winery.webp', alt: 'Tushita with family in a barrel-lined wine cave' },
-  { src: 'about/trio.webp', alt: 'A selfie of Tushita with two friends under an autumn tree' },
-  { src: 'about/shrug.webp', alt: 'Tushita in a cream sweater dress, hands raised in a shrug' },
+  { src: 'about/museum-talk.webp', alt: 'Tushita talking with a visitor at a museum showcase' },
+  { src: 'about/laptop.webp', alt: 'Tushita typing on her laptop during a class session' },
+  { src: 'about/scenario.webp', alt: 'Tushita with her team beside their project screens at a showcase' },
+  { src: 'about/showing.webp', alt: 'Tushita showing a visitor a result on the screen at a showcase' },
 ];
 
 /* A wheel of photos that turns as you scroll past it. Nothing to click. */
