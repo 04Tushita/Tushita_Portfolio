@@ -146,7 +146,7 @@ function Card({ p, i }) {
         <span className="wcard-in">
           <span className="wcard-head">
             <span className="wcard-name"><i>{String(i + 1).padStart(2, '0')}</i>{p.title}</span>
-            <span className="wcard-line"><Catchy text={p.cardLine || p.hook} /></span>
+            <span className={`wcard-line ${(p.cardLine || p.hook).length > 70 ? 'long' : ''}`}><Catchy text={p.cardLine || p.hook} /></span>
             <span className="wcard-tags">{p.cardTags.map((t) => <span key={t}>{t}</span>)}</span>
             <span className="wcard-open">{p.comingSoon ? 'Take a peek' : 'Open project'} <Arrow /></span>
           </span>

@@ -1565,3 +1565,5 @@ html.im-on .cbar-sec-n { color: rgba(255, 255, 255, 0.6); }
 .cpanel-list ul a i { min-width: 28px; font-size: 11px; color: var(--maroon); }
 .cpanel-list ul li.on a { background: #f2d4d1; color: var(--ink); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .cpanel, .cpanel-layer { animation: none; } }
+/* a long card title steps down a size so the tags and Open project button stay in view */
+.wcard-line.long { font-size: clamp(22px, 2.2vw, 32px) !important; max-width: 25ch; }
