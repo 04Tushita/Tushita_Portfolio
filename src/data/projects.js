@@ -320,8 +320,8 @@ export const projects = [
     title: 'Reviving the Silent Wings',
     subtitle: 'Transforming Preserved Butterfly Specimens into an Immersive Conservation Experience',
     tags: ['Studio Project', 'Immersive Experience Design', 'Interactive Museum Experience'],
-    hook: 'Designing the interactive UI and experience for a butterfly exhibit.',
-    cardLine: 'Designing the {interactive UI and experience} for a butterfly exhibit.',
+    hook: 'Designing the interactive UI and experience for a butterfly conservatory.',
+    cardLine: 'Designing the {interactive UI and experience} for a butterfly conservatory.',
     summary:
       'For the Museum of Life and Science in Durham, we turned preserved butterfly specimens into an immersive conservation experience, with projection, motion and gesture tracking. I led the interface design.',
     thumb: b('thumb.webp'),
@@ -432,7 +432,7 @@ export const projects = [
           { t: 'p', text: 'During critiques and design discussions, we evaluated how this cinematic storytelling would fit within the museum environment. While the narrative projection created a memorable visual experience, we recognized that it could compete with the interactive specimen displays and shift visitors’ attention away from the preserved butterflies themselves.' },
           { t: 'p', text: 'We therefore refined the final concept into a calmer ambient projection that complemented the interactive displays rather than leading the entire experience.' },
           { t: 'video', src: b('new.mp4') },
-          { t: 'credit', text: 'A project designed in collaboration with the Durham Museum of Life & Science, exploring speculative and immersive digital exhibition space models.' },
+          { t: 'credit', text: 'A project designed in collaboration with the Durham Museum of Life & Science, exploring speculative and immersive digital space models for a butterfly conservatory.' },
         ],
       },
     ],
@@ -445,8 +445,8 @@ export const projects = [
     caseTitle: 'NC State Design Library Research',
     subtitle: 'Understanding Student Collaboration: An Analysis of Seating, Space and Study Behavior',
     tags: ['Academic Project', 'UX Research', 'Spatial Behavior Analysis'],
-    hook: 'Researching how students study and work together in the Design Library.',
-    cardLine: 'Researching how students {study and work together} in the Design Library.',
+    hook: 'Researching on improving the design library for student study sessions and group engagement.',
+    cardLine: 'Researching on improving the design library for {student study sessions and group engagement}.',
     summary:
       'A ten-method research study for NC State’s Design Library on seating, space and group work, ending in prioritised recommendations, plus a modelling method I invented along the way.',
     thumb: l('thumb.webp'),
@@ -662,7 +662,8 @@ export const projects = [
   {
     id: 'accessibility',
     title: 'Designing for Accessibility',
-    hook: 'Can everyone use it?',
+    hook: 'Exploring Digital Accessibility',
+    cardLine: 'Exploring {Digital Accessibility}',
     summary:
       'These three projects come from my Accessible Design seminar (GD 575), a class about understanding the accessibility standards and rules used in the industry by putting them into practice: an accessibility audit of an e-commerce site, a data visualization for people with CVI, and a board game redesigned for players with Retinitis Pigmentosa.',
     thumb: 'work/accessibility/thumb.webp',
