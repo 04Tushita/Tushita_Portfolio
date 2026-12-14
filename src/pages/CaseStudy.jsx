@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { getProject, projects } from '../data/projects';
 import { Arrow, Clip, CountUp, Img, Reveal } from '../components/ui';
@@ -466,6 +467,9 @@ function CaseBar({ p, active: spy, jump }) {
   const [prog, setProg] = useState(0);
   const [menu, setMenu] = useState(false);
   const [drop, setDrop] = useState(null);
+  const [panel, setPanel] = useState(false);
+  const panelRef = useRef(null);
+  const panelBtn = useRef(null);
   const items = [{ id: 'top', nav: 'Intro' }, ...p.sections.filter((x) => !x.sub)];
   const cur = p.sections.find((x) => x.id === active);
   if (cur && cur.parent) active = cur.parent;
@@ -493,10 +497,35 @@ function CaseBar({ p, active: spy, jump }) {
     return () => window.removeEventListener('resize', place);
   }, [active]);
   const ai = items.findIndex((x) => x.id === active);
+  // Side panel (tablets and phones): lock the page behind it, close on Escape, keep focus inside.
+  useEffect(() => {
+    if (!panel) return undefined;
+    const h = document.documentElement;
+    const y = window.scrollY;
+    h.classList.add('panel-open');
+    panelRef.current?.querySelector('.cpanel-close')?.focus();
+    const key = (e) => {
+      if (e.key === 'Escape') setPanel(false);
+      if (e.key === 'Tab' && panelRef.current) {
+        const f = [...panelRef.current.querySelectorAll('button, a')];
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    };
+    document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('keydown', key); h.classList.remove('panel-open'); if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: 'instant' }); };
+  }, [panel]);
+  const go = (id) => {
+    setPanel(false);
+    requestAnimationFrame(() => { jump(id); panelBtn.current?.focus({ preventScroll: true }); });
+  };
+  const curItem = items[Math.max(0, ai)] || items[0];
+  const subNow = cur && cur.parent ? cur : null;
   return (
     <header className="cbar">
       <div className="cbar-top">
-        <Link to="/#work" className="cbar-brand" aria-label="Back to all work">
+        <Link to="/" className="cbar-brand" aria-label="Tushita Kaul, home">
           <span className="cbar-back" aria-hidden="true"><Arrow dir="left" size={15} /></span>
           <Logo size={30} />
           <span className="cbar-name">{p.title}</span>
@@ -532,6 +561,44 @@ function CaseBar({ p, active: spy, jump }) {
           );
         })}
       </nav>
+      <button ref={panelBtn} type="button" className="cbar-sec" onClick={() => setPanel(true)} aria-haspopup="dialog" aria-expanded={panel}>
+        <span className="cbar-sec-ic" aria-hidden="true"><i /><i /><i /></span>
+        <span className="cbar-sec-now"><b>{curItem.nav}</b>{subNow && <em>{subNow.title}</em>}</span>
+        <span className="cbar-sec-n">{Math.max(1, ai + 1)} / {items.length}</span>
+      </button>
+      {panel && createPortal(
+        <div className="cpanel-layer" onClick={(e) => { if (e.target === e.currentTarget) setPanel(false); }}>
+          <aside className="cpanel" ref={panelRef} role="dialog" aria-modal="true" aria-label={`Sections of ${p.title}`}>
+            <div className="cpanel-head">
+              <div><small>Sections</small><b>{p.title}</b></div>
+              <button type="button" className="cpanel-close" onClick={() => setPanel(false)} aria-label="Close sections">×</button>
+            </div>
+            <div className="cpanel-prog"><span style={{ transform: `scaleX(${prog})` }} /></div>
+            <ol className="cpanel-list">
+              {items.map((s, k) => {
+                const subs = p.sections.filter((x) => x.parent === s.id);
+                return (
+                  <li key={s.id} className={`${s.id === active ? 'on' : ''} ${k < ai ? 'past' : ''}`}>
+                    <a href={`#${s.id}`} aria-current={s.id === active ? 'location' : undefined} onClick={(e) => { e.preventDefault(); go(s.id); }}>
+                      <i>{String(k).padStart(2, '0')}</i><span>{s.nav}</span>
+                    </a>
+                    {subs.length > 0 && (
+                      <ul>
+                        {subs.map((x) => (
+                          <li key={x.id} className={x.id === spy ? 'on' : ''}>
+                            <a href={`#${x.id}`} aria-current={x.id === spy ? 'location' : undefined} onClick={(e) => { e.preventDefault(); go(x.id); }}><i>{x.num}</i><span>{x.title}</span></a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </aside>
+        </div>,
+        document.body,
+      )}
       {drop && (
         <ul className="cbar-drop" style={{ left: Math.max(12, Math.min(drop.x, window.innerWidth - 332)) }}>
           {drop.subs.map((x) => (

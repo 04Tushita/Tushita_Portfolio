@@ -860,24 +860,60 @@ html, body { overflow-x: clip; }
 .nextp-back a { color: #7b2d3b; font: 600 15px var(--sans); text-decoration: none; }
 .nextp-back a:hover { text-decoration: underline; }
 @media (max-width: 800px) { .nextp-card { grid-template-columns: 1fr; } }
+/* tablets and phones: the chapter strip becomes one button that opens a side panel */
+.ss-sec { display: none; }
+html.panel-open { overflow: hidden; }
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+  .hdr.sh .nav { display: none !important; }
+  .ss-sec { display: flex; align-items: center; gap: 12px; width: calc(100% - 2 * clamp(14px, 3vw, 28px)); max-width: 1384px; height: 46px; margin: 0 auto 10px; padding: 0 12px 0 5px; border: 0; border-radius: 15px; background: #fdf8f3; box-shadow: inset 0 0 0 1px rgba(58,29,35,.11); color: #3a1d23; font: inherit; text-align: left; cursor: pointer; transition: background-color .4s, box-shadow .4s, color .4s; }
+  html.im-on .ss-sec { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); color: #fff; }
+  html { scroll-padding-top: 120px !important; }
+}
+.ss-sec-ic { flex: none; display: grid; place-content: center; gap: 3px; width: 36px; height: 36px; border-radius: 11px; background: #2e1630; }
+.ss-sec-ic i { display: block; width: 15px; height: 2px; border-radius: 2px; background: #fff; }
+.ss-sec-ic i:nth-child(2) { width: 11px; }
+html.im-on .ss-sec-ic { background: #b9a3ff; }
+html.im-on .ss-sec-ic i { background: #230f36; }
+.ss-sec b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 15px var(--display); }
+.ss-sec-n { flex: none; font: 600 12px var(--mono); opacity: .7; }
+.cpanel-layer { position: fixed; inset: 0; z-index: 200; background: rgba(40,14,22,.42); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: cpFade .3s both; }
+@keyframes cpFade { from { opacity: 0; } }
+.cpanel { position: absolute; top: 0; right: 0; bottom: 0; width: min(380px, 88vw); display: flex; flex-direction: column; background: #fbf5ef; border-radius: 26px 0 0 26px; box-shadow: -30px 0 60px -30px rgba(40,14,22,.55); padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); animation: cpanelIn .42s var(--ease) both; }
+@keyframes cpanelIn { from { transform: translateX(100%); } to { transform: none; } }
+.cpanel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 16px 14px 24px; }
+.cpanel-head small { display: block; font: 600 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #b35f6c; }
+.cpanel-head b { display: block; margin-top: 3px; font: 700 20px/1.2 var(--display); letter-spacing: -.02em; color: #3a1d23; }
+.cpanel-close { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fdf8f3; box-shadow: inset 0 0 0 1px rgba(58,29,35,.11); color: #3a1d23; font-size: 26px; line-height: 1; cursor: pointer; }
+.cpanel-prog { height: 3px; margin: 0 24px 10px; border-radius: 3px; background: rgba(58,29,35,.11); overflow: hidden; }
+.cpanel-prog span { display: block; height: 100%; background: linear-gradient(90deg, #8fa98f, #e9a57e); transform-origin: left; }
+.cpanel-list { flex: 1; margin: 0; padding: 6px 12px 28px; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+.cpanel-list a { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 8px 12px; border-radius: 14px; color: #6a4e54; font: 600 16px/1.3 var(--sans); text-decoration: none; transition: background-color .25s; }
+.cpanel-list a i { flex: none; min-width: 22px; font: 600 11.5px var(--mono); font-style: normal; color: #9a7f84; }
+.cpanel-list li.past a { color: #3a1d23; }
+.cpanel-list a:hover, .cpanel-list a:focus-visible { background: #f3e5dd; }
+.cpanel-list li.on a { background: #2e1630; color: #fff; box-shadow: 0 10px 20px -12px rgba(30,10,16,.6); }
+.cpanel-list li.on a i { color: rgba(255,255,255,.7); }
+@media (prefers-reduced-motion: reduce) { .cpanel, .cpanel-layer { animation: none; } }
 </style>
+
 
 </head>
 <body>
 <header class="hdr sh">
   <div class="sh-top">
-    <a class="sh-brand" href="../#work" aria-label="Back to all of Tushita Kaul’s work"><span class="sh-back" aria-hidden="true">←</span><svg class="tk" viewBox="0 0 68 56" aria-hidden="true"><g fill="#4a1622" transform="translate(2.4 2.4)"><path d="M3 8h25v7.2h-8.8V47h-7.4V15.2H3zM31.5 8h7.4v39h-7.4zM38.9 27.6L52 8h9.2L45.4 31.4z"/></g><g fill="#b35f6c" transform="translate(2.4 2.4)"><path d="M40.2 25.4l5.2-5.4L63 47h-9.4zM23.6 15.2h5.6L18.6 47h-5.4z"/></g><path fill="#7b2d3b" d="M3 8h25v7.2h-8.8V47h-7.4V15.2H3zM31.5 8h7.4v39h-7.4zM38.9 27.6L52 8h9.2L45.4 31.4z"/><path fill="#eaa5ae" d="M40.2 25.4l5.2-5.4L63 47h-9.4zM23.6 15.2h5.6L18.6 47h-5.4z"/></svg><span class="sh-name">SpecSight</span></a>
+    <a class="sh-brand" href="../" aria-label="Tushita Kaul, home"><span class="sh-back" aria-hidden="true">←</span><svg class="tk" viewBox="0 0 68 56" aria-hidden="true"><g fill="#4a1622" transform="translate(2.4 2.4)"><path d="M3 8h25v7.2h-8.8V47h-7.4V15.2H3zM31.5 8h7.4v39h-7.4zM38.9 27.6L52 8h9.2L45.4 31.4z"/></g><g fill="#b35f6c" transform="translate(2.4 2.4)"><path d="M40.2 25.4l5.2-5.4L63 47h-9.4zM23.6 15.2h5.6L18.6 47h-5.4z"/></g><path fill="#7b2d3b" d="M3 8h25v7.2h-8.8V47h-7.4V15.2H3zM31.5 8h7.4v39h-7.4zM38.9 27.6L52 8h9.2L45.4 31.4z"/><path fill="#eaa5ae" d="M40.2 25.4l5.2-5.4L63 47h-9.4zM23.6 15.2h5.6L18.6 47h-5.4z"/></svg><span class="sh-name">SpecSight</span></a>
     <div class="sh-more">
       <button class="sh-cta" type="button" aria-expanded="false" aria-controls="shMenu">More work <span aria-hidden="true">▾</span></button>
       <ul class="sh-menu" id="shMenu" hidden>
         <li><a href="../work/merlin" data-route="merlin"><img src="../work/merlin/thumb.webp" alt=""><span><b>Merlin</b><i>AI · Enterprise UX</i></span></a></li>
         <li><a href="../work/silent-wings" data-route="silent-wings"><img src="../work/silent-wings/thumb.webp" alt=""><span><b>Reviving the Silent Wings</b><i>Immersive · Spatial</i></span></a></li>
         <li><a href="../work/design-library" data-route="design-library"><img src="../work/design-library/thumb.webp" alt=""><span><b>Design Library Research</b><i>UX research</i></span></a></li>
-        <li><a href="../work/accessibility" data-route="accessibility"><span class="ph-img"></span><span><b>Designing for Access</b><i>Accessibility · Inclusive design</i></span></a></li>
+        <li><a href="../work/accessibility" data-route="accessibility"><span class="ph-img"></span><span><b>Designing for Accessibility</b><i>Accessibility · Inclusive design</i></span></a></li>
       </ul>
     </div>
   </div>
   <nav class="nav" aria-label="Chapters" id="nav"><span class="nav-ind" id="navInd"></span></nav>
+  <button class="ss-sec" id="ssSec" type="button" aria-haspopup="dialog" aria-expanded="false"><span class="ss-sec-ic" aria-hidden="true"><i></i><i></i><i></i></span><b id="ssSecNow">Intro</b><span class="ss-sec-n" id="ssSecN"></span></button>
   <div class="prog" id="prog"></div>
 </header>
 <script>

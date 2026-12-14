@@ -300,6 +300,52 @@ nav.addEventListener('click', (e) => {
 const secEls = SECS.map(([id]) => document.getElementById(id));
 let curSec = -1;
 const prog = $('#prog');
+/* tablets and phones: one button showing the current chapter, opening a side panel with all of them */
+const LBL = SECS.filter((s) => s[1]);
+const secBtn = $('#ssSec'), secNow = $('#ssSecNow'), secN = $('#ssSecN');
+let panel = null, panelY = 0;
+function closePanel(after) {
+  if (!panel) return;
+  panel.remove(); panel = null;
+  document.documentElement.classList.remove('panel-open');
+  secBtn.setAttribute('aria-expanded', 'false');
+  if (Math.abs(scrollY - panelY) > 2) scrollTo({ top: panelY, behavior: 'instant' });
+  if (after) requestAnimationFrame(after);
+  secBtn.focus({ preventScroll: true });
+}
+function openPanel() {
+  panelY = scrollY;
+  const curId = SECS[Math.max(0, curSec)][0];
+  const ci = LBL.findIndex((s) => s[0] === curId);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const close = h('button', { type: 'button', class: 'cpanel-close', 'aria-label': 'Close sections' }, '×');
+  const list = h('ol', { class: 'cpanel-list' }, LBL.map(([id, t], k) => {
+    const a = h('a', { href: '#' + id }, h('i', {}, String(k).padStart(2, '0')), h('span', {}, t));
+    if (k === ci) a.setAttribute('aria-current', 'location');
+    a.addEventListener('click', (e) => { e.preventDefault(); closePanel(() => linkOf[id].click()); });
+    return h('li', { class: k === ci ? 'on' : k < ci ? 'past' : '' }, a);
+  }));
+  const bar = h('span', {}); bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  const box = h('aside', { class: 'cpanel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Sections of SpecSight' },
+    h('div', { class: 'cpanel-head' }, h('div', {}, h('small', {}, 'Sections'), h('b', {}, 'SpecSight')), close),
+    h('div', { class: 'cpanel-prog' }, bar), list);
+  panel = h('div', { class: 'cpanel-layer' }, box);
+  panel.addEventListener('click', (e) => { if (e.target === panel) closePanel(); });
+  close.addEventListener('click', () => closePanel());
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.stopPropagation(); closePanel(); }
+    if (e.key === 'Tab') {
+      const f = [...box.querySelectorAll('button, a')];
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  document.body.append(panel);
+  document.documentElement.classList.add('panel-open');
+  secBtn.setAttribute('aria-expanded', 'true');
+  close.focus();
+}
+secBtn.addEventListener('click', openPanel);
 function placeInd(a) {
   if (!a) { navInd.style.opacity = 0; return; }
   navInd.style.opacity = 1;
@@ -320,6 +366,8 @@ function onScroll() {
   Object.values(linkOf).forEach((a) => a.classList.toggle('on', a === on));
   tryBtn.classList.toggle('here', id === 'try');
   placeInd(on);
+  let li = 0; LBL.forEach((s, k) => { if (SECS.findIndex((x) => x[0] === s[0]) <= i) li = k; });
+  secNow.textContent = LBL[li][1]; secN.textContent = `${li + 1} / ${LBL.length}`;
   if (on && nav.scrollWidth > nav.clientWidth + 2) nav.scrollTo({ left: on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
 }
 addEventListener('scroll', onScroll, { passive: true });
@@ -1353,7 +1401,8 @@ const lnUp = () => {
 ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => lnTrack.addEventListener(ev, lnUp));
 const lnFit = () => { const el = $('#ssLine'); el.style.setProperty('--pad', Math.max(16, el.getBoundingClientRect().left) + 'px'); };
 lnFit();
-addEventListener('resize', () => { lnFit(); lnRender(); });
+let lnW = innerWidth;
+addEventListener('resize', () => { lnFit(); if (SCR && innerWidth !== lnW) { lnW = innerWidth; lnRender(); } });
 const turnEl = $('#turn');
 function countDown() {
   const el = $('#tNew');

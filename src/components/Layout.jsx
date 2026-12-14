@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { profile, badge, featured } from '../data/profile';
 import { projects } from '../data/projects';
 import { Arrow, Reveal } from './ui';
@@ -105,8 +105,16 @@ export function Nav() {
   const [sec, setSec] = useState('');
   const [ind, setInd] = useState(null);
   const links = useRef(null);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const navigate = useNavigate();
   const onCase = pathname.startsWith('/work/');
+  // The logo and Home always land on the top of the home page.
+  const goHome = (e) => {
+    if (pathname !== '/') return;
+    e.preventDefault();
+    if (hash) navigate('/', { replace: true });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   // On the home page, jump to the section directly (a link to the same #hash would do nothing).
   const goTo = (e, id) => {
     const el = (id === 'featured' ? pathname === '/about' : pathname === '/') && document.getElementById(id);
@@ -140,26 +148,37 @@ export function Nav() {
     };
   }, [pathname]);
   useEffect(() => setOpen(false), [pathname]);
-  useEffect(() => {
-    const el = links.current?.querySelector(`[data-k="${sec}"]`);
-    setInd(el ? { x: el.offsetLeft, w: el.offsetWidth } : null);
-  }, [sec]);
+  // Measure the highlight from the link itself (left, top, width, height), and again whenever sizes or fonts change.
+  const first = useRef(true);
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = links.current?.querySelector(`[data-k="${sec}"]`);
+      setInd(el ? { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight } : null);
+    };
+    place();
+    const ro = window.ResizeObserver && links.current ? new ResizeObserver(place) : null;
+    if (ro) ro.observe(links.current);
+    document.fonts?.ready.then(place);
+    window.addEventListener('resize', place);
+    const t = setTimeout(() => { first.current = false; }, 60);
+    return () => { ro?.disconnect(); window.removeEventListener('resize', place); clearTimeout(t); };
+  }, [sec, onCase]);
 
   return (
     <>
       {!onCase && (
         <header className={`nav ${hidden && !open ? 'is-hidden' : ''} ${glass ? 'is-glass' : ''}`}>
           <div className="nav-row" onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--gx', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--gy', `${e.clientY - r.top}px`); }}>
-            <Link to="/" className="nav-id" aria-label="Tushita Kaul, home">
+            <Link to="/" className="nav-id" aria-label="Tushita Kaul, home" onClick={goHome}>
               <Logo size={50} />
             </Link>
             <nav className="nav-links" aria-label="Primary" ref={links}>
-              <span className="nav-ind" style={ind ? { transform: `translateX(${ind.x}px)`, width: ind.w, opacity: 1 } : { opacity: 0 }} />
-              <Link to="/" data-k="home" className={sec === 'home' ? 'on' : ''} onClick={(e) => { if (pathname === '/') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}>Home</Link>
+              <span className={`nav-ind ${first.current ? 'still' : ''}`} style={ind ? { transform: `translateX(${ind.x}px)`, top: ind.y, width: ind.w, height: ind.h, opacity: 1 } : { opacity: 0 }} />
+              <Link to="/" data-k="home" className={sec === 'home' ? 'on' : ''} onClick={goHome}>Home</Link>
               <Link to="/#work" data-k="work" className={`${sec === 'work' ? 'on' : ''}`} onClick={(e) => goTo(e, 'work')}>Work</Link>
               <Link to="/about" data-k="about" className={`${sec === 'about' ? 'on' : ''}`}>About</Link>
               <a href={profile.resume} target="_blank" rel="noreferrer" className="hide-sm">Resume <Arrow dir="up-right" size={12} /></a>
-              <a href={`mailto:${profile.email}`} className="nav-talk">Drop an email!</a>
+              <a href={`mailto:${profile.email}`} className="nav-talk" aria-label="Drop an email"><span className="t-lg">Drop an email!</span><span className="t-sm">Email</span></a>
             </nav>
           </div>
           <div className="nav-prog" style={{ transform: `scaleX(${prog})` }} />
