@@ -1218,6 +1218,11 @@ export const a11yProjects = [
         "src": "work/a11y-chowka/proto-1.webp",
         "alt": "The prototype board held up outdoors at night",
         "caption": "Raised inner zone and engraved tiles"
+       },
+       {
+        "src": "work/a11y-chowka/pawns.webp",
+        "alt": "Eight white 3D printed pawns in four shapes: square, round, pointed and star tops",
+        "caption": "The pawns we 3D printed for the board"
        }
       ]
      }

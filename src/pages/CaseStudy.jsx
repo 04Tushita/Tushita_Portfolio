@@ -367,9 +367,9 @@ function Block({ b }) {
       </div>
     );
     case 'photos': return (
-      <div className="evp">
+      <div className={`trip n${Math.min(b.items.length, 4)}`}>
         {b.items.map((it, k) => (
-          <figure key={it.src} className={`evp-${k}`}>
+          <figure key={it.src} className={`trip-${k}`}>
             <Img src={it.src} alt={it.alt} />
             {it.caption && <figcaption>{it.caption}</figcaption>}
           </figure>

@@ -284,7 +284,7 @@ class Eye {
 // [section id, nav label, phase-link?] ; sections without a label light up the closest earlier link
 const SECS = [
   ['top', 'Intro'], ['problem', 'Problem'], ['phase1', 'Phase 1', 1], ['interviews', 'Interviews'], ['findings', 'Themes'], ['maps', 'Maps'],
-  ['phase2', 'Phase 2', 1], ['process', 'Design'], ['testing', 'Testing'], ['solution', 'Solution', 1], ['eye', 'The eye'], ['features', 'Features'], ['try', 'Try it'], ['next', 'Next'],
+  ['phase2', 'Phase 2', 1], ['process', 'Design'], ['testing', 'Testing'], ['solution', 'Solution', 1], ['eye', 'The eye'], ['features', 'Features'], ['try', 'Try it'], ['day', 'Symposium'], ['next', 'Next'],
 ];
 const nav = $('#nav'), navInd = $('#navInd'), tryBtn = $('.sh-cta');
 const linkOf = {};

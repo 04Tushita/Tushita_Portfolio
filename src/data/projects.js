@@ -243,7 +243,7 @@ export const projects = [
         ],
       },
       {
-        id: 'experts', title: 'Bringing Ideas Back to the Experts', nav: 'Experts',
+        id: 'experts', title: 'Bringing Ideas Back to the Experts', nav: 'Stakeholders',
         blocks: [
           { t: 'p', text: 'Rather than treating our first prototypes as finished solutions, we presented them to intelligence analysts for another round of evaluation. This session allowed us to validate whether our concepts aligned with real reporting practices and identify areas that required further refinement.' },
           { t: 'p', text: 'One of the strongest themes from this feedback was the importance of reducing visual complexity. Analysts explained that their work already involved extensive reading and careful attention to detail, so any interface that introduced unnecessary visual noise would increase rather than reduce cognitive effort.' },
