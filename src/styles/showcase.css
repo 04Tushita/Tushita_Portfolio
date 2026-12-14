@@ -358,11 +358,12 @@ html.im-on .cbar-brand:hover { background: rgba(255, 255, 255, 0.08); }
 .exh-tag i { display: block; font: 600 11px var(--mono); font-style: normal; letter-spacing: 0.12em; text-transform: uppercase; color: #9ff3e4; margin-bottom: 2px; }
 .exh-row button:focus-visible { outline: 3px solid #9ff3e4; outline-offset: 3px; }
 @media (max-width: 760px) { .exh-row { overflow-x: auto; height: 70vh; scrollbar-width: none; } .exh-row li { flex-basis: 38px; } .exh-row li.on { flex-basis: calc(70vh * 800 / 1247); } }
-.cbar-strip a.has-drop { display: inline-flex; align-items: center; gap: 6px; }
-.strip-caret { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: -6px; border-radius: 6px; font-size: 11px; background: rgba(123, 45, 59, 0.1); transition: background-color 0.2s, transform 0.3s; }
-.strip-caret:hover, .strip-caret[aria-expanded="true"] { background: rgba(123, 45, 59, 0.22); }
+.cbar-strip a.has-drop { display: inline-flex; align-items: center; gap: 12px; padding-right: 5px; }
+.strip-caret { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; font-size: 14px; line-height: 1; color: var(--maroon); background: #fff; box-shadow: inset 0 0 0 1.5px rgba(123, 45, 59, 0.35), 0 3px 8px -4px rgba(58, 29, 35, 0.4); cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s, transform 0.3s; }
+.strip-caret:hover, .strip-caret[aria-expanded="true"] { background: #f2d4d1; box-shadow: inset 0 0 0 1.5px var(--maroon), 0 4px 10px -4px rgba(58, 29, 35, 0.5); }
 .strip-caret[aria-expanded="true"] { transform: rotate(180deg); }
-.cbar-strip a.on .strip-caret { background: rgba(255, 255, 255, 0.22); }
+.cbar-strip a.on .strip-caret { color: #fff; background: rgba(255, 255, 255, 0.2); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.65); }
+.cbar-strip a.on .strip-caret:hover, .cbar-strip a.on .strip-caret[aria-expanded="true"] { background: rgba(255, 255, 255, 0.32); }
 .cbar-drop { position: fixed; z-index: 90; top: 118px; width: 320px; max-height: min(60vh, 460px); overflow: auto; margin: 0; padding: 8px; list-style: none; border-radius: 18px; background: #fffaf5; box-shadow: 0 0 0 1px rgba(58, 29, 35, 0.08), 0 30px 60px -20px rgba(58, 29, 35, 0.45); animation: dropIn 0.25s var(--ease); }
 @keyframes dropIn { from { opacity: 0; transform: translateY(-6px); } }
 .cbar-drop a { display: flex; gap: 12px; padding: 10px 12px; border-radius: 12px; color: var(--ink); font-size: 14.5px; text-decoration: none; }

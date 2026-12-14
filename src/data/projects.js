@@ -11,7 +11,7 @@ const b = (p) => `work/silent-wings/${p}`;
 const l = (p) => `work/design-library/${p}`;
 import { a11yProjects } from './a11y';
 
-const A11Y_NAV = { 'a11y-audit': 'Meesho audit', 'a11y-dataviz': 'Tree map', 'a11y-chowka': 'Chowka Bara' };
+const A11Y_NAV = { 'a11y-audit': 'Website audit', 'a11y-dataviz': 'Tree map', 'a11y-chowka': 'Chowka Bara' };
 
 export const projects = [
   /* ──────────────────────────── SPECSIGHT ──────────────────────────── */

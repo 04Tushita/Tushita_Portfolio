@@ -511,7 +511,7 @@ export const a11yProjects = [
    "CVI"
   ],
   "hook": "A tree map you can hear.",
-  "summary": "With Donte Coleman, I designed a tree map of the Top 10 Most Streamed Artists of All Time on Spotify for a user with Cerebral/Cortical Visual Impairment (CVI): bright, high-contrast colours, keyboard navigation rules and sounds that tell you where you are.",
+  "summary": "With a teammate, I designed a tree map of the Top 10 Most Streamed Artists of All Time on Spotify for a user with Cerebral/Cortical Visual Impairment (CVI): bright, high-contrast colours, keyboard navigation rules and sounds that tell you where you are.",
   "thumb": "work/a11y-dataviz/thumb.webp",
   "cover": "work/a11y-dataviz/thumb.webp",
   "type": "Accessibility · Data viz",
@@ -523,7 +523,7 @@ export const a11yProjects = [
    "CVI"
   ],
   "meta": {
-   "Team": "Tushita Kaul, Donte Coleman",
+   "Team": "2 designers",
    "Course": "GD 575 · Accessible Design",
    "Focus": "Cerebral/Cortical Visual Impairment (CVI)",
    "Methods": "User research, colour analysis, sound user testing"
@@ -990,7 +990,7 @@ export const a11yProjects = [
    "Physical Prototype"
   ],
   "hook": "A board game made for touch.",
-  "summary": "With Diya Franklin and Swatik, I redesigned Chowka Bara, a traditional Indian race game often considered a precursor to Ludo, for players with Retinitis Pigmentosa: raised zones, magnetic tiles, engraved shapes, high-contrast colours and tokens you can tell apart by their silhouettes.",
+  "summary": "With a teammate, I redesigned Chowka Bara, a traditional Indian race game often considered a precursor to Ludo, for players with Retinitis Pigmentosa: raised zones, magnetic tiles, engraved shapes, high-contrast colours and tokens you can tell apart by their silhouettes.",
   "thumb": "work/a11y-chowka/thumb.webp",
   "cover": "work/a11y-chowka/thumb.webp",
   "type": "Accessibility · Game",
@@ -1002,7 +1002,7 @@ export const a11yProjects = [
    "Prototype"
   ],
   "meta": {
-   "Team": "Diya Franklin, Tushita Kaul, Swatik",
+   "Team": "2 designers",
    "Course": "GD 575 · Accessible Design",
    "Focus": "Retinitis Pigmentosa",
    "Output": "Revised board, tokens, rules and a physical prototype"
