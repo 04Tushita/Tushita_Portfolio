@@ -88,7 +88,7 @@ function Hero() {
       <div className="wrap hero-in">
         <div className="hero-design">
           <div className="hero-text">
-            <Reveal as="h1" className="hero-title" delay={60}>I’m <span className="hero-name">Tushita Kaul</span></Reveal>
+            <Reveal as="h1" className="hero-title" delay={60}>I’m <span className="hero-name" data-t="Tushita Kaul" tabIndex={0}>Tushita Kaul</span></Reveal>
             <Reveal as="p" className="intro" delay={120}>
               A product designer with an engineer’s brain, making <span className="hl">AI</span> and <span className="hl hl2">enterprise tools</span> feel <span className="hl hl3">simple</span>.
             </Reveal>

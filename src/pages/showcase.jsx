@@ -504,19 +504,32 @@ export function Insights({ rows }) {
 
 /* The display's screens as an exhibit: slim panels side by side; the one you point at opens up. */
 export function Exhibit({ items }) {
-  const [open, setOpen] = useState(0);
+  const open = useLightbox();
+  const groups = [];
+  items.forEach((it, k) => {
+    let g = groups.find((x) => x.name === it.group);
+    if (!g) { g = { name: it.group, list: [] }; groups.push(g); }
+    g.list.push({ ...it, k });
+  });
+  const all = items.map((x) => ({ src: asset(x.src), caption: `${x.group} · ${x.label}` }));
   return (
-    <div className="exh">
-      <ul className="exh-row" onMouseLeave={() => {}}>
-        {items.map((it, k) => (
-          <li key={it.src} className={k === open ? 'on' : ''} onMouseEnter={() => setOpen(k)} onFocus={() => setOpen(k)}>
-            <button type="button" onClick={() => setOpen(k)} aria-pressed={k === open} aria-label={`${it.group}: ${it.label}`}>
-              <img src={asset(it.src)} alt="" loading="lazy" />
-              <span className="exh-tag"><i>{it.group}</i>{it.label}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+    <div className="exh2">
+      {groups.map((g) => (
+        <section key={g.name} className="exh2-g" aria-label={g.name}>
+          <h4><span>{g.name}</span><i>{g.list.length} {g.list.length === 1 ? 'screen' : 'screens'}</i></h4>
+          <ul>
+            {g.list.map((it) => (
+              <li key={it.src}>
+                <button type="button" onClick={() => open({ list: all, index: it.k })} aria-label={`View larger: ${it.group}, ${it.label}`}>
+                  <img src={asset(it.src)} alt="" loading="lazy" />
+                  <span className="exh2-zoom" aria-hidden="true">⤢</span>
+                </button>
+                <span className="exh2-cap">{it.label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }
