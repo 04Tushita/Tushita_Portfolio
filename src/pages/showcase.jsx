@@ -224,7 +224,7 @@ export function Immersive({ items }) {
       <div className="im-stick">
         {items.map((it, k) => {
           const list = it.videos || (it.video ? [{ src: it.video }] : []);
-          const cls = [it.full ? `full side-${it.side || 'left'}` : '', list.length > 1 ? 'two' : '', it.portrait ? 'portrait' : '', k === i ? 'on' : k < i ? 'past' : ''].join(' ');
+          const cls = [it.full ? `full side-${it.side || 'left'}` : '', it.fit === 'contain' ? 'fit-contain' : '', list.length > 1 ? 'two' : '', it.portrait ? 'portrait' : '', k === i ? 'on' : k < i ? 'past' : ''].join(' ');
           return (
             <section key={(it.title || '') + k} className={`im-panel ${cls}`} aria-hidden={k !== i} style={{ ...(it.bg ? { '--im-bg': it.bg } : {}), ...(it.shift ? { '--shift': it.shift } : {}), ...(it.zoom ? { '--zoom': it.zoom } : {}), ...(it.fit ? { '--fit': it.fit } : {}) }}>
               <div className="im-text">

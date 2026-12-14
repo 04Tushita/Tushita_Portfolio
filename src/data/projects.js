@@ -251,7 +251,7 @@ export const projects = [
         ],
       },
       {
-        id: 'introducing', title: 'Introducing Merlin', nav: 'Merlin',
+        id: 'introducing', title: 'Introducing Merlin', nav: 'Solution',
         blocks: [
           { t: 'lead', text: 'Aligned Intelligence, Trusted Dissemination.' },
           { t: 'p', text: 'Merlin is a digital platform that helps intelligence reporters manage the controlled review and dissemination of tiered reports. It surfaces analytical drift, contextual insights, and customer impact across multiple tiers. It supports streamlined tier comparison through a highlighting and querying interaction, alongside full report dependency mapping and AI task suggestions.' },
@@ -390,7 +390,7 @@ export const projects = [
         ],
       },
       {
-        id: 'interface', title: 'Designing the Interface', nav: 'Interface',
+        id: 'interface', title: 'Designing the Interface', nav: 'Solution',
         blocks: [
           { t: 'p', text: 'I led the design of the interactive interface that accompanies each preserved butterfly specimen. My goal was to create an interface that felt immersive and futuristic without distracting from the specimen itself.' },
           { t: 'p', text: 'After exploring visual references from museums, science exhibits, and futuristic interfaces, I developed a visual language that balanced scientific information with engaging interactions. The interface uses subtle motion, layered information, and clear navigation to encourage exploration while maintaining focus on the butterfly.' },
@@ -399,11 +399,11 @@ export const projects = [
         ],
       },
       {
-        id: 'beyond', title: 'Beyond the Screen', nav: 'Beyond',
+        id: 'beyond', title: 'Beyond the Screen', nav: 'Experience',
         blocks: [
           { t: 'features', items: [
             { title: 'Projection Mapping', full: true, side: 'bottom', fit: 'contain', blend: true, video: b('wall.mp4'), text: 'Projection mapping transforms the walls into an ambient visual landscape, extending the experience beyond the digital interface and surrounding visitors with subtle butterfly movement and atmospheric visuals.' },
-            { title: 'Motion Tracking', kicker: 'Standing still', full: true, side: 'left', blend: true, video: b('leg1.mp4'), text: 'To encourage visitors to slow down and spend more time exploring, we designed an ambient motion-tracking interaction that responds to prolonged engagement.', more: 'When a visitor remains in one place while interacting with the exhibit, a gentle projection of butterflies gradually forms a circle around their feet.' },
+            { title: 'Motion Tracking', kicker: 'Standing still', full: true, side: 'left', fit: 'contain', blend: true, video: b('leg1.mp4'), text: 'To encourage visitors to slow down and spend more time exploring, we designed an ambient motion-tracking interaction that responds to prolonged engagement.', more: 'When a visitor remains in one place while interacting with the exhibit, a gentle projection of butterflies gradually forms a circle around their feet.' },
             { title: 'Motion Tracking', kicker: 'Walking again', full: true, side: 'right', shift: '-10%', zoom: 1.2, blend: true, video: b('leg2.mp4'), text: 'To encourage visitors to slow down and spend more time exploring, we designed an ambient motion-tracking interaction that responds to prolonged engagement.', more: 'As soon as they begin walking again, the butterflies disperse and continue flying through the corridor.' },
             { title: 'Gesture Tracking', full: true, side: 'left', shift: '16%', blend: true, video: b('touch.mp4'), text: 'Gesture-based interaction through pointing towards a butterfly triggers projection mapping that causes the selected butterfly specimen to softly glow and gently flap its wings, symbolically bringing the preserved specimen back to life.' },
           ] },
@@ -646,7 +646,7 @@ export const projects = [
         blocks: [{ t: 'findingsviz', src: l('findings.webp') }],
       },
       {
-        id: 'recommendations', title: 'Design Recommendations', nav: 'Recommend',
+        id: 'recommendations', title: 'Design Recommendations', nav: 'Solution',
         blocks: [
           { t: 'priority', items: [
             { level: 'High', items: ['Designation of specific areas for collaborative work with multi-sized table setups.', 'Provide diverse seating types (Ergonomic Chairs, Soft seating, etc.) to encourage students to stay longer.'] },

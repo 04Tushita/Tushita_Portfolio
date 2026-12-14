@@ -368,3 +368,7 @@ html.im-on .cbar-brand:hover { background: rgba(255, 255, 255, 0.08); }
 .cbar-drop a { display: flex; gap: 12px; padding: 10px 12px; border-radius: 12px; color: var(--ink); font-size: 14.5px; text-decoration: none; }
 .cbar-drop a:hover, .cbar-drop a:focus-visible { background: var(--tone, #f5e3df); }
 .cbar-drop a i { min-width: 30px; font: 600 12px var(--mono); font-style: normal; color: var(--maroon); padding-top: 2px; }
+
+/* a whole-frame film keeps clear of the feature buttons at the bottom */
+.im-panel.full.fit-contain .im-media { inset: 112px 0 78px; }
+@media (max-width: 860px) { .im-panel.full.fit-contain .im-media { inset: 118px 0 auto; } }

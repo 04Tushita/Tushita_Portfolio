@@ -705,7 +705,7 @@ export const a11yProjects = [
    {
     "id": "final",
     "title": "Final Design",
-    "nav": "Final",
+    "nav": "Solution",
     "blocks": [
      {
       "t": "img",
@@ -1148,7 +1148,7 @@ export const a11yProjects = [
    {
     "id": "revised",
     "title": "Revised Game",
-    "nav": "Revised",
+    "nav": "Solution",
     "blocks": [
      {
       "t": "list",
