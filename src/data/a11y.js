@@ -990,7 +990,7 @@ export const a11yProjects = [
    "Physical Prototype"
   ],
   "hook": "A board game made for touch.",
-  "summary": "With a teammate, I redesigned Chowka Bara, a traditional Indian race game often considered a precursor to Ludo, for players with Retinitis Pigmentosa: raised zones, magnetic tiles, engraved shapes, high-contrast colours and tokens you can tell apart by their silhouettes.",
+  "summary": "With two teammates, I redesigned Chowka Bara, a traditional Indian race game often considered a precursor to Ludo, for players with Retinitis Pigmentosa: raised zones, magnetic tiles, engraved shapes, high-contrast colours and tokens you can tell apart by their silhouettes.",
   "thumb": "work/a11y-chowka/thumb.webp",
   "cover": "work/a11y-chowka/thumb.webp",
   "type": "Accessibility · Game",
@@ -1002,7 +1002,7 @@ export const a11yProjects = [
    "Prototype"
   ],
   "meta": {
-   "Team": "2 designers",
+   "Team": "3 designers",
    "Course": "GD 575 · Accessible Design",
    "Focus": "Retinitis Pigmentosa",
    "Output": "Revised board, tokens, rules and a physical prototype"
