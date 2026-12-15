@@ -730,6 +730,9 @@ function Chapter({ s, i, p }) {
   );
 }
 
+// Browser tab names for each case study
+const TAB_NAME = { specsight: 'SpecSight', merlin: 'Merlin', 'silent-wings': 'Reviving the Silent Wings', 'design-library': 'Design Library Research', accessibility: 'Accessibility' };
+
 export default function CaseStudy() {
   const { id } = useParams();
   const project = getProject(id);
@@ -738,7 +741,7 @@ export default function CaseStudy() {
 
   useEffect(() => {
     if (project?.external) window.location.replace(asset(project.external));
-    if (project) document.title = `${project.title} · Tushita Kaul`;
+    if (project) document.title = `Case study: ${TAB_NAME[project.id] || project.title}`;
     return () => { document.title = 'Tushita Kaul · Product & UX Designer'; };
   }, [project]);
 
