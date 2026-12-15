@@ -1575,5 +1575,8 @@ html.im-on .cbar-sec-n { color: rgba(255, 255, 255, 0.6); }
 .nav-links a[data-k]::before { content: ''; position: absolute; left: 4px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='28' rx='13' ry='20' fill='%237b2d3b' transform='rotate%280 50 50%29'/%3E%3Cellipse cx='50' cy='28' rx='13' ry='20' fill='%237b2d3b' transform='rotate%2872 50 50%29'/%3E%3Cellipse cx='50' cy='28' rx='13' ry='20' fill='%237b2d3b' transform='rotate%28144 50 50%29'/%3E%3Cellipse cx='50' cy='28' rx='13' ry='20' fill='%237b2d3b' transform='rotate%28216 50 50%29'/%3E%3Cellipse cx='50' cy='28' rx='13' ry='20' fill='%237b2d3b' transform='rotate%28288 50 50%29'/%3E%3Ccircle cx='50' cy='50' r='11' fill='%23f2d4d1'/%3E%3C/svg%3E") center / contain no-repeat; transform: scale(0) rotate(-120deg); opacity: 0; transition: transform 0.55s cubic-bezier(0.34, 1.5, 0.5, 1), opacity 0.25s; }
 .nav-links a.on, .nav-links a.on:hover, .nav.is-glass .nav-links a.on, .nav.is-glass .nav-links a.on:hover { color: var(--maroon); font-weight: 700; }
 .nav-links a[data-k].on::before { transform: none; opacity: 1; }
-@media (max-width: 600px) { .nav-links a[data-k] { padding-left: 16px; padding-right: 10px; } .nav-links a[data-k]::before { left: 2px; width: 12px; height: 12px; margin-top: -6px; } }
+.nav-links a[data-k] { padding-left: 30px; }
+.nav-links a[data-k]::before { left: 8px; }
+@media (min-width: 601px) and (max-width: 1024px) { .nav-links a[data-k] { padding-left: 27px; padding-right: 14px; } .nav-links a[data-k]::before { left: 6px; } }
+@media (max-width: 600px) { .nav-links a[data-k] { padding-left: 20px; padding-right: 9px; } .nav-links a[data-k]::before { left: 3px; width: 12px; height: 12px; margin-top: -6px; } }
 @media (prefers-reduced-motion: reduce) { .nav-links a[data-k]::before { transition: none; } }
