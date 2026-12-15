@@ -1497,11 +1497,11 @@ a:active .tk-front { transform: translate(1px, 1px); }
 .nav.is-glass .nav-links a.on, .nav.is-glass .nav-links a.on:hover { color: var(--ntx); }
 .nav.is-glass .nav-links a.nav-talk { color: #3a1d23; }
 /* name hover, same idea as the logo: the letters lift off a 3D depth, a pink ribbon edge and a dashed wireframe */
-.hero .hero-name { position: relative; display: inline-block; cursor: default; outline: none; text-shadow: 2px 2px 0 #f3cfd4, 3px 3px 0 #f7dfe2; transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1), text-shadow 0.5s cubic-bezier(0.34, 1.4, 0.5, 1); }
-.hero .hero-name::after { content: attr(data-t); position: absolute; left: 0; top: 0; z-index: -1; color: transparent; -webkit-text-stroke: 1px #e9a0a9; opacity: 0; transform: translate(0, 0); transition: opacity 0.4s, transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1); pointer-events: none; white-space: inherit; }
-.hero .hero-name:hover, .hero .hero-name:focus-visible { transform: translate(-3px, -3px); text-shadow: 1px 1px 0 #b9596b, 2px 2px 0 #c76d7e, 3px 3px 0 #d58693, 4px 4px 0 #eaa9b2, 5px 5px 0 #f3c7cd; }
-.hero .hero-name:hover::after, .hero .hero-name:focus-visible::after { opacity: 0.9; transform: translate(9px, 9px); }
-@media (prefers-reduced-motion: reduce) { .hero .hero-name, .hero .hero-name::after { transition: none; } }
+.name3d { position: relative; display: inline-block; cursor: default; outline: none; text-shadow: 0 2px 0 #efc3c9, 0 8px 18px rgba(107, 37, 51, 0.2); transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1), text-shadow 0.5s cubic-bezier(0.34, 1.4, 0.5, 1); }
+.name3d::after { content: attr(data-t); position: absolute; left: 0; top: 0; z-index: -1; color: transparent; -webkit-text-stroke: 1px #e9a0a9; opacity: 0; transform: translate(0, 0); transition: opacity 0.4s, transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1); pointer-events: none; white-space: inherit; }
+.name3d:hover, .name3d:focus-visible { transform: translate(-3px, -3px); text-shadow: 1px 1px 0 #8f3a4b, 2px 2px 0 #8a3546, 3px 3px 0 #843042, 4px 4px 0 #eaa5ae, 5px 5px 0 #e0929d, 0 14px 24px rgba(107, 37, 51, 0.22); }
+.name3d:hover::after, .name3d:focus-visible::after { opacity: 0.9; transform: translate(9px, 9px); }
+@media (prefers-reduced-motion: reduce) { .name3d, .name3d::after { transition: none; } }
 
 /* ───────── phones and tablets ───────── */
 .nav-talk .t-sm { display: none; }

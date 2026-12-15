@@ -126,7 +126,7 @@ export default function About() {
       <section className="wrap ab2-hero">
         <div className="ab2-text">
           <Reveal as="p" className="eyebrow">About me</Reveal>
-          <Reveal as="h1" className="ab2-title" delay={60}>I’m <span className="s">Tushita</span></Reveal>
+          <Reveal as="h1" className="ab2-title" delay={60}>I’m <span className="s name3d" data-t="Tushita" tabIndex={0}>Tushita</span></Reveal>
           <Reveal as="p" className="ab2-body big" delay={120}>
             A product and UX designer currently pursuing my Master’s in Graphic &amp; Experience Design at NC State University.
           </Reveal>
