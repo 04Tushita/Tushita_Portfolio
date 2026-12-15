@@ -174,9 +174,9 @@ export function Nav() {
             </Link>
             <nav className="nav-links" aria-label="Primary" ref={links}>
               <span className={`nav-ind ${first.current ? 'still' : ''}`} style={ind ? { transform: `translateX(${ind.x}px)`, top: ind.y, width: ind.w, height: ind.h, opacity: 1 } : { opacity: 0 }} />
-              <Link to="/" data-k="home" className={sec === 'home' ? 'on' : ''} onClick={goHome}>Home</Link>
-              <Link to="/#work" data-k="work" className={`${sec === 'work' ? 'on' : ''}`} onClick={(e) => goTo(e, 'work')}>Work</Link>
-              <Link to="/about" data-k="about" className={`${sec === 'about' ? 'on' : ''}`}>About</Link>
+              <Link to="/" data-k="home" className={sec === 'home' ? 'on' : ''} onClick={goHome}><span className="nl" data-label="Home">Home</span></Link>
+              <Link to="/#work" data-k="work" className={`${sec === 'work' ? 'on' : ''}`} onClick={(e) => goTo(e, 'work')}><span className="nl" data-label="Work">Work</span></Link>
+              <Link to="/about" data-k="about" className={`${sec === 'about' ? 'on' : ''}`}><span className="nl" data-label="About">About</span></Link>
               <a href={profile.resume} target="_blank" rel="noreferrer" className="hide-sm">Resume <Arrow dir="up-right" size={12} /></a>
               <a href={`mailto:${profile.email}`} className="nav-talk" aria-label="Drop an email"><span className="t-lg">Drop an email!</span><span className="t-sm">Email</span></a>
             </nav>
