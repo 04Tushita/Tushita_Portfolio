@@ -23,12 +23,220 @@
 .trip img { display: block; width: 100%; height: clamp(300px, 36vw, 520px); object-fit: cover; border-radius: 24px; box-shadow: 0 30px 50px -34px rgba(30, 8, 14, .55); transition: transform .5s var(--ease); }
 .trip figure:hover img { transform: translateY(-4px); }
 @media (max-width: 760px) { .trip.n3 { grid-template-columns: 1fr 1fr; } .trip.n3 figure:nth-child(2) { grid-column: 1 / -1; order: -1; } .trip img { height: clamp(200px, 55vw, 340px); } }
+
+/* site footer (copied from the portfolio so this page ends the same way) */
+.sitefoot { font: 16.5px/1.62 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.sitefoot *, .sitefoot *::before, .sitefoot *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+.sitefoot a { color: inherit; text-decoration: none; }
+.sitefoot button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.sitefoot ul { list-style: none; }
+.sitefoot svg { display: block; max-width: 100%; }
+.sitefoot :focus-visible { outline: 2.5px solid var(--maroon); outline-offset: 3px; border-radius: 8px; }
+.sitefoot h2 { font-family: var(--display); font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
+.sitefoot .s { color: var(--maroon); }
+.sitefoot {
+  --bg: #f5ede4;
+  --bg2: #eee2d6;
+  --card: #fdf8f3;
+  --ink: #3a1d23;
+  --sub: #6a4e54;
+  --mut: #9a7f84;
+  --line: rgba(58, 29, 35, 0.11);
+  --line2: rgba(58, 29, 35, 0.2);
+
+  --maroon: #7b2d3b;
+  --maroon-d: #5e1f2c;
+  --night: #3e1820;
+  --night2: #52222c;
+  --ntx: #f8eee8;
+  --nsub: #d9bfc2;
+  --nline: rgba(248, 238, 232, 0.14);
+
+  --rose: #c97b84;
+  --blush: #f2d4d1;
+  --blush2: #f8e6e2;
+  --apricot: #e9a57e;
+  --apricot-soft: #f7dccb;
+  --butter: #f0cf7e;
+  --butter-soft: #f8ebc4;
+  --nude-soft: #eedccd;
+  --sage: #8fa98f;
+  --sage-d: #42614f;
+  --sage-soft: #dfe8db;
+  --ochre: #c98a2e;
+  --ochre-soft: #f3dfb8;
+  --plum: #4a2340;
+
+  --display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Inter', system-ui, sans-serif;
+  --hand: 'Caveat', 'Bricolage Grotesque', 'Inter', sans-serif;
+
+  --ease: cubic-bezier(0.22, 0.9, 0.24, 1);
+  --shadow: 0 1px 2px rgba(58, 29, 35, 0.05), 0 14px 34px -16px rgba(58, 29, 35, 0.22);
+  --shadow-lg: 0 2px 4px rgba(58, 29, 35, 0.05), 0 34px 70px -30px rgba(94, 31, 44, 0.42);
+  --tone: var(--blush);
+  --tone-ink: var(--maroon);
+  color-scheme: light;
+ --hand: 'Caveat', cursive; --display: 'Bricolage Grotesque', 'Inter', sans-serif; --sans: 'Inter', system-ui, sans-serif; --mono: 'Inter', system-ui, sans-serif; font-family: var(--sans); color: var(--ink); }
+.sitefoot .wrap {width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px);}
+.sitefoot .footer {position: relative; z-index: 1;}
+.sitefoot .btn {display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 15px; white-space: nowrap; transition: transform 0.35s var(--ease), background 0.3s, box-shadow 0.35s var(--ease), color 0.3s;}
+.sitefoot .btn .arrow {transition: transform 0.35s var(--ease);}
+.sitefoot .btn:hover {transform: translateY(-2px);}
+.sitefoot .btn:hover .arrow {transform: translateX(3px);}
+.sitefoot .btn-dark {background: var(--maroon); color: var(--ntx); box-shadow: 0 12px 24px -14px rgba(94, 31, 44, 0.8);}
+.sitefoot .btn-dark:hover {background: var(--maroon-d);}
+.sitefoot .btn-light {background: var(--ntx); color: var(--maroon-d);}
+.sitefoot .btn-light:hover {background: var(--apricot-soft);}
+.sitefoot .btn-ghost {box-shadow: inset 0 0 0 1.5px var(--line2); background: rgba(253, 248, 243, 0.6);}
+.sitefoot .btn-ghost:hover {box-shadow: inset 0 0 0 1.5px var(--maroon); background: var(--card);}
+.sitefoot .btn-ghost.light {color: var(--ntx); background: transparent; box-shadow: inset 0 0 0 1.5px var(--nline);}
+.sitefoot .btn-ghost.light:hover {box-shadow: inset 0 0 0 1.5px var(--ntx);}
+.sitefoot .badge-work .arrow {grid-row: 1 / span 2; grid-column: 2; color: var(--maroon);}
+@keyframes blink { 50% { opacity: 0; } }
+.sitefoot .footer {margin-top: clamp(90px, 12vw, 150px); background: var(--night); color: var(--ntx); padding: clamp(70px, 10vw, 120px) 0 28px; position: relative; overflow: hidden;}
+.sitefoot .footer::after {content: ''; position: absolute; width: 640px; height: 640px; right: -200px; top: -300px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 123, 132, 0.38), transparent 65%); pointer-events: none;}
+.sitefoot .footer .wrap {position: relative; z-index: 1;}
+.sitefoot .footer-title {font-size: clamp(42px, 6.6vw, 90px); line-height: 0.98; font-weight: 800; letter-spacing: -0.04em; max-width: 14ch; color: var(--ntx);}
+.sitefoot .footer-title .s {color: var(--apricot);}
+.sitefoot .footer-lede {color: var(--nsub); font-size: 18px; max-width: 48ch; margin-top: 20px;}
+.sitefoot .footer-actions {display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px;}
+.sitefoot .footer-bottom {display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: clamp(60px, 9vw, 100px); padding-top: 22px; border-top: 1px solid var(--nline); font-size: 14px;}
+.sitefoot .footer-links {display: flex; flex-wrap: wrap; gap: 22px; font-weight: 500;}
+.sitefoot .footer-meta {color: var(--nsub);}
+.sitefoot .path-card .btn {margin-top: 20px;}
+@keyframes blinkEye { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.1); } }
+.sitefoot .scribble {display: inline-block; font: 600 clamp(22px, 2vw, 28px)/1.1 var(--hand); color: var(--sage-d); transform: rotate(-2deg); margin-bottom: 6px;}
+.sitefoot .scribble.light {color: var(--butter);}
+.sitefoot .letter-work .arrow {grid-row: 1 / span 2; grid-column: 2; color: var(--maroon);}
+.sitefoot .footer {background: none; color: var(--ink); padding: clamp(80px, 10vw, 120px) 0 26px; margin-top: clamp(60px, 8vw, 110px); overflow: visible;}
+.sitefoot .footer::after {display: none;}
+.sitefoot .foot-card {position: relative; padding: clamp(36px, 6vw, 80px); border-radius: 36px; background: var(--sage-d); color: var(--ntx); overflow: visible;}
+.sitefoot .foot-card::before {content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(500px circle at 90% 0%, rgba(240, 207, 126, 0.28), transparent 60%), radial-gradient(400px circle at 0% 100%, rgba(233, 165, 126, 0.22), transparent 60%); pointer-events: none;}
+.sitefoot .foot-top {position: relative; z-index: 1;}
+.sitefoot .footer .footer-title {font-size: clamp(38px, 5.6vw, 76px); line-height: 1; max-width: 15ch; color: var(--ntx);}
+.sitefoot .footer .footer-title .s {color: var(--butter); font-family: var(--hand); font-weight: 700; font-size: 1.15em; letter-spacing: 0;}
+.sitefoot .footer .footer-lede {color: #d9e4d6;}
+.sitefoot .footer .btn-ghost.light {color: var(--ntx); box-shadow: inset 0 0 0 1.5px rgba(248, 238, 232, 0.3);}
+.sitefoot .foot-peek {position: absolute; right: clamp(30px, 8vw, 110px); top: -62px; width: 92px; height: 70px; overflow: hidden; z-index: 0;}
+.sitefoot .fp-arch {position: absolute; left: 6px; right: 6px; top: 10px; height: 120px; border-radius: 999px 999px 0 0; background: var(--apricot);}
+.sitefoot .fp-face {position: absolute; left: 50%; top: 34px; width: 44px; margin-left: -22px;}
+.sitefoot .fp-face i {position: absolute; top: 0; width: 7px; height: 9px; border-radius: 50%; background: var(--maroon-d); animation: blinkEye 4s infinite;}
+.sitefoot .fp-face i:first-child {left: 6px;}
+.sitefoot .fp-face i:nth-child(2) {right: 6px;}
+.sitefoot .fp-face b {position: absolute; left: 50%; top: 11px; width: 12px; height: 6px; margin-left: -6px; border-bottom: 2.5px solid var(--maroon-d); border-radius: 0 0 10px 10px;}
+.sitefoot .fp-hand {position: absolute; right: 0; top: 16px; width: 16px; height: 16px; border-radius: 50%; background: var(--apricot); box-shadow: 0 0 0 2px var(--bg); transform-origin: bottom left; animation: wave 2.4s ease-in-out infinite;}
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-24deg); } 80% { transform: rotate(10deg); } 90% { transform: rotate(-18deg); } }
+.sitefoot .footer .footer-bottom {border-top: 0; margin-top: 26px; padding-top: 0; color: var(--sub);}
+.sitefoot .footer .footer-meta {color: var(--mut);}
+.sitefoot .footer .u-link {color: var(--ink);}
+@media (max-width: 720px) {
+  .sitefoot .foot-peek {right: 24px;}
+}
+.sitefoot .foot-card {background: linear-gradient(130deg, #f7d9bf 0%, #f3c9a8 45%, #f0d48e 100%); color: var(--ink);}
+.sitefoot .foot-card::before {background: radial-gradient(500px circle at 90% 0%, rgba(255, 255, 255, 0.45), transparent 60%), radial-gradient(400px circle at 0% 100%, rgba(201, 123, 132, 0.25), transparent 60%);}
+.sitefoot .footer .footer-title {color: var(--ink);}
+.sitefoot .footer .footer-title .s {color: var(--maroon);}
+.sitefoot .footer .footer-lede {color: var(--sub);}
+.sitefoot .footer .scribble.light {color: var(--maroon);}
+.sitefoot .footer .foot-card .btn-light {background: var(--maroon); color: var(--ntx);}
+.sitefoot .footer .foot-card .btn-light:hover {background: var(--maroon-d);}
+.sitefoot .footer .btn-ghost.light {color: var(--maroon-d); box-shadow: inset 0 0 0 1.5px rgba(94, 31, 44, 0.3);}
+.sitefoot .footer .btn-ghost.light:hover {box-shadow: inset 0 0 0 1.5px var(--maroon); background: rgba(255, 255, 255, 0.4);}
+.sitefoot .fp-arch, .sitefoot .fp-hand {background: var(--maroon);}
+.sitefoot .fp-face i {background: var(--ntx);}
+.sitefoot .fp-face b {border-bottom-color: var(--ntx);}
+.sitefoot .made-by .scribble {margin: 0 6px 0 0;}
+.sitefoot .fc-go .arrow {transition: transform 0.35s var(--ease);}
+.sitefoot .fc-slide:hover .fc-go .arrow, .sitefoot .fc-slide:focus-visible .fc-go .arrow {transform: translate(3px, -3px);}
+.sitefoot .btn-dark, .sitefoot .btn-light {background-image: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%);
+  background-size: 260% 100%; background-position: 130% 0; background-repeat: no-repeat;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color 0.3s, background-position 0.75s var(--ease);}
+.sitefoot .btn-dark:hover, .sitefoot .btn-dark:focus-visible, .sitefoot .btn-light:hover, .sitefoot .btn-light:focus-visible {background-position: -30% 0;
+  transform: translateY(-3px);}
+.sitefoot .btn-dark:hover, .sitefoot .btn-dark:focus-visible {background-color: var(--maroon-d); box-shadow: 0 18px 30px -16px rgba(94, 31, 44, 0.85);}
+.sitefoot .btn-light:hover, .sitefoot .btn-light:focus-visible {background-color: var(--apricot-soft); box-shadow: 0 16px 28px -18px rgba(40, 14, 20, 0.7);}
+.sitefoot .wcard-open .arrow {transition: transform 0.35s var(--ease);}
+.sitefoot .wcard:hover .wcard-open .arrow, .sitefoot .btn:focus-visible .arrow {transform: translateX(4px);}
+.sitefoot .btn-dark:active, .sitefoot .btn-light:active, .sitefoot .btn-ghost:active {transform: translateY(0) scale(0.97); transition-duration: 0.1s;}
+.sitefoot .btn-ghost {transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color 0.3s, color 0.3s;}
+.sitefoot .btn-ghost:hover, .sitefoot .btn-ghost:focus-visible {transform: translateY(-3px); background-color: var(--apricot-soft); box-shadow: inset 0 0 0 1.5px var(--maroon), 0 14px 24px -18px rgba(94, 31, 44, 0.7); color: var(--maroon-d);}
+.sitefoot .btn-ghost.light:hover, .sitefoot .btn-ghost.light:focus-visible {background-color: rgba(255, 255, 255, 0.14); color: var(--ntx); box-shadow: inset 0 0 0 1.5px var(--ntx);}
+.sitefoot .footer .foot-card .btn-ghost.light:hover, .sitefoot .footer .foot-card .btn-ghost.light:focus-visible {color: var(--maroon-d); background-color: rgba(253, 248, 243, 0.8); box-shadow: inset 0 0 0 1.5px var(--maroon), 0 14px 24px -18px rgba(94, 31, 44, 0.7);}
+.sitefoot .footer .foot-card .btn-light {background-image: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.3) 50%, transparent 62%); background-size: 260% 100%; background-position: 130% 0; background-repeat: no-repeat;}
+.sitefoot .footer .foot-card .btn-light:hover, .sitefoot .footer .foot-card .btn-light:focus-visible {background-color: var(--maroon-d); background-position: -30% 0; box-shadow: 0 18px 30px -16px rgba(94, 31, 44, 0.85);}
+.sitefoot .btn-ghost:hover .nav-env, .sitefoot .btn-ghost:focus-visible .nav-env {transform: rotate(-10deg);}
+.sitefoot .btn-ghost .nav-env {transition: transform 0.35s var(--ease);}
+.sitefoot .round-btn .arrow {transition: transform 0.35s var(--ease);}
+.sitefoot .round-btn:hover:not(:disabled) .arrow {transform: translateX(2px);}
+.sitefoot .round-btn[aria-label^="Previous"]:hover:not(:disabled) .arrow {transform: translateX(-2px);}
+.sitefoot .footer-links a {position: relative; transition: color 0.3s;}
+.sitefoot .feat-go .arrow, .sitefoot .cs-featured-go .arrow, .sitefoot .footer-links .arrow, .sitefoot .u-link .arrow {transition: transform 0.35s var(--ease);}
+.sitefoot .feat-go:hover .arrow, .sitefoot .cs-featured-go:hover .arrow, .sitefoot .footer-links a:hover .arrow, .sitefoot .u-link:hover .arrow {transform: translate(2px, -2px);}
+.sitefoot .footer-links a:hover {color: var(--maroon);}
+@media (prefers-reduced-motion: reduce) {
+  .sitefoot .btn-dark, .sitefoot .btn-light {background-image: none;}
+  .sitefoot .btn-dark:hover, .sitefoot .btn-light:hover, .sitefoot .btn-ghost:hover {transform: none;}
+}
+.sitefoot .btn:hover .arrow:has(path[d^="M8 2.5"]), .sitefoot .btn:focus-visible .arrow:has(path[d^="M8 2.5"]) {transform: translateY(3px);}
+.sitefoot .wcard-open:hover .arrow, .sitefoot .wcard-open:focus-visible .arrow {transform: translateX(7px);}
+.sitefoot .footer {margin-top: clamp(110px, 12vw, 170px);
+  padding: 0 0 26px;
+  background: linear-gradient(120deg, #f8e0cb 0%, #f4cfb2 40%, #f2d9a0 100%);
+  border-radius: clamp(28px, 4vw, 52px) clamp(28px, 4vw, 52px) 0 0;
+  overflow: visible;}
+.sitefoot .footer::before {content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(620px circle at 88% 0%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(520px circle at 4% 100%, rgba(201, 123, 132, 0.2), transparent 62%);}
+.sitefoot .footer .foot-card {padding: clamp(72px, 9vw, 120px) 0 0; border-radius: 0; background: none; box-shadow: none;}
+.sitefoot .footer .foot-card::before {content: none;}
+.sitefoot .footer .foot-peek {top: -60px;}
+.sitefoot .footer .footer-bottom {margin-top: clamp(64px, 8vw, 104px);
+  padding-top: 22px;
+  border-top: 1px solid rgba(94, 31, 44, 0.16);
+  color: var(--sub);}
+.sitefoot .footer .footer-meta {color: var(--sub);}
+.sitefoot .footer {margin-top: clamp(90px, 10vw, 140px); padding-bottom: 22px;}
+.sitefoot .footer .foot-card {padding-top: clamp(48px, 6vw, 76px);}
+.sitefoot .footer .scribble.light {font-size: clamp(20px, 2vw, 24px);}
+.sitefoot .footer .footer-title {font-size: clamp(30px, 3.9vw, 54px); max-width: 22ch; line-height: 1.04;}
+.sitefoot .footer .footer-lede {font-size: 16.5px; margin-top: 14px;}
+.sitefoot .footer .footer-actions {margin-top: 24px;}
+.sitefoot .footer .footer-actions .btn {height: 46px; padding: 0 20px; font-size: 14.5px;}
+.sitefoot .footer .footer-bottom {margin-top: clamp(40px, 5vw, 60px); padding-top: 18px;}
+.sitefoot .footer .foot-peek {transform: scale(1.5); transform-origin: bottom center;}
+@media (max-width: 899px) {
+  .sitefoot .footer .foot-peek {transform: scale(1.25);}
+}
+.sitefoot .foot-peek {cursor: pointer; transition: transform 0.5s cubic-bezier(0.34, 1.5, 0.5, 1);}
+.sitefoot .fp-arch {transition: transform 0.5s cubic-bezier(0.34, 1.5, 0.5, 1), background-color 0.4s;}
+.sitefoot .fp-face {transition: transform 0.5s cubic-bezier(0.34, 1.5, 0.5, 1);}
+.sitefoot .fp-face i {transition: height 0.25s, border-radius 0.25s, transform 0.3s;}
+.sitefoot .fp-face b {transition: width 0.3s, height 0.3s, margin 0.3s, border-width 0.3s;}
+.sitefoot .foot-peek:hover .fp-arch {transform: translateY(-8px); background: var(--rose, #c97b84);}
+.sitefoot .foot-peek:hover .fp-face {transform: translateY(-8px);}
+.sitefoot .foot-peek:hover .fp-face i {height: 4px; border-radius: 4px 4px 0 0; transform: translateY(3px); animation: none;}
+.sitefoot .foot-peek:hover .fp-face b {width: 18px; height: 9px; margin-left: -9px; border-bottom-width: 3px;}
+.sitefoot .foot-peek:hover .fp-hand {animation: wave 0.5s ease-in-out infinite;}
+.sitefoot .foot-social {list-style: none; margin: 0; padding: 0 0 0 clamp(20px, 3vw, 40px); display: grid; gap: 4px; justify-self: end; align-self: center; border-left: 1px solid rgba(123, 45, 59, 0.2);}
+.sitefoot .foot-social a {display: flex; align-items: center; gap: 14px; padding: 9px 4px; color: var(--ink); font: 600 16px var(--sans); text-decoration: none; transition: color 0.3s, transform 0.35s var(--ease);}
+.sitefoot .foot-social a:hover, .sitefoot .foot-social a:focus-visible {color: var(--maroon); transform: translateX(4px);}
+.sitefoot .foot-social svg {width: 22px; height: 22px; flex: none; fill: none; stroke: var(--maroon); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;}
+.sitefoot .foot-social em {font-style: normal; font-size: 13px; color: var(--maroon); opacity: 0; transform: translate(-4px, 2px); transition: opacity 0.3s, transform 0.3s;}
+.sitefoot .foot-social a:hover em {opacity: 1; transform: none;}
+.sitefoot .footer .foot-card {display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 60px); align-items: center;}
+@media (max-width: 900px) {
+  .sitefoot .footer .foot-card {grid-template-columns: 1fr;}
+  .sitefoot .foot-social {justify-self: start;}
+}
 </style>
 <title>Case study: SpecSight</title>
 <meta name="description" content="How developers check AI-generated code against a task's acceptance criteria, and the tool it led to. A UX research and design case study by Tushita Kaul.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap">
 <style>
 /* Layout: a story in chapters on warm paper. A dark floating navigation bar and dark "lens" panels carry
    SpecSight's own colours (violet, mint, coral, amber), so the product glows against the research. */
@@ -1204,6 +1412,20 @@ html.im-on .ss-sec-ic i { background: #230f36; }
 </section>
 <div class="endpad"></div>
 </main>
+<!-- the same footer as the rest of the portfolio -->
+<div class="sitefoot">
+<footer class="footer" id="contact"><div class="wrap"><div class="foot-card"><span class="foot-peek" aria-hidden="true"><span class="fp-arch"></span><span class="fp-face"><i></i><i></i><b></b></span><span class="fp-hand"></span></span><div class="foot-top"><p class="scribble light">say hi!</p><h2 class="footer-title">Have a project or idea in mind? <span class="s">Let’s talk.</span></h2><p class="footer-lede">I’m looking for my first full-time product design role. If your team builds tools for complex work, I’d love to chat.</p><div class="footer-actions"><a href="mailto:tushitakaul04@gmail.com" class="btn btn-light">Email me <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><button type="button" class="btn btn-ghost light" data-copy="tushitakaul04@gmail.com" aria-label="Copy email address">tushitakaul04@gmail.com</button></div></div><ul class="foot-social" aria-label="Find me online"><li><a href="https://www.linkedin.com/in/tushita-kaul-2151a1209/" target="_blank" rel="noreferrer"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6V16"></path></svg></span>LinkedIn<em aria-hidden="true">↗</em></a></li><li><a href="https://github.com/04Tushita" target="_blank" rel="noreferrer"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.4a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 00-6 0C6.5 2.6 5.5 2.9 5.5 2.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 9.3c0 4.6 2.8 5.6 5.5 6a3 3 0 00-.8 2.2V21"></path></svg></span>GitHub<em aria-hidden="true">↗</em></a></li><li><a href="https://www.behance.net/tushitakaul" target="_blank" rel="noreferrer"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5h5.2c1.8 0 3 1 3 2.6 0 1.1-.6 1.9-1.6 2.2 1.4.3 2.1 1.3 2.1 2.6 0 2-1.4 3.1-3.6 3.1H3zM3 11.3h5M15 8h5M14.2 13.4h6.6c.1-2.6-1.2-4.3-3.4-4.3s-3.5 1.6-3.5 3.9 1.4 3.9 3.6 3.9c1.6 0 2.7-.8 3.1-2.1"></path></svg></span>Behance<em aria-hidden="true">↗</em></a></li><li><a href="https://drive.google.com/file/d/1cDMkIGpVQKDaKF9iaOm6ZznC2z5XC6X4/view?usp=sharing" target="_blank" rel="noreferrer"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"></path></svg></span>Resume<em aria-hidden="true">↗</em></a></li></ul></div><div class="footer-bottom"><p class="footer-meta">© 2026 Tushita Kaul</p></div></div></footer>
+</div>
+<script>
+(function () {
+  var b = document.querySelector('.sitefoot [data-copy]'); if (!b) return;
+  b.addEventListener('click', function () {
+    var t = b.getAttribute('data-copy'), old = b.textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = old; }, 1500); }, function () {});
+  });
+})();
+</script>
+
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Viewer">
   <div class="lb-bar"><b id="lbTitle">Board</b><button class="dbtn" id="lbPrev" hidden>← Prev</button><button class="dbtn" id="lbNext" hidden>Next →</button><button class="dbtn" data-z="in" aria-label="Zoom in">+</button><button class="dbtn" data-z="out" aria-label="Zoom out">−</button><button class="dbtn" data-z="fit">Fit</button><button class="dbtn" id="lbClose">Close</button></div>
