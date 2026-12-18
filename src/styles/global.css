@@ -1583,3 +1583,5 @@ html.im-on .cbar-sec-n { color: rgba(255, 255, 255, 0.6); }
 
 /* keep the project bar and its menus above the page and footer */
 .cbar { z-index: 120; }
+/* while the More work menu or a chapter dropdown is open, lift the whole project page above the footer and its smiley */
+.page:has(.cbar-menu), .page:has(.cbar-drop) { z-index: 5; }
