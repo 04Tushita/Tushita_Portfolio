@@ -438,21 +438,30 @@ function useScrollSpy(ids) {
   const jump = (id) => {
     setActive(id);
     lock.current = Date.now() + 2600;
+    const root = document.documentElement;
+    // the site scrolls smoothly; a jump must not (some browsers animate every correction, so the page glides back and forth)
+    root.style.scrollBehavior = 'auto';
     let cancelled = false;
-    const stop = () => { cancelled = true; };
+    let ro = null;
+    const end = () => { cancelled = true; ro?.disconnect(); root.style.scrollBehavior = ''; };
+    const stop = () => end();
     window.addEventListener('wheel', stop, { once: true, passive: true });
     window.addEventListener('touchstart', stop, { once: true, passive: true });
+    window.addEventListener('keydown', stop, { once: true });
     const go = () => {
       if (cancelled) return;
       const el = id === 'top' ? null : document.getElementById(id);
-      const y = el ? el.getBoundingClientRect().top + window.scrollY - BAR + 4 : 0;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+      const y = Math.max(0, el ? Math.round(el.getBoundingClientRect().top + window.scrollY - BAR + 4) : 0);
+      // only move when the target really drifted (pictures above it finished loading)
+      if (Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
     };
     go();
     // load every picture above the target first, so nothing moves after the jump
     const target = id === 'top' ? null : document.getElementById(id);
     if (target) document.querySelectorAll('img[loading="lazy"]').forEach((im) => { if (im.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING) im.loading = 'eager'; });
-    [120, 400, 900, 1500, 2300].forEach((t) => setTimeout(go, t));
+    if (window.ResizeObserver) { ro = new ResizeObserver(() => requestAnimationFrame(go)); ro.observe(document.body); }
+    [150, 600, 1400].forEach((ms) => setTimeout(go, ms));
+    setTimeout(end, 2600);
     const sec = document.getElementById(id);
     if (sec) { sec.classList.remove('just-jumped'); void sec.offsetWidth; sec.classList.add('just-jumped'); }
   };
@@ -484,6 +493,14 @@ function CaseBar({ p, active: spy, jump }) {
     document.addEventListener('click', close);
     return () => { window.removeEventListener('scroll', on); document.removeEventListener('click', close); };
   }, []);
+  // close the More work menu and chapter dropdowns once the page scrolls, so they never end up over the footer
+  useEffect(() => {
+    if (!menu && !drop) return undefined;
+    const y0 = window.scrollY;
+    const on = () => { if (Math.abs(window.scrollY - y0) > 40) { setMenu(false); setDrop(null); } };
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [menu, drop]);
   useEffect(() => {
     const place = () => {
       const el = strip.current?.querySelector(`[data-id="${active}"]`);

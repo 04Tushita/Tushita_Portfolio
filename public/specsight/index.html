@@ -834,6 +834,7 @@ html { scroll-padding-top: 120px !important; }
 .sh-top { position: relative; z-index: 3; }
 .sh-more { z-index: 4; }
 .sh-menu { z-index: 5; }
+.hdr.sh { z-index: 120; }
 .hdr.sh .nav { position: relative; z-index: 1; }
 .sh-cta { background-image: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.38) 50%, transparent 62%); background-size: 260% 100%; background-position: 130% 0; background-repeat: no-repeat; transition: transform .35s var(--ease), box-shadow .35s var(--ease), background-color .3s, background-position .75s var(--ease); }
 .sh-cta:hover, .sh-cta:focus-visible { background-color: #5e1f2c; background-position: -30% 0; transform: translateY(-3px); box-shadow: 0 14px 24px -14px rgba(94,31,44,.8); }
@@ -922,6 +923,9 @@ html.im-on .ss-sec-ic i { background: #230f36; }
   b.addEventListener('click', function (e) { e.stopPropagation(); var o = m.hidden; m.hidden = !o; b.setAttribute('aria-expanded', String(o)); });
   document.addEventListener('click', function (e) { if (!e.target.closest('.sh-more')) { m.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { m.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
+  // close it once the page scrolls, so it never ends up over the footer
+  var y0 = 0; b.addEventListener('click', function () { y0 = scrollY; });
+  addEventListener('scroll', function () { if (!m.hidden && Math.abs(scrollY - y0) > 40) { m.hidden = true; b.setAttribute('aria-expanded', 'false'); } }, { passive: true });
 })();
 </script>
 
