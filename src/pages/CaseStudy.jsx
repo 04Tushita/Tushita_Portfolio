@@ -443,9 +443,12 @@ function useScrollSpy(ids) {
     root.style.scrollBehavior = 'auto';
     let cancelled = false;
     let ro = null;
-    const end = () => { cancelled = true; ro?.disconnect(); root.style.scrollBehavior = ''; };
+    // a trackpad keeps gliding for a moment after a swipe; swallow that leftover glide so it can't drag the page off the section
+    const quietUntil = Date.now() + 900;
+    const wheel = (e) => { if (Date.now() < quietUntil) { e.preventDefault(); return; } stop(); };
+    const end = () => { cancelled = true; ro?.disconnect(); root.style.scrollBehavior = ''; window.removeEventListener('wheel', wheel); window.removeEventListener('touchstart', stop); window.removeEventListener('keydown', stop); };
     const stop = () => end();
-    window.addEventListener('wheel', stop, { once: true, passive: true });
+    window.addEventListener('wheel', wheel, { passive: false });
     window.addEventListener('touchstart', stop, { once: true, passive: true });
     window.addEventListener('keydown', stop, { once: true });
     const go = () => {

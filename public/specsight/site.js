@@ -295,10 +295,12 @@ nav.addEventListener('click', (e) => {
   e.preventDefault();
   const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
   const root = document.documentElement; root.style.scrollBehavior = 'auto';
-  let done = false; const end = () => { done = true; root.style.scrollBehavior = ''; };
-  addEventListener('wheel', end, { once: true, passive: true }); addEventListener('touchstart', end, { once: true, passive: true });
+  const quietUntil = Date.now() + 900;
+  const wheel = (ev) => { if (Date.now() < quietUntil) { ev.preventDefault(); return; } end(); };
+  let done = false; const end = () => { done = true; root.style.scrollBehavior = ''; removeEventListener('wheel', wheel); };
+  addEventListener('wheel', wheel, { passive: false }); addEventListener('touchstart', end, { once: true, passive: true });
   const go = () => { if (done) return; const y = Math.max(0, Math.round(el.id === 'top' ? 0 : el.getBoundingClientRect().top + scrollY - 112)); if (Math.abs(scrollY - y) > 2) scrollTo(0, y); };
-  go(); setTimeout(go, 150); setTimeout(go, 600); setTimeout(end, 1200);
+  go(); setTimeout(go, 150); setTimeout(go, 600); setTimeout(end, 1300);
 });
 const secEls = SECS.map(([id]) => document.getElementById(id));
 let curSec = -1;
