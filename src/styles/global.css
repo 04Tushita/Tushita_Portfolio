@@ -1585,3 +1585,63 @@ html.im-on .cbar-sec-n { color: rgba(255, 255, 255, 0.6); }
 .cbar { z-index: 120; }
 /* while the More work menu or a chapter dropdown is open, lift the whole project page above the footer and its smiley */
 .page:has(.cbar-menu), .page:has(.cbar-drop) { z-index: 5; }
+
+/* Opening intro: silk ribbons flow across deep maroon, pinch and twist around the logo, which assembles itself;
+   the full name rises in letter by letter; then the maroon parts onto the home page, the logo glides into the nav
+   and the name settles into the hero heading */
+.tki { position: fixed; inset: 0; z-index: 400; pointer-events: none; overflow: hidden; }
+.tki-silk { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tki-sheet { fill: #561c2a; stroke: #561c2a; stroke-width: 2; }
+.tki-ribbon { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: tkiDraw 1.1s var(--d) cubic-bezier(0.55, 0, 0.3, 1) forwards; }
+.tki-half { transition: transform 1.2s cubic-bezier(0.7, 0, 0.2, 1); }
+.tki.is-fly .tki-h0 { transform: translateY(-1100px); }
+.tki.is-fly .tki-h1 { transform: translateY(1100px); }
+.tki-mid { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.tki-mark { position: relative; transform-origin: 0 0; transition: transform 1.05s cubic-bezier(0.72, 0, 0.18, 1); will-change: transform; }
+.tki-mark::before { content: ''; position: absolute; left: 50%; top: 50%; width: 340px; height: 230px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(58, 14, 26, 0.85), rgba(58, 14, 26, 0)); opacity: 0; animation: fadeTo 0.8s 1.3s ease forwards; }
+.tki.is-fly .tki-mark::before { animation: tkiOut 0.3s ease forwards; }
+.tki-mark .tk-logo { display: block; width: 182px; height: 150px; overflow: visible; }
+.tki-draw { filter: drop-shadow(0 10px 24px rgba(30, 6, 12, 0.45)); transform-origin: 50% 90%; animation: tkiWave 1.1s 3.05s ease-in-out; }
+.tki-mark .tki-real { position: absolute; inset: 0; opacity: 0; transition: opacity 0.55s 0.4s ease; }
+.tki.is-fly .tki-real { opacity: 1; }
+.tki.is-fly .tki-draw { opacity: 0; transition: opacity 0.55s 0.4s ease; }
+.tki-line path { fill: none; stroke: #f6dcd8; stroke-width: 0.45; stroke-dasharray: 1; stroke-dashoffset: 1; animation: tkiDraw 0.6s 1.15s cubic-bezier(0.6, 0, 0.3, 1) forwards, tkiLineOut 0.4s 2.1s ease forwards; }
+.tki-fill path { transform-box: fill-box; transform-origin: center; opacity: 0; transform: translate(var(--sx), var(--sy)) rotate(var(--sr)) scale(0.6); animation: tkiPiece 0.75s var(--sd) cubic-bezier(0.3, 1.45, 0.5, 1) forwards; }
+.tki-ext > g { transform: translate(0, 0); opacity: 0; animation: tkiDepth 0.6s 2.2s cubic-bezier(0.3, 1.2, 0.5, 1) forwards; }
+.tki-sheen { transform: skewX(-20deg); animation: tkiSheen 0.8s 3.2s ease-in-out forwards; }
+.tki-dots circle { fill: #f3d48a; opacity: 0; transform-box: fill-box; transform-origin: center; animation: tkiDot 0.5s var(--dd) cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
+.tki-namebox { position: absolute; left: 0; right: 0; top: calc(50% + 104px); display: flex; justify-content: center; }
+.tki-name { margin: 0; white-space: nowrap; font: 800 56px/1 var(--display); letter-spacing: -0.04em; color: #fbeee9; text-shadow: 0 3px 22px rgba(30, 6, 12, 0.55); transform-origin: 0 0;
+  transition: transform 1.05s cubic-bezier(0.72, 0, 0.18, 1), color 0.8s 0.15s ease, text-shadow 0.8s ease; }
+.tki-name span { display: inline-block; opacity: 0; transform: translateY(0.45em); filter: blur(6px); animation: tkiLetter 0.7s calc(2.05s + var(--k) * 0.05s) cubic-bezier(0.25, 1.2, 0.4, 1) forwards; }
+.tki.is-fly .tki-name { color: var(--maroon); text-shadow: 0 2px 0 #efc3c9, 0 8px 18px rgba(107, 37, 51, 0.2); }
+.tki.is-skip { opacity: 0; transition: opacity 0.3s ease; }
+@keyframes tkiOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes tkiDraw { to { stroke-dashoffset: 0; } }
+@keyframes tkiLineOut { to { stroke-opacity: 0; } }
+@keyframes fadeTo { to { opacity: 1; } }
+@keyframes tkiPiece { 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes tkiDepth { to { opacity: 1; transform: translate(var(--o), var(--o)); } }
+@keyframes tkiWave { 12% { transform: translateY(-14px) scale(1.04, 0.98); } 22% { transform: translateY(0) scale(1.03, 0.97); } 36% { transform: rotate(-9deg); } 52% { transform: rotate(8deg); } 68% { transform: rotate(-6deg); } 84% { transform: rotate(3deg); } }
+.tki-hi { position: absolute; left: 88%; top: -30px; padding: 4px 16px 8px; border-radius: 20px 20px 20px 6px; background: #fbeee9; color: var(--maroon); font: 700 30px/1 var(--hand); box-shadow: 0 10px 24px rgba(30, 6, 12, 0.35); transform-origin: 0 100%; opacity: 0; transform: scale(0) rotate(-20deg); animation: tkiHi 0.6s 2.85s cubic-bezier(0.3, 1.6, 0.5, 1) forwards, tkiFloat 1.6s 3.45s ease-in-out infinite alternate; }
+.tki-hi::after { content: ''; position: absolute; left: 4px; bottom: -7px; width: 14px; height: 12px; background: #fbeee9; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.tki.is-fly .tki-hi { animation: tkiHiOut 0.3s ease forwards; }
+@keyframes tkiHi { to { opacity: 1; transform: none; } }
+@keyframes tkiFloat { from { translate: 0 0; } to { translate: 0 -5px; } }
+@keyframes tkiHiOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.3) rotate(-15deg); } }
+@keyframes tkiSheen { to { transform: skewX(-20deg) translateX(110px); } }
+@keyframes tkiDot { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+@keyframes tkiLetter { to { opacity: 1; transform: none; filter: none; } }
+/* hi!: the i's dot blooms into the nav flower, the !'s dot is a gold sparkle */
+.tki-bloom, .tki-twinkle { transform-box: fill-box; transform-origin: center; transform: scale(0) rotate(-90deg); animation: tkiBloomIn 0.55s 2.95s cubic-bezier(0.3, 1.6, 0.5, 1) forwards, tkiBloomOut 0.3s 3.78s ease-in forwards; }
+.tki-twinkle { animation-delay: 3.05s, 3.78s; }
+@keyframes tkiBloomIn { to { transform: none; } }
+@keyframes tkiBloomOut { from { transform: none; } to { transform: scale(0) rotate(60deg); } }
+html.intro-hold .nav-id .tk-logo, html.intro-hold .hero-name { opacity: 0; }
+html.intro-on .page, html.intro-on .page *, html.intro-on .nav, html.intro-on .nav * { animation-play-state: paused !important; }
+@media (max-width: 600px) {
+  .tki-mark .tk-logo { width: 140px; height: 115px; }
+  .tki-namebox { top: calc(50% + 84px); }
+  .tki-name { font-size: 38px; }
+  .tki-hi { font-size: 24px; top: -26px; left: 84%; }
+}

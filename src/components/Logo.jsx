@@ -3,9 +3,9 @@ import React from 'react';
 /* TK on its own, no base shape: the ribbon interlock of concept 1 (bold maroon letters, the K's leg and a
    slice through the T as pink ribbons) with the depth and wireframe of concept 2 (extruded blocks, edge lines, nodes).
    Hover: the letters lift off their depth, the wireframe and its nodes light up. */
-const MAROON = ['M3 8h25v7.2h-8.8V47h-7.4V15.2H3z', 'M31.5 8h7.4v39h-7.4z', 'M38.9 27.6L52 8h9.2L45.4 31.4z'];
-const RIBBON = ['M40.2 25.4l5.2-5.4L63 47h-9.4z', 'M23.6 15.2h5.6L18.6 47h-5.4z'];
-const NODES = [[3, 8], [28, 8], [31.5, 8], [61.2, 8], [12.8, 47], [38.9, 47], [63, 47]];
+export const MAROON = ['M3 8h25v7.2h-8.8V47h-7.4V15.2H3z', 'M31.5 8h7.4v39h-7.4z', 'M38.9 27.6L52 8h9.2L45.4 31.4z'];
+export const RIBBON = ['M40.2 25.4l5.2-5.4L63 47h-9.4z', 'M23.6 15.2h5.6L18.6 47h-5.4z'];
+export const NODES = [[3, 8], [28, 8], [31.5, 8], [61.2, 8], [12.8, 47], [38.9, 47], [63, 47]];
 export default function Logo({ size = 40, className = '' }) {
   const all = [...MAROON, ...RIBBON];
   return (
