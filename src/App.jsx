@@ -19,10 +19,16 @@ function ScrollManager() {
   const { pathname, hash } = useLocation();
   useLayoutEffect(() => {
     if (hash) {
-      const t = setTimeout(() => {
-        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-      return () => clearTimeout(t);
+      // land on the section directly (under the nav), and re-aim while images above it load
+      const aim = () => {
+        const el = document.getElementById(hash.slice(1));
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'instant' });
+      };
+      const ts = [60, 400, 1000].map((ms) => setTimeout(aim, ms));
+      const stop = () => ts.forEach(clearTimeout);
+      window.addEventListener('wheel', stop, { once: true, passive: true });
+      window.addEventListener('touchstart', stop, { once: true, passive: true });
+      return () => { stop(); window.removeEventListener('wheel', stop); window.removeEventListener('touchstart', stop); };
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, hash]);

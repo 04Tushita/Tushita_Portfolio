@@ -1645,3 +1645,37 @@ html.intro-on .page, html.intro-on .page *, html.intro-on .nav, html.intro-on .n
   .tki-name { font-size: 38px; }
   .tki-hi { font-size: 24px; top: -26px; left: 84%; }
 }
+
+/* phones: room for five nav items (Home, Work, About, Featured, Email) beside the logo */
+@media (max-width: 600px) {
+  .nav-links { gap: 0; }
+  .nav-links a { font-size: 13.5px; }
+  .nav-links a[data-k] { padding-left: 16px; padding-right: 6px; }
+  .nav-links a[data-k]::before { left: 2px; width: 11px; height: 11px; margin-top: -5.5px; }
+  .nav-links a.nav-talk { padding: 0 10px; margin-left: 2px; }
+}
+@media (max-width: 380px) {
+  .nav-links a { font-size: 12.5px; }
+  .nav-links a[data-k] { padding-left: 14px; padding-right: 4px; }
+  .nav-links a.nav-talk { padding: 0 10px; }
+  .nav-links a.nav-talk .t-sm { display: none; }
+  .nav-links a.nav-talk::after { content: ''; width: 17px; height: 17px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='M4 7l8 6 8-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='M4 7l8 6 8-6'/%3E%3C/svg%3E") center / contain no-repeat; }
+}
+@media (max-width: 430px) {
+  .nav-links { padding-left: 2px; padding-right: 2px; }
+  .nav-links a { font-size: 13px; }
+  .nav-links a[data-k] { padding-left: 15px; padding-right: 4px; }
+  .nav-links a.nav-talk { padding: 0 9px; }
+}
+@media (max-width: 380px) {
+  .nav-id .tk-logo { width: 42px; height: 35px; }
+  .nav-links a { font-size: 12.5px; }
+  .nav-links a[data-k] { padding-left: 14px; padding-right: 3px; }
+}
+@media (max-width: 340px) {
+  .nav-links a { font-size: 12px; }
+  .nav-links a[data-k] { padding-left: 13px; padding-right: 2px; }
+  .nav-links a[data-k]::before { width: 10px; height: 10px; margin-top: -5px; }
+}
